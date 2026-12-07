@@ -1,0 +1,66 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build output and caches (Vite, TypeScript, Turborepo)
+dist/
+build/
+.turbo/
+.vite/
+*.tsbuildinfo
+coverage/
+
+# Tests (Vitest, Playwright)
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# Environment and secrets: never commit these
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python (STEP to glTF converter)
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# CAD conversion: sources are fetched at a pinned commit, outputs are generated
+cad-src/
+cad-cache/
+*.step
+*.stp
+*.STEP
+*.STP
+*.glb
+*.gltf
+!**/fixtures/**/*.glb
+!**/fixtures/**/*.gltf
+
+# Local data (Docker Compose volumes, database dumps, uploads)
+data/
+pgdata/
+*.sql.dump
+*.sqlite
+*.sqlite-journal
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Editors and OS
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
