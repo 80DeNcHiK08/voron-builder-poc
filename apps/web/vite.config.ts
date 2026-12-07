@@ -12,6 +12,9 @@ export default defineConfig({
     react(),
     tailwindcss(),
   ],
+  define: {
+    __GIT_SHA__: JSON.stringify(process.env.GIT_SHA ?? ''),
+  },
   resolve: {
     alias: {
       '@': path.resolve(import.meta.dirname, './src'),

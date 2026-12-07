@@ -1,5 +1,6 @@
 import type { QueryClient } from '@tanstack/react-query'
 import { createRootRouteWithContext, Link, Outlet } from '@tanstack/react-router'
+import { BUILD_LABEL } from '@/lib/build-info'
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   component: RootLayout,
@@ -7,7 +8,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootLayout() {
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
+    <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900">
       <header className="flex items-center gap-6 border-b border-slate-200 bg-white px-6 py-3">
         <span className="font-semibold">Voron Builder PoC</span>
         <nav className="flex gap-4 text-sm">
@@ -19,9 +20,10 @@ function RootLayout() {
           </Link>
         </nav>
       </header>
-      <main className="p-6">
+      <main className="flex-1 p-6">
         <Outlet />
       </main>
+      <footer className="px-6 py-3 text-xs text-slate-500">{BUILD_LABEL}</footer>
     </div>
   )
 }
