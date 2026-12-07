@@ -10,7 +10,7 @@ import re
 import sys
 from collections import Counter, defaultdict
 
-GENERIC = re.compile(r"^(SOLID|COMPOUND|COMPSOLID|SHELL|FACE|Body\d*|Solid\d*|Part\d*|Component\d*|)$", re.I)
+GENERIC = re.compile(r"^(SOLID|COMPOUND|COMPSOLID|SHELL|FACE|Body\d*|Solid\d*|Part\d*|Component\d*|(?!(?:250|300|350)$)\d+|)$", re.I)
 COPY_SUFFIX = re.compile(r"\s*\(\d+\)$")
 SOLID_TYPES = {"MANIFOLD_SOLID_BREP", "BREP_WITH_VOIDS", "SHELL_BASED_SURFACE_MODEL", "FACETED_BREP"}
 GEOM_REPS = {"ADVANCED_BREP_SHAPE_REPRESENTATION", "MANIFOLD_SURFACE_SHAPE_REPRESENTATION",
@@ -94,10 +94,13 @@ def main(path, out=None):
         for c in children.get(pd, []):
             inst["occurrences"] += 1
             n = name(c)
-            if GENERIC.match(n):
+            # Generic test on the part type (copy suffix removed); size names are not generic.
+            if GENERIC.match(COPY_SUFFIX.sub("", n)):
                 generic.append({"name": n, "parent": name(pd)})
             if children.get(c):
                 inst["assembly_occurrences"] += 1
+                if pd_solids.get(c, 0) > 0:
+                    inst["assembly_occurrences_with_own_solids"] += 1
                 walk(c, n)
             else:
                 inst["leaf_occurrences"] += 1
