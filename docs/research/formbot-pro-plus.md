@@ -9,7 +9,7 @@ Issue: #9. Checked 2026-12-07. Every line names its source in brackets; the sour
 - Formbot still sells Pro+ parts: a complete wiring harness for the 2.4 R2 Pro+, and an upgrade kit from Pro+ to Ultra (US$49) [S2].
 - A US/EU reseller describing itself as an authorised Formbot reseller still lists a Pro+ kit; the date of that page copy is unknown [S9].
 
-**Decision for the owner:** v0.1 targets Pro+, as decided on 2026-12-07 (`docs/product/mvp-scope.md`). That decision came before this finding, and the owner has not yet decided between Pro+ and Ultra in light of it. New buyers from Formbot's own store now get the Ultra. Options: keep Pro+, switch to Ultra, or model Ultra as Pro+ plus the upgrade kit. The kit model in `docs/product/mvp-scope.md` supports any of these.
+**Owner decision (2026-12-07, after this finding):** model the **Ultra as Pro+ plus the Pro+ to Ultra upgrade kit**. That means two kit profiles: `formbot-2.4r2-pro-plus`, and an Ultra profile defined as Pro+ plus the upgrade-kit delta (adds, removes, substitutions). See "Ultra as Pro+ plus upgrade kit" below.
 
 ## Pro+ components
 
@@ -44,6 +44,40 @@ Issue: #9. Checked 2026-12-07. Every line names its source in brackets; the sour
 
 Formbot's Pro+ config also has commented `position_max` values for each size: X/Y 250, 300, 350 and Z 240, 290, 340 [S6].
 
+## Product pages (fetched 2026-12-07)
+
+None of Formbot's product pages gives a full packing list with quantities for the base kit.
+
+- **Pro+ kit page** [S14] (stored copy, date unknown): component kit without printed parts. It names the Manta M8P + CB1 ("latest version"), the EBB SB2209 CAN (RP2040) and a Dragon hotend that ships separately. Sizes 250, 300 and 350 mm, 200 W power supply. No prices, no parts list, no manual links.
+- **Ultra kit page** [S15]: US$739 for every size (250, 300, 350 mm). It names the Manta M8P V2.0, an HDMI V1.2 touchscreen, a TZ V6 2.0 hotend (TZ V6, Dragon Standard Flow or Dragon High Flow on choice), a Cartographer3D sensor with a silicone nozzle scrubber, a USB wide-angle camera, RGB status strips, a full-size silicone heater pad (the page says a Voron-size pad may ship instead) and a 200 W supply. No printed parts. It does not mention Tap, the CB1, the toolhead board, motors, panels or the harness.
+- **Pro+ harness page** [S16]: US$15, a complete pre-crimped harness for the 2.4 R2 Pro+. No cable list, lengths or diagram.
+- **Pro+ to Ultra upgrade kit page** [S17]: US$49. This is the only page with a packing list. Each item is listed as 1 set:
+  - wide-angle camera with USB cable
+  - RGB LED strips with cable and mounting columns
+  - Cartographer leveling sensor with cables and a silicone nozzle scrubber
+  - TZ V6 2.0 hotend (optional: with or without)
+  - fasteners
+
+## Ultra as Pro+ plus upgrade kit
+
+The upgrade kit page lists only what is added. What the Ultra no longer uses comes from Formbot's Ultra build notes and instruction, so each line below names its source.
+
+| Change | Pro+ | Ultra | Sources |
+| --- | --- | --- | --- |
+| Adds | | Cartographer leveling sensor with cables | [S17] |
+| Adds | | Silicone nozzle scrubber; Ultra instruction links a gantry-mounted nozzle seal mod | [S17] [S18] |
+| Adds | | USB wide-angle camera on the front top extrusion | [S17] [S18] |
+| Adds | | RGB LED strips on the top extrusions | [S17] [S18] |
+| Optional add | | TZ V6 2.0 hotend | [S17] |
+| Substitution | Voron Tap R8 as probe and Z endstop | Cartographer as Z endstop and bed mesh; X carriage built with a Cartographer mount for Stealthburner/CW2 | [S5] [S19] |
+| Probably unused | LED tube on the rear top extrusion | Not mentioned in the Ultra instruction, which mounts RGB strips instead | [S5] [S18] |
+| Probably unused | Nozzle brush holder mod | Ultra instruction links a gantry-mounted nozzle seal mod instead | [S5] [S18] |
+| Unclear | Filament runout sensor | Not mentioned in the Ultra instruction | [S5] [S18] |
+| Unchanged | Manta M8P V2.0 + CB1, EBB SB2209 CAN (RP2040), PG7 umbilical, HDMI5 V1.2, Nevermore, Y endstop relocation | Same links in the Ultra instruction | [S5] [S18] |
+| Toolhead detail | | Ultra notes add a BTT SB0000 fan PCB in the Stealthburner face | [S19] |
+
+Whether the upgrade kit's buyers are told to remove Tap, the LED tube and the runout sensor is not stated anywhere. The profile should mark those three as "unused in Ultra (inferred)" until confirmed.
+
 ## Formbot custom printed parts for Pro+
 
 Formbot's repository lists these custom parts beside the official STLs [S4]:
@@ -60,7 +94,7 @@ Upstream sources named in that folder: VoronDesign Voron-2, Voron-Stealthburner 
 
 ## Kit hardware not in the official 2.4 R2 CAD (kit mods)
 
-The official STEP [S12] was inspected by parsing its text and listing its `PRODUCT` names (no CAD kernel); the full analysis is in PR #28. It contains Stealthburner with CW2 and a Revo Voron toolhead, Octopus and Spider boards, a Raspberry Pi, an Omron TL-Q5MC2 inductive probe, D2F XY endstops, a Mini12864 display, Meanwell LRS-200-24 and RS-25 supplies, X/Y and Z cable chains and the exhaust filter. It has none of the following, so each becomes a kit mod:
+The official STEP [S12] was inspected by parsing its text and listing its `PRODUCT` names (no CAD kernel); the full analysis is in PR #28. It contains Stealthburner with CW2 and a Revo Voron toolhead, Octopus and Spider boards, a Raspberry Pi, an Omron TL-Q5MC2 inductive probe, D2F XY endstops, a Mini12864 display, Meanwell LRS-200-24 and RS-25 supplies, X/Y and Z cable chains and the exhaust filter. It has none of the following, so each of these ten becomes a kit mod:
 
 | Kit mod | Replaces in the official build | Sources |
 | --- | --- | --- |
@@ -77,13 +111,15 @@ The official STEP [S12] was inspected by parsing its text and listing its `PRODU
 
 ## Official 2.4 R2 BoM source
 
+- **Owner decision (2026-12-07):** reusing the configurator BoM data is fine, because it derives from Voron's GPL-3.0 designs. Attribution to Voron Design and a link to the source stay on every page that shows it. The configurator site's own terms of use were not found in a quick search and are not checked.
+
 - The official BoM is generated by the configurator on vorondesign.com. The Voron docs call it the authoritative parts list. The sourcing guide is not customised and its quantities are mostly wrong for a given build [S13].
 - The VoronDesign/Voron-2 repository at commit `7b32e405f0719881cca782500c822e01e3b16bf2` contains the STEP, an `.f3d`, the manual, STLs, firmware and slicer profiles, but **no BoM file** [S12].
 - Fallback: the STEP part names map well to BoM wording: 235 part types after removing Fusion's copy suffix [S12].
 
 ## Unknowns
 
-- Formbot's own Pro+ packing list with quantities. It is not in the Formbot repository [S4], and the Pro+ product page linked from that repository's README was not fetched here.
+- Formbot's own Pro+ packing list with quantities. It is not in the Formbot repository [S4] or on the Pro+ product page [S14]. The only packing list found is the upgrade kit's [S17], with "1 set" per item and no part counts.
 - Whether Formbot still sells Pro+ new anywhere. The store shows only the Ultra [S1]; the reseller page date is unknown [S9].
 - Which board revision ships with which kit revision (M8P V1.1 vs V2.0), and from when.
 - SB2209 vs SB2240: which kit revisions used which.
@@ -92,7 +128,9 @@ The official STEP [S12] was inspected by parsing its text and listing its `PRODU
 - The exact printed-part list in Formbot's printed-parts kit [S3].
 - Hotend mount: the official STEP has Revo Voron toolhead parts [S12] and the kit ships a V6-type hotend [S9]. Whether that needs a separate hotend-mount kit mod, and what it would replace, is not confirmed.
 - Size-specific items: extrusion lengths, rails, belts, panels.
-- The configurator BoM: export format, and whether its data may be reused (license).
+- The configurator BoM: export format. Reuse is the owner's decision above; the site's terms are not checked.
+- Ultra: whether Tap, the LED tube and the runout sensor are removed or just left unused, and whether the Ultra base kit is a different box from Pro+ plus the upgrade kit (other parts may differ).
+- Harness: cable list and lengths [S16].
 
 ## Sources
 
@@ -109,3 +147,9 @@ The official STEP [S12] was inspected by parsing its text and listing its `PRODU
 - [S11] Voron forum, "Voron 2.4R2 Pro Plus Programming": https://forum.vorondesign.com/threads/voron-2-4r2-pro-plus-programming.1674
 - [S12] VoronDesign/Voron-2, commit `7b32e405f0719881cca782500c822e01e3b16bf2`, file `CAD/Voron_2.4r2_Assembly_STEP.zip`, SHA-256 `36c6c58e096aa89aa05a0ef22f3b49cbceedc950424332772461ab0c779cc1c6`. Inspected by a plain-text parse of the STEP inside (`Voron_2.4r2_Assembly.step`): `PRODUCT` names and the assembly tree. Full analysis and script: PR #28.
 - [S13] Voron documentation, Sourcing Information: https://docs.vorondesign.com/sourcing.html (checked 2026-12-07).
+- [S14] Formbot store, Voron 2.4 R2 Pro+ kit with M8P, CB1 and CAN wiring (linked from [S4]'s README): https://www.formbot3d.com/products/voron-24-r2-pro-corexy-3d-printer-kit-with-m8p-cb1-board-and-canbus-wiring-system (stored copy, date unknown).
+- [S15] Formbot store, Voron 2.4 R2 Ultra kit: https://formbot3d.com/products/voron-24-r2-ultra-corexy-3d-printer-kit-with-eddy-leveling-sensor-and-canbus-wiring-system (checked 2026-12-07).
+- [S16] Formbot store, complete wiring harness for the 2.4 R2 Pro+: https://formbot3d.com/products/complete-wiring-harness-for-voron-24-r2-pro-3d-printer-kit (checked 2026-12-07).
+- [S17] Formbot store, upgrade kit from 2.4 Pro+ to 2.4 Ultra: https://formbot3d.com/products/upgrade-kit-for-voron-24-pro-to-voron-24-ultra (checked 2026-12-07).
+- [S18] [S4]'s repository, `Build Notes/Instruction of Voron 2.4 R2 Ultra.pdf` (10 pages, created 2026-09-21).
+- [S19] [S4]'s repository, `Build Notes/README.md` (Ultra build notes).
