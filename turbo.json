@@ -14,7 +14,8 @@
     },
     "test:e2e": {
       "dependsOn": ["build"],
-      "cache": false
+      "cache": false,
+      "passThroughEnv": ["CI", "PLAYWRIGHT_CHROME_PATH", "PLAYWRIGHT_BROWSERS_PATH"]
     },
     "dev": {
       "cache": false,
