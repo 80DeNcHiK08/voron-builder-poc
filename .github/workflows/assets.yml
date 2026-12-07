@@ -1,0 +1,143 @@
+name: CAD assets
+
+# Converts the official Voron 2.4 r2 STEP assembly (GPL-3.0, fetched at a pinned
+# commit, never committed here) into GLB, then, once tools/asset-pipeline exists
+# (#16), into a reduced overview plus per-node detail with a manifest.
+# The output is kept in the Actions cache; the dev deploy copies it into the site
+# under /cad/voron-2.4r2/<commit>/. Logs time and peak memory per step.
+on:
+  workflow_dispatch:
+    inputs:
+      mesh:
+        description: Mesh quality for the STEP to GLB step
+        type: choice
+        options: [coarse, fine]
+        default: coarse
+  push:
+    branches: [main]
+    paths:
+      - 'tools/step-to-glb/**'
+      - 'tools/asset-pipeline/**'
+      - '.github/workflows/assets.yml'
+  # Weekly, so the cache is not evicted (7 days without use).
+  schedule:
+    - cron: '41 3 * * 1'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cad-assets
+  cancel-in-progress: false
+
+env:
+  VORON2_REPO: VoronDesign/Voron-2
+  VORON2_COMMIT: 7b32e405f0719881cca782500c822e01e3b16bf2
+  STEP_ZIP_PATH: CAD/Voron_2.4r2_Assembly_STEP.zip
+  STEP_ZIP_SHA256: 36c6c58e096aa89aa05a0ef22f3b49cbceedc950424332772461ab0c779cc1c6
+  MESH: ${{ inputs.mesh || 'coarse' }}
+
+jobs:
+  convert:
+    name: convert
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check the converter is in the repository
+        run: |
+          if [ ! -x tools/step-to-glb/run.sh ] || [ ! -f tools/step-to-glb/requirements.txt ]; then
+            echo "::error::tools/step-to-glb/run.sh (executable) and requirements.txt are missing. See tools/step-to-glb/README.md."
+            exit 1
+          fi
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: tools/step-to-glb/requirements.txt
+      - run: pip install -r tools/step-to-glb/requirements.txt
+
+      - name: Fetch the STEP at the pinned commit
+        run: |
+          mkdir -p work out/cad
+          curl -sSfL -o work/step.zip \
+            "https://raw.githubusercontent.com/${VORON2_REPO}/${VORON2_COMMIT}/${STEP_ZIP_PATH}"
+          echo "${STEP_ZIP_SHA256}  work/step.zip" | sha256sum -c -
+          unzip -q work/step.zip -d work/step
+          step=$(find work/step -iname '*.step' -o -iname '*.stp' | head -n 1)
+          [ -n "$step" ] || { echo "::error::no STEP file in the zip"; exit 1; }
+          echo "STEP_FILE=$step" >> "$GITHUB_ENV"
+
+      - name: STEP to GLB
+        run: |
+          /usr/bin/time -v -o work/time-step.txt \
+            tools/step-to-glb/run.sh "$STEP_FILE" work/voron-2.4r2.glb "$MESH"
+          {
+            echo "### STEP to GLB ($MESH)"
+            echo "- Source: ${VORON2_REPO}@${VORON2_COMMIT} ${STEP_ZIP_PATH}"
+            echo "- Time: $(grep 'Elapsed (wall clock)' work/time-step.txt | awk '{print $NF}')"
+            echo "- Peak memory: $(( $(grep 'Maximum resident' work/time-step.txt | awk '{print $NF}') / 1024 )) MB"
+            echo "- GLB size: $(( $(stat -c %s work/voron-2.4r2.glb) / 1048576 )) MB"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Detect the asset pipeline
+        id: pipeline
+        run: |
+          if [ -f tools/asset-pipeline/package.json ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            echo "Asset pipeline not built yet (#16); only the GLB was produced." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - uses: pnpm/action-setup@v6
+        if: steps.pipeline.outputs.present == 'true'
+      - uses: actions/setup-node@v7
+        if: steps.pipeline.outputs.present == 'true'
+        with:
+          node-version: 22
+          cache: pnpm
+      - if: steps.pipeline.outputs.present == 'true'
+        run: pnpm install --frozen-lockfile
+
+      # The CLI arguments below must match what #16 ships; adjust when it lands.
+      - name: Overview and per-node detail
+        if: steps.pipeline.outputs.present == 'true'
+        run: |
+          /usr/bin/time -v -o work/time-pipeline.txt \
+            pnpm --filter ./tools/asset-pipeline run pipeline -- \
+              --input work/voron-2.4r2.glb \
+              --config tools/asset-pipeline/configs/voron-2.4r2.json \
+              --source-repo "$VORON2_REPO" --source-commit "$VORON2_COMMIT" --source-path "$STEP_ZIP_PATH" \
+              --out "out/cad/voron-2.4r2/${VORON2_COMMIT}"
+          {
+            echo "### Asset pipeline"
+            echo "- Time: $(grep 'Elapsed (wall clock)' work/time-pipeline.txt | awk '{print $NF}')"
+            echo "- Peak memory: $(( $(grep 'Maximum resident' work/time-pipeline.txt | awk '{print $NF}') / 1024 )) MB"
+            echo "- Files: $(find out/cad -type f | wc -l)"
+            echo "- Overview: $(( $(stat -c %s "out/cad/voron-2.4r2/${VORON2_COMMIT}/overview.glb") / 1024 )) KiB"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Check Pages limits
+        if: steps.pipeline.outputs.present == 'true'
+        run: |
+          big=$(find out/cad -type f -size +25M)
+          if [ -n "$big" ]; then echo "::error::Files over 25 MiB (Cloudflare Pages limit):"; echo "$big"; exit 1; fi
+
+      - uses: actions/upload-artifact@v5
+        with:
+          name: cad-voron-2.4r2-${{ env.VORON2_COMMIT }}
+          path: |
+            work/voron-2.4r2.glb
+            work/time-*.txt
+            out/cad
+          retention-days: 30
+
+      # Restored by deploy-dev's pages job (restore-keys match the newest entry).
+      - uses: actions/cache/save@v4
+        if: steps.pipeline.outputs.present == 'true'
+        with:
+          path: out/cad
+          key: cad-voron-2.4r2-${{ env.VORON2_COMMIT }}-${{ hashFiles('tools/**') }}-${{ github.run_id }}

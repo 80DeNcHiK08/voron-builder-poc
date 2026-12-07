@@ -81,6 +81,23 @@ jobs:
         run: pnpm --filter @voron-builder/web build
         env:
           GIT_SHA: ${{ github.sha }}
+      # CAD assets come from the "CAD assets" workflow through the Actions cache.
+      # Missing until that workflow has run with the asset pipeline (#16, #17).
+      - name: Restore CAD assets
+        id: cad
+        uses: actions/cache/restore@v4
+        with:
+          path: out/cad
+          key: cad-voron-2.4r2-none
+          restore-keys: cad-voron-2.4r2-
+      - name: Add CAD assets to the site
+        run: |
+          if [ -d out/cad ]; then
+            cp -R out/cad apps/web/dist/cad
+            echo "CAD assets included: ${{ steps.cad.outputs.cache-matched-key }}" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "No CAD assets in the cache yet; deploying the app without them." >> "$GITHUB_STEP_SUMMARY"
+          fi
       - name: Check static asset limits (25 MiB per file, 20,000 files)
         run: |
           count=$(find apps/web/dist -type f | wc -l)
