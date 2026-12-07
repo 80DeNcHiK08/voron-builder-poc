@@ -6,7 +6,7 @@ Decided by the owner:
 
 - First goal: Voron 2.4 R2 builds based on the **Formbot 2.4 R2 Pro+** kit.
 - The **Formbot 2.4 R2 Ultra** is modelled as **Pro+ plus Formbot's Pro+ to Ultra upgrade kit**: two kit profiles, Pro+ as the base and Ultra as a delta on top of it (adds, removes, substitutions). Formbot's store now sells only the Ultra.
-- The official BoM comes from the vorondesign.com configurator. Reusing its data is fine because it derives from Voron's GPL-3.0 designs; attribution and a source link stay on every page that shows it. The site's own terms were not checked.
+- The official BoM comes from the vorondesign.com configurator. The owner considers reusing its data fine because it derives from Voron's GPL-3.0 designs. Attribution and a source link stay on every page that shows it, and the data is fetched from a pinned export (format still to be found), never copied by hand. The site's own terms are not checked yet; check them before the BoM data ships.
 - v0.1 has **no backend**: no accounts, no database.
 - Dev runs on **Cloudflare Pages behind Cloudflare Access**. Only the owner and the agents may reach it. See `docs/adr/0004-dev-on-cloudflare-pages.md`.
 - v0.1 includes a **guide sample**.
@@ -32,8 +32,7 @@ A kit is a **preset on top of the official 2.4 R2**, not a separate printer.
 - **Kit profile:** one versioned YAML file per kit variant and revision. It sets the size, the option choices and the mods the kit implies. It lists the bought items in the box, which official BoM lines each item covers, and kit substitutions (for example Manta M8P with CB1 instead of Octopus and Raspberry Pi).
 - **Kit hardware that the official CAD lacks** (Tap, the Manta M8P mount, the CAN toolhead board, the umbilical mount, and so on) is modelled as **mods**. The kit therefore uses the plugin system, and part of the launch mod set comes from the kit.
 - **BoM columns:** *in kit*, *buy separately* (what mods add beyond the kit) and *print* (with the kit's printed-part changes applied).
-
-- **Kit deltas:** a profile can extend another profile and list only its differences. `formbot-2.4r2-ultra` extends `formbot-2.4r2-pro-plus` with the upgrade kit: adds (Cartographer sensor and nozzle scrubber, camera, RGB strips), substitutions (Cartographer instead of Tap as Z endstop and bed mesh) and parts the Ultra no longer uses. Parts marked "unused in Ultra (inferred)" stay marked until Formbot confirms them.
+- **Kit deltas:** a profile can extend another profile and list only its differences. `formbot-2.4r2-ultra` extends `formbot-2.4r2-pro-plus` with the upgrade kit: adds (Cartographer sensor and nozzle scrubber, camera, RGB strips), substitutions (Cartographer instead of Tap as Z endstop and bed mesh) and parts the Ultra no longer uses. Parts the Ultra probably no longer uses (Tap, the LED tube, the runout sensor; see the research doc) are marked as inferred until Formbot confirms them. The `extends` field changes the kit profile schema (#13); record it in an ADR when that schema is built.
 
 Kit contents change between revisions, so each profile carries a revision and a source. Kit facts live in `docs/research/formbot-pro-plus.md`. Other Formbot variants come later.
 
