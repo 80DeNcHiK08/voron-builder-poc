@@ -92,7 +92,7 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
           # 0 occurrences without geometry was the risk test's pass condition.
           empty=$(jq -r .occurrences_without_geometry "$report")
-          if [ "$empty" != 0 ]; then echo "::warning::$empty part occurrences got no geometry"; fi
+          if [ "$empty" != 0 ]; then echo "::error::$empty part occurrences got no geometry"; exit 1; fi
 
       - name: Detect the asset pipeline
         id: pipeline
@@ -149,9 +149,12 @@ jobs:
             out/cad
           retention-days: 30
 
-      # Restored by deploy-dev's pages job (restore-keys match the newest entry).
+      # Restored by deploy-dev's pages job. The key prefix hashes tools/ and this
+      # workflow (which pins the Voron-2 commit), so deploy-dev only restores
+      # assets built from the same converter, pipeline and source. Caches are
+      # only restorable from main, so run this workflow on main.
       - uses: actions/cache/save@v4
         if: steps.pipeline.outputs.present == 'true'
         with:
           path: out/cad
-          key: cad-voron-2.4r2-${{ env.VORON2_COMMIT }}-${{ hashFiles('tools/**') }}-${{ github.run_id }}
+          key: cad-voron-2.4r2-${{ hashFiles('tools/**', '.github/workflows/assets.yml') }}-${{ github.run_id }}

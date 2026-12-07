@@ -88,8 +88,10 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: out/cad
-          key: cad-voron-2.4r2-none
-          restore-keys: cad-voron-2.4r2-
+          # Same prefix as the save step in assets.yml: only assets built from the
+          # current tools/ and pinned source match. A stale entry is never used.
+          key: cad-voron-2.4r2-${{ hashFiles('tools/**', '.github/workflows/assets.yml') }}-none
+          restore-keys: cad-voron-2.4r2-${{ hashFiles('tools/**', '.github/workflows/assets.yml') }}-
       - name: Add CAD assets to the site
         run: |
           if [ -d out/cad ]; then
