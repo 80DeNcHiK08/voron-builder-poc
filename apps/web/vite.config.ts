@@ -6,6 +6,9 @@ import { defineConfig } from 'vitest/config'
 
 // https://vite.dev/config/
 export default defineConfig({
+  define: {
+    __GIT_SHA__: JSON.stringify(process.env.GIT_SHA ?? ''),
+  },
   plugins: [
     // Must come before the React plugin.
     tanstackRouter({ target: 'react', autoCodeSplitting: true }),
