@@ -14,3 +14,9 @@ test('viewer renders a WebGL canvas', async ({ page }) => {
   await page.getByRole('link', { name: '3D viewer' }).click()
   await expect(page.getByTestId('viewer').locator('canvas')).toBeVisible()
 })
+
+test('configurator page shows the build footer', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.getByRole('heading', { name: 'Configurator' })).toBeVisible()
+  await expect(page.getByRole('contentinfo')).toContainText(/^Build \S+$/)
+})

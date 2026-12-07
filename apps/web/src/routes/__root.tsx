@@ -1,5 +1,6 @@
 import type { QueryClient } from '@tanstack/react-query'
 import { createRootRouteWithContext, Link, Outlet } from '@tanstack/react-router'
+import { BuildFooter } from '@/components/build-footer'
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   component: RootLayout,
@@ -22,6 +23,7 @@ function RootLayout() {
       <main className="p-6">
         <Outlet />
       </main>
+      <BuildFooter />
     </div>
   )
 }
