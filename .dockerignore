@@ -1,0 +1,8 @@
+.git
+**/node_modules
+**/dist
+**/.turbo
+**/test-results
+**/playwright-report
+.github
+docs

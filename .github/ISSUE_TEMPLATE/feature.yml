@@ -1,0 +1,29 @@
+name: Feature or bug (written by the product owner)
+description: A unit of work for the engineer agent. Needs testable acceptance criteria.
+body:
+  - type: input
+    id: spec
+    attributes:
+      label: Spec
+      description: Path of the spec file, for example docs/specs/0001-show-build-info.md
+    validations:
+      required: true
+  - type: textarea
+    id: story
+    attributes:
+      label: User story
+      description: As a ..., I want ..., so that ...
+    validations:
+      required: true
+  - type: textarea
+    id: criteria
+    attributes:
+      label: Acceptance criteria
+      description: A checklist of observable, testable behaviour.
+      placeholder: "- [ ] ..."
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Out of scope
