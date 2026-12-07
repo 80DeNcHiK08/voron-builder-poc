@@ -10,6 +10,7 @@ import re
 import sys
 from collections import Counter, defaultdict
 
+# Generic part types; the empty alternative at the end matches empty names on purpose.
 GENERIC = re.compile(r"^(SOLID|COMPOUND|COMPSOLID|SHELL|FACE|Body\d*|Solid\d*|Part\d*|Component\d*|(?!(?:250|300|350)$)\d+|)$", re.I)
 COPY_SUFFIX = re.compile(r"\s*\(\d+\)$")
 SOLID_TYPES = {"MANIFOLD_SOLID_BREP", "BREP_WITH_VOIDS", "SHELL_BASED_SURFACE_MODEL", "FACETED_BREP"}
