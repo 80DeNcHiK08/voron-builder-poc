@@ -44,6 +44,22 @@ The tool works from public Voron designs that are published under GPL-3.0: [Voro
 
 [GNU General Public License v3.0](LICENSE).
 
+## Development
+
+Requires Node.js 22 or newer and [pnpm](https://pnpm.io) (the version is pinned in `package.json`).
+
+```sh
+pnpm install
+pnpm dev          # Vite dev server for apps/web
+pnpm lint
+pnpm typecheck
+pnpm test         # Vitest
+pnpm build
+pnpm test:e2e     # Playwright, needs `pnpm --filter @voron-builder/web exec playwright install` once
+```
+
+Layout: `apps/web` is the React app, `packages/core` holds the shared schema and resolver (used by the browser and, later, CI). The demo catalog in the app is placeholder data, not real Voron data.
+
 ## Contributing
 
 Not open yet.
