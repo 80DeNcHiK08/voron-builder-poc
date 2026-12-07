@@ -36,6 +36,12 @@ jobs:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           # Agent pull requests are pushed by the Claude app, which is a bot.
           allowed_bots: "claude,claude[bot]"
+          # Agent pull requests are authored by a bot that the action does not
+          # treat as a user with write access, so with the default (true) it
+          # denies the reviewer's Write(verdict.json) and the check fails. The
+          # reviewer's tools are limited to read-only git and gh commands, a
+          # PR comment, and the verdict file, so nothing from the PR is run.
+          restrict_untrusted_prs: "false"
           prompt: |
             You are the reviewer. Read and follow .claude/agents/reviewer.md and CLAUDE.md.
 
