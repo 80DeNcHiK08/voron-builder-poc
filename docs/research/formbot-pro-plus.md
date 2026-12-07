@@ -9,7 +9,7 @@ Issue: #9. Checked 2026-12-07. Every line names its source in brackets; the sour
 - Formbot still sells Pro+ parts: a complete wiring harness for the 2.4 R2 Pro+, and an upgrade kit from Pro+ to Ultra (US$49) [S2].
 - A US/EU reseller describing itself as an authorised Formbot reseller still lists a Pro+ kit; the date of that page copy is unknown [S9].
 
-**Decision for the owner:** v0.1 targets Pro+ (decided 2026-12-07). New buyers from Formbot's own store now get the Ultra. Options: keep Pro+, switch to Ultra, or model Ultra as Pro+ plus the upgrade kit. The kit model in `docs/product/mvp-scope.md` supports any of these.
+**Decision for the owner:** v0.1 targets Pro+, as decided on 2026-12-07 (`docs/product/mvp-scope.md`). That decision came before this finding, and the owner has not yet decided between Pro+ and Ultra in light of it. New buyers from Formbot's own store now get the Ultra. Options: keep Pro+, switch to Ultra, or model Ultra as Pro+ plus the upgrade kit. The kit model in `docs/product/mvp-scope.md` supports any of these.
 
 ## Pro+ components
 
@@ -28,7 +28,8 @@ Issue: #9. Checked 2026-12-07. Every line names its source in brackets; the sour
 | Hotend | V6-type all-metal by default; Phaetus Dragon optional | [S7] [S9] |
 | Umbilical | CAN umbilical with a PG7 gantry mount, instead of X/Y cable chains | [S4] [S5] [S7] |
 | Display | BTT HDMI5 V1.2 5" touchscreen | [S4] [S5] [S7] [S9] |
-| Power supply | 200 W [S9]; Meanwell LRS-200-24 in one build log [S7] | [S7] [S9] |
+| Power supply, rating | 200 W | [S9] |
+| Power supply, model | Meanwell LRS-200-24 (one build log) | [S7] |
 | Air filter | Nevermore (Formbot printed parts based on Nevermore V5 Duo) | [S4] [S5] [S9] |
 | Lighting | LED tube on the rear top extrusion | [S5] |
 | Filament runout sensor | Included, plugged into the toolhead | [S5] |
@@ -59,7 +60,7 @@ Upstream sources named in that folder: VoronDesign Voron-2, Voron-Stealthburner 
 
 ## Kit hardware not in the official 2.4 R2 CAD (kit mods)
 
-The official STEP (see `docs/research/2.4-occurrences.md`) contains Stealthburner with CW2 and a Revo Voron toolhead, Octopus and Spider boards, a Raspberry Pi, an Omron TL-Q5MC2 inductive probe, D2F XY endstops, a Mini12864 display, Meanwell LRS-200-24 and RS-25 supplies, X/Y and Z cable chains and the exhaust filter [S12]. It has none of the following, so each becomes a kit mod:
+The official STEP [S12] was inspected by parsing its text and listing its `PRODUCT` names (no CAD kernel); the full analysis is in PR #28. It contains Stealthburner with CW2 and a Revo Voron toolhead, Octopus and Spider boards, a Raspberry Pi, an Omron TL-Q5MC2 inductive probe, D2F XY endstops, a Mini12864 display, Meanwell LRS-200-24 and RS-25 supplies, X/Y and Z cable chains and the exhaust filter. It has none of the following, so each becomes a kit mod:
 
 | Kit mod | Replaces in the official build | Sources |
 | --- | --- | --- |
@@ -73,7 +74,6 @@ The official STEP (see `docs/research/2.4-occurrences.md`) contains Stealthburne
 | LED tube | Adds | [S5] |
 | Filament runout sensor | Adds | [S5] |
 | Nozzle brush holder | Adds | [S5] |
-| V6-type hotend mount | Revo Voron toolhead parts | [S9] [S12] |
 
 ## Official 2.4 R2 BoM source
 
@@ -90,6 +90,7 @@ The official STEP (see `docs/research/2.4-occurrences.md`) contains Stealthburne
 - PSU: model and count for Pro+ beyond "200 W".
 - Panel materials and thicknesses; whether the deck is ACM (reported for Formbot's earlier Pro kit, not confirmed for Pro+).
 - The exact printed-part list in Formbot's printed-parts kit [S3].
+- Hotend mount: the official STEP has Revo Voron toolhead parts [S12] and the kit ships a V6-type hotend [S9]. Whether that needs a separate hotend-mount kit mod, and what it would replace, is not confirmed.
 - Size-specific items: extrusion lengths, rails, belts, panels.
 - The configurator BoM: export format, and whether its data may be reused (license).
 
@@ -106,5 +107,5 @@ The official STEP (see `docs/research/2.4-occurrences.md`) contains Stealthburne
 - [S9] 3DPrintersBay, Voron 2.4 R2 Pro+ kit page: https://www.3dprintersbay.com/voron-2 (stored copy, date unknown).
 - [S10] Voron forum, "Formbot Voron 2.4r2 pro with Manta M8Pv1.1 & CB1": https://forum.vorondesign.com/threads/formbot-voron-2-4r2-pro-with-manta-m8pv1-1-cb1-no-mcu.2008
 - [S11] Voron forum, "Voron 2.4R2 Pro Plus Programming": https://forum.vorondesign.com/threads/voron-2-4r2-pro-plus-programming.1674
-- [S12] VoronDesign/Voron-2, commit `7b32e405f0719881cca782500c822e01e3b16bf2`, `CAD/Voron_2.4r2_Assembly_STEP.zip`; analysis in `docs/research/2.4-occurrences.md`.
+- [S12] VoronDesign/Voron-2, commit `7b32e405f0719881cca782500c822e01e3b16bf2`, file `CAD/Voron_2.4r2_Assembly_STEP.zip`, SHA-256 `36c6c58e096aa89aa05a0ef22f3b49cbceedc950424332772461ab0c779cc1c6`. Inspected by a plain-text parse of the STEP inside (`Voron_2.4r2_Assembly.step`): `PRODUCT` names and the assembly tree. Full analysis and script: PR #28.
 - [S13] Voron documentation, Sourcing Information: https://docs.vorondesign.com/sourcing.html (checked 2026-12-07).
