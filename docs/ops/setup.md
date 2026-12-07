@@ -28,7 +28,7 @@ Settings → Rules → Rulesets → New branch ruleset, targeting the default br
 
 Settings → Environments:
 
-- `dev`: deployment branches limited to `main`. No reviewers.
+- `dev`: deployment branches limited to `main`. No reviewers. Holds the Cloudflare secrets from section 7.
 - `production`: deployment branches limited to `main`, **Required reviewers: you**. Leave "Prevent self-review" off, otherwise you cannot approve your own promotion. Environments with required reviewers are free here because the repository is public.
 
 ## 6. Actions hygiene for a public repository
@@ -38,15 +38,34 @@ Settings → Actions → General:
 - Fork pull request workflows: **Require approval for all outside collaborators**.
 - Workflow permissions: **Read repository contents** by default (each workflow asks for what it needs).
 
-## 7. Dev server
+## 7. Dev on Cloudflare Pages behind Cloudflare Access
 
-The dev server pulls the image; GitHub holds no credentials for it.
+Dev is the static app on Cloudflare Pages, reachable only through Cloudflare Access: you log in with your email, the agents use a service token. The `deploy-dev` workflow deploys every merge to `main`; its `access-check` job proves the gate after each deploy and once a day. The image job still runs because Promote to prd re-tags that image.
 
-1. After the first merge to `main`, find the package under your profile → Packages and make `voron-builder-poc` public. Otherwise log in on the server with a token that only has `read:packages`.
-2. Create a dedicated user on the server for dev, with no access to other projects' files. Copy `docker/compose.dev.yml` there.
-3. Run it: `docker compose -f compose.dev.yml up -d`. The app listens on `127.0.0.1:8081` only.
-4. Pull new builds on a schedule, for example every 5 minutes: `docker compose -f compose.dev.yml pull -q && docker compose -f compose.dev.yml up -d`.
-5. Put a reverse proxy with a login in front (for example Cloudflare Access, or basic auth) and serve it on its own hostname. Dev should not be open to everyone.
+### 7.1 Pages project and deploy token
+
+1. Create a free Cloudflare account. Note the **Account ID** (shown on the account home page and in Workers & Pages).
+2. Create the project for direct upload: Workers & Pages → Create → Pages → **Upload assets**, name it `vbt-dev`, upload any small folder once so the project exists. Or from a terminal: `npx wrangler pages project create vbt-dev --production-branch main`. Another name works too; then set the repository variable `PAGES_PROJECT` to it.
+3. Create an API token: My Profile → API Tokens → Create Token → **Custom token**. Permission: Account → **Cloudflare Pages** → **Edit**, for your account only. No zone permissions.
+4. In GitHub, Settings → Environments → `dev` → add the environment secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. Paste them only there.
+
+### 7.2 Access on the dev URLs
+
+1. Workers & Pages → `vbt-dev` → Settings → General → **Enable access policy**. This protects preview URLs (`*.vbt-dev.pages.dev`) only.
+2. To also protect `vbt-dev.pages.dev`, follow Cloudflare's Pages "Known issues → Enable Access on your `*.pages.dev` domain": Manage the policy → Access → Applications → the project → Configure → remove the `*` from the subdomain → save (rename the application if it complains). Then go back to Settings → General and **Enable access policy** again. You end up with two Access applications: one for `vbt-dev.pages.dev`, one for the previews.
+3. In both applications the Allow policy includes **only your email** (login method: one-time PIN).
+4. Zero Trust → Access controls → Service credentials → **Service Tokens** → create `agents`. Copy the Client ID and Client Secret at once; the secret is shown only once. Add them to the `dev` environment as `CF_ACCESS_CLIENT_ID` and `CF_ACCESS_CLIENT_SECRET`.
+5. In both applications add a second policy: action **Service Auth**, include **Service Token** → `agents` (or a Service Token Tag you gave it).
+
+### 7.3 Check
+
+- Logged out, `https://vbt-dev.pages.dev/` and any `https://<anything>.vbt-dev.pages.dev/` show the Cloudflare Access login.
+- Your email gets a code and lets you in; another address gets no code.
+- The `access-check` job is green after each deploy and on its daily run. If it fails, treat dev as exposed until it is green again.
+
+### 7.4 Retire the VPS dev container
+
+Once Pages works, stop it on the VPS (`docker compose -f compose.dev.yml down`) and remove its pull schedule.
 
 ## 8. First run
 

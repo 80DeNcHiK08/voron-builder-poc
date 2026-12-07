@@ -1,25 +1,40 @@
 name: Deploy dev
 
-# Every merge to main builds one image and publishes it as :dev. The dev server
-# pulls it itself (see docs/ops/setup.md), so GitHub holds no credentials for it.
+# Every merge to main:
+# - builds one image and publishes it as :dev and :sha-<commit> (Promote to prd
+#   re-tags that image), and
+# - deploys the static app to Cloudflare Pages, where dev is served behind
+#   Cloudflare Access (only the owner and the agents' service token get in).
+# After each deploy, and once a day, access-check proves the gate still holds.
+# Setup: docs/ops/setup.md, section 7.
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '17 4 * * *'
+  workflow_dispatch:
 
 permissions:
   contents: read
-  packages: write
 
 concurrency:
   group: deploy-dev
   cancel-in-progress: false
 
+env:
+  # Pages project name. Override with the repository variable PAGES_PROJECT.
+  PAGES_PROJECT: ${{ vars.PAGES_PROJECT || 'vbt-dev' }}
+
 jobs:
   image:
     name: image
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     environment: dev
+    permissions:
+      contents: read
+      packages: write
     steps:
       - uses: actions/checkout@v7
       - uses: docker/setup-buildx-action@v4
@@ -41,3 +56,110 @@ jobs:
             GIT_SHA=${{ github.sha }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+  pages:
+    name: pages
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: dev
+    outputs:
+      deployment_url: ${{ steps.deploy.outputs.url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Build
+        run: pnpm --filter @voron-builder/web build
+        env:
+          GIT_SHA: ${{ github.sha }}
+      - name: Check Pages limits (25 MiB per file, 20,000 files)
+        run: |
+          count=$(find apps/web/dist -type f | wc -l)
+          big=$(find apps/web/dist -type f -size +25M)
+          echo "Files: $count"
+          if [ "$count" -gt 20000 ]; then echo "::error::$count files, Pages allows 20,000"; exit 1; fi
+          if [ -n "$big" ]; then echo "::error::Files over 25 MiB:"; echo "$big"; exit 1; fi
+      - name: Deploy to Cloudflare Pages
+        id: deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          pnpm dlx wrangler@4 pages deploy apps/web/dist \
+            --project-name "$PAGES_PROJECT" \
+            --branch main \
+            --commit-hash "$GITHUB_SHA" \
+            --commit-dirty=false 2>&1 | tee deploy.log
+          url=$(grep -oE "https://[a-z0-9-]+\.${PAGES_PROJECT}\.pages\.dev" deploy.log | tail -n 1 || true)
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          echo "Deployed: ${url:-unknown}, production https://${PAGES_PROJECT}.pages.dev/" >> "$GITHUB_STEP_SUMMARY"
+
+  access-check:
+    name: access-check
+    needs: pages
+    # Runs after a deploy, and alone on the daily schedule (pages is skipped then).
+    if: always() && (needs.pages.result == 'success' || needs.pages.result == 'skipped')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: dev
+    env:
+      CLIENT_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
+      CLIENT_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
+      DEPLOYMENT_URL: ${{ needs.pages.outputs.deployment_url }}
+    steps:
+      - name: Check the gate
+        run: |
+          set -u
+          fail=0
+          bad() { echo "::error::$1"; fail=1; }
+
+          # Production URL, this deployment's own URL (if known), and a made-up
+          # subdomain that must be caught by the preview (wildcard) policy.
+          urls="https://${PAGES_PROJECT}.pages.dev/ https://access-probe.${PAGES_PROJECT}.pages.dev/"
+          if [ -n "${DEPLOYMENT_URL}" ]; then urls="$urls ${DEPLOYMENT_URL}/"; fi
+
+          for url in $urls; do
+            echo "== $url"
+
+            # 1. Logged out: must be redirected to Cloudflare Access or refused.
+            read -r code location < <(curl -s -o /dev/null -w '%{http_code} %{redirect_url}\n' "$url")
+            case "$code" in
+              302|303) case "$location" in
+                         *cloudflareaccess.com*) echo "logged out: $code to Access login" ;;
+                         *) bad "$url logged out: redirected to '$location', not to Access" ;;
+                       esac ;;
+              401|403) echo "logged out: $code" ;;
+              *) bad "$url logged out: got $code, expected a redirect to Access or 401/403" ;;
+            esac
+
+            # 2. Wrong service token: must not get the app.
+            code=$(curl -s -o /dev/null -w '%{http_code}' \
+              -H 'CF-Access-Client-Id: wrong.access' -H 'CF-Access-Client-Secret: wrong' "$url")
+            if [ "$code" = 200 ]; then bad "$url wrong token: got 200"; else echo "wrong token: $code"; fi
+
+            # 3. The agents' service token: must get the app, marked noindex.
+            # The made-up subdomain has no deployment behind it, so only check that
+            # the token passes Access there (anything but a redirect to the login).
+            curl -s -D headers.txt -o body.html \
+              -H "CF-Access-Client-Id: ${CLIENT_ID}" -H "CF-Access-Client-Secret: ${CLIENT_SECRET}" "$url"
+            code=$(awk 'NR==1{print $2}' headers.txt)
+            case "$url" in
+              *access-probe*)
+                if grep -qi '^location:.*cloudflareaccess.com' headers.txt; then
+                  bad "$url agent token: sent to the Access login"
+                else
+                  echo "agent token: $code (passes Access)"
+                fi ;;
+              *)
+                if [ "$code" != 200 ]; then bad "$url agent token: got $code, expected 200"; continue; fi
+                grep -q 'id="root"' body.html || bad "$url agent token: 200 but not the app"
+                grep -qi '^x-robots-tag:.*noindex' headers.txt || bad "$url agent token: no X-Robots-Tag noindex header"
+                echo "agent token: 200, app served" ;;
+            esac
+          done
+          exit $fail
