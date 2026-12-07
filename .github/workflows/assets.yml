@@ -52,7 +52,7 @@ jobs:
             exit 1
           fi
 
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
           cache: pip
@@ -69,18 +69,30 @@ jobs:
           step=$(find work/step -iname '*.step' -o -iname '*.stp' | head -n 1)
           [ -n "$step" ] || { echo "::error::no STEP file in the zip"; exit 1; }
           echo "STEP_FILE=$step" >> "$GITHUB_ENV"
+          # GPL-3.0: ship the license and the source with everything derived.
+          git clone -q --depth 1 --filter=blob:none --no-checkout "https://github.com/${VORON2_REPO}" work/voron2
+          git -C work/voron2 fetch -q --depth 1 origin "$VORON2_COMMIT"
+          git -C work/voron2 checkout -q "$VORON2_COMMIT" -- LICENSE
+          cp work/voron2/LICENSE out/cad/LICENSE-Voron-2
+          echo "Derived from https://github.com/${VORON2_REPO}/tree/${VORON2_COMMIT} (${STEP_ZIP_PATH}), GPL-3.0, by Voron Design." > out/cad/SOURCE.txt
 
       - name: STEP to GLB
         run: |
           /usr/bin/time -v -o work/time-step.txt \
             tools/step-to-glb/run.sh "$STEP_FILE" work/voron-2.4r2.glb "$MESH"
+          report=work/voron-2.4r2.glb.report.json
           {
             echo "### STEP to GLB ($MESH)"
             echo "- Source: ${VORON2_REPO}@${VORON2_COMMIT} ${STEP_ZIP_PATH}"
-            echo "- Time: $(grep 'Elapsed (wall clock)' work/time-step.txt | awk '{print $NF}')"
-            echo "- Peak memory: $(( $(grep 'Maximum resident' work/time-step.txt | awk '{print $NF}') / 1024 )) MB"
-            echo "- GLB size: $(( $(stat -c %s work/voron-2.4r2.glb) / 1048576 )) MB"
+            echo "- Wall clock: $(grep 'Elapsed (wall clock)' work/time-step.txt | awk '{print $NF}'), peak memory $(( $(grep 'Maximum resident' work/time-step.txt | awk '{print $NF}') / 1024 )) MB"
+            echo ""
+            echo "| Converter report | Value |"
+            echo "| --- | --- |"
+            jq -r 'to_entries[] | "| \(.key) | \(.value) |"' "$report"
           } >> "$GITHUB_STEP_SUMMARY"
+          # 0 occurrences without geometry was the risk test's pass condition.
+          empty=$(jq -r .occurrences_without_geometry "$report")
+          if [ "$empty" != 0 ]; then echo "::warning::$empty part occurrences got no geometry"; fi
 
       - name: Detect the asset pipeline
         id: pipeline
@@ -102,7 +114,7 @@ jobs:
       - if: steps.pipeline.outputs.present == 'true'
         run: pnpm install --frozen-lockfile
 
-      # The CLI arguments below must match what #16 ships; adjust when it lands.
+      # The CLI arguments below are assumed; align them with what #16 ships.
       - name: Overview and per-node detail
         if: steps.pipeline.outputs.present == 'true'
         run: |
@@ -126,11 +138,13 @@ jobs:
           big=$(find out/cad -type f -size +25M)
           if [ -n "$big" ]; then echo "::error::Files over 25 MiB (Cloudflare Pages limit):"; echo "$big"; exit 1; fi
 
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v7
         with:
           name: cad-voron-2.4r2-${{ env.VORON2_COMMIT }}
           path: |
             work/voron-2.4r2.glb
+            work/voron-2.4r2.glb.parts.csv
+            work/voron-2.4r2.glb.report.json
             work/time-*.txt
             out/cad
           retention-days: 30
