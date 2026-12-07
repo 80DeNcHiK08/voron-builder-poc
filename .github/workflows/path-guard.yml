@@ -1,0 +1,55 @@
+name: Path guard
+
+# Runs from the workflow on main, not from the pull request, so a pull request
+# cannot disable it. It never checks out or runs pull request code.
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  # Required check: "path-guard"
+  path-guard:
+    name: path-guard
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/github-script@v9
+        with:
+          script: |
+            // Paths that define how agents are allowed to work. Only the
+            // repository owner may change them.
+            const protectedPaths = [
+              /^\.github\//,
+              /^\.claude\//,
+              /^CLAUDE\.md$/,
+              /^Dockerfile$/,
+              /^docker\//,
+              /^docs\/ops\//,
+            ]
+            const pr = context.payload.pull_request
+            const owner = context.repo.owner.toLowerCase()
+            const author = pr.user.login.toLowerCase()
+            const files = await github.paginate(github.rest.pulls.listFiles, {
+              ...context.repo,
+              pull_number: pr.number,
+              per_page: 100,
+            })
+            const touched = files
+              .flatMap((f) => [f.filename, f.previous_filename].filter(Boolean))
+              .filter((name) => protectedPaths.some((re) => re.test(name)))
+            if (touched.length === 0) {
+              core.info('No protected paths touched.')
+              return
+            }
+            if (author === owner) {
+              core.info(`Protected paths touched by the owner (${author}): allowed.`)
+              return
+            }
+            core.setFailed(
+              `This pull request changes protected paths, which only @${context.repo.owner} may change:\n` +
+                touched.map((t) => `- ${t}`).join('\n'),
+            )

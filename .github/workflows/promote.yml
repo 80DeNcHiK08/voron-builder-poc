@@ -1,0 +1,42 @@
+name: Promote to prd
+
+# Manual. Re-tags the exact image that ran in dev as :prd. The `production`
+# environment requires your approval before the job starts.
+on:
+  workflow_dispatch:
+    inputs:
+      sha:
+        description: Full commit SHA on main whose dev image to promote (use an older SHA to roll back)
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  promote:
+    name: promote
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: production
+    env:
+      SHA: ${{ inputs.sha }}
+    steps:
+      - name: Check the input
+        run: |
+          if ! printf '%s' "$SHA" | grep -Eq '^[0-9a-f]{40}$'; then
+            echo "::error::sha must be a full 40-character commit SHA"
+            exit 1
+          fi
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Re-tag the image
+        run: |
+          IMAGE="ghcr.io/${GITHUB_REPOSITORY,,}"
+          docker buildx imagetools create --tag "$IMAGE:prd" "$IMAGE:sha-$SHA"
+          docker buildx imagetools inspect "$IMAGE:prd"

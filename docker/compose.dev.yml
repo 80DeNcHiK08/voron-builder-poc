@@ -1,0 +1,21 @@
+# Runs the dev environment on the VPS. It is isolated from other projects on the
+# host: own network, no shared volumes, resource limits.
+# See docs/ops/setup.md.
+services:
+  web:
+    image: ghcr.io/80denchik08/voron-builder-poc:dev
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8081:8080"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 128m
+    cpus: 0.5
+    networks: [voron-dev]
+
+networks:
+  voron-dev:
