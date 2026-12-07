@@ -1,0 +1,17 @@
+{
+  "title": "Example mod",
+  "creator": "Example Author",
+  "description": "A fictional mod used as a test fixture.",
+  "printer_compatibility": ["Voron2.4"],
+  "cad": "example.step",
+  "images": ["images/example.png"],
+  "id": "example-mod",
+  "version": "1.0.0",
+  "license": "GPL-3.0-only",
+  "source": { "repo": "example/example-mods", "commit": "0123456789abcdef0123456789abcdef01234567", "path": "example-mod" },
+  "requires": [],
+  "conflicts": [],
+  "replaces": [],
+  "bom": [{ "part": "example-screw", "quantity": 4 }],
+  "attach_points": [{ "name": "frame-corner", "part": "example-bracket" }]
+}
