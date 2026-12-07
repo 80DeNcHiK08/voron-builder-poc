@@ -58,7 +58,7 @@ jobs:
             Write verdict.json last, once, after the comment is posted.
           claude_args: >-
             --max-turns 25
-            --allowedTools "Read,Grep,Glob,Write(./verdict.json),Write(/verdict.json),Bash(git diff:*),Bash(git log:*),Bash(git show:*),Bash(gh pr view:*),Bash(gh pr diff:*),Bash(gh pr comment:*),Bash(gh issue view:*)"
+            --allowedTools "Read,Grep,Glob,Write,Bash(git diff:*),Bash(git log:*),Bash(git show:*),Bash(gh pr view:*),Bash(gh pr diff:*),Bash(gh pr comment:*),Bash(gh issue view:*)"
 
       - name: Enforce the verdict
         run: |
