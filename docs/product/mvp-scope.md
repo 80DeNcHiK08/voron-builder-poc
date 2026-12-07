@@ -1,114 +1,150 @@
 # MVP scope: v0.1
 
-Status: draft. Decided by the owner: Voron 2.4 r2 only, built with mods; the stack in the README; the rendering approach in section 3.5. Items marked **[decide]** are still open (section 8).
+Status: approved direction (owner, 2026-12-07). Scope document version v0.4.
+
+Decided by the owner:
+
+- First goal: Voron 2.4 R2 builds based on the **Formbot 2.4 R2 Pro+** kit.
+- v0.1 has **no backend**: no accounts, no database.
+- Dev runs on **Cloudflare Pages behind Cloudflare Access**. Only the owner and the agents may reach it. See `docs/adr/0004-dev-on-cloudflare-pages.md`.
+- v0.1 includes a **guide sample**.
+- The stack in the README and `docs/adr/0002-tech-stack.md`; the rendering approach in section 4.5.
+
+Open items are in section 10.
 
 ## 1. What the MVP must prove
 
-One question: **will a Voron builder use a configurator that turns choices plus mods into a correct BoM and a 3D model they can explore?**
+One question: **will a builder who starts from a Formbot 2.4 R2 Pro+ kit use a tool that shows what the kit covers, what each mod adds, and what they still have to buy and print, next to a 3D model they can explore?**
 
-The core loop: pick base printer and options → add mods → resolver checks conflicts → BoM (bought and printed) → 3D view with zoom into a node → save, share or export.
-
-If the loop works and people come back, guides and community uploads are added on top.
+The core loop: pick kit size → add mods → resolver checks conflicts → BoM split into *in kit*, *buy separately* and *print* → 3D view with zoom into a node → save, share or export.
 
 ## 2. Target user
 
-Someone planning a new Voron build, or adding mods to one, who today uses the official configurator, the mod list, a BoM spreadsheet and CAD files in separate tabs. Desktop first, but it must work on a phone.
+Someone who bought, or plans to buy, a Formbot 2.4 R2 Pro+ kit and wants to build it, maybe with mods. Today they use the official Voron manual, Formbot's notes and wiring diagram, the mod list, community guides and CAD in separate tabs. Desktop first, but it must work on a phone.
 
-## 3. In scope
+## 3. The kit model
 
-### 3.1 One base printer
+A kit is a **preset on top of the official 2.4 R2**, not a separate printer.
 
-Voron 2.4 r2 in 250, 300 and 350 sizes. Stock option groups only: size, toolhead (Stealthburner with Clockwork 2), probe (Tap vs stock), controller board (1 to 2 boards), power supply, panels. Each option maps to parts.
+- **Base:** the official 2.4 R2 CAD and BoM (GPL-3.0), fetched at a pinned commit.
+- **Kit profile:** one versioned YAML file per kit variant and revision. It sets the size, the option choices and the mods the kit implies. It lists the bought items in the box, which official BoM lines each item covers, and kit substitutions (for example Manta M8P with CB1 instead of Octopus and Raspberry Pi).
+- **Kit hardware that the official CAD lacks** (Tap, the Manta M8P mount, the CAN toolhead board, the umbilical mount, and so on) is modelled as **mods**. The kit therefore uses the plugin system, and part of the launch mod set comes from the kit.
+- **BoM columns:** *in kit*, *buy separately* (what mods add beyond the kit) and *print* (with the kit's printed-part changes applied).
 
-### 3.2 Configurator and resolver
+Kit contents change between revisions, so each profile carries a revision and a source. Kit facts live in `docs/research/formbot-pro-plus.md`. Other Formbot variants come later.
 
-- Option tree from data files (YAML plus Zod), not hard-coded UI.
-- Shared TypeScript resolver (`packages/core`) used by the browser and CI. Handles `requires`, `conflicts` and `replaces`, and explains why a choice is blocked.
-- Live summary: part counts, conflicts, warnings.
+## 4. In scope
 
-### 3.3 Mods (plugins), curated
+### 4.1 Base and kit
 
-- Data-only YAML manifests, extending the VoronUsers `.metadata.yml` with `requires`, `conflicts`, `replaces`, `bom`, `attach_points`.
+- Voron 2.4 R2 with the Formbot Pro+ kit in 250, 300 and 350 sizes.
+- A sourced Pro+ packing list with board revisions.
+
+### 4.2 Configurator and resolver
+
+- Option tree and kit profiles come from data files (YAML plus Zod), not from hard-coded UI.
+- One TypeScript resolver in `packages/core`, used by the browser and CI. It handles `requires`, `conflicts` and `replaces`, including kit items.
+- It explains why a choice is blocked, and shows "kit part left over" when a mod makes a kit part unused.
+
+### 4.3 Mods (plugins), curated
+
+- Data-only YAML manifests that extend the VoronUsers `.metadata.yml` with `requires`, `conflicts`, `replaces`, `bom` and `attach_points`.
 - Intake by pull request only. CI validates the schema and runs the converter.
-- Launch set of 5 to 10 mods, including Tap, chosen for popularity and for covering each manifest feature at least once.
-- Mod page: description, author, license, link to source, parts it adds, replaces or removes.
+- Launch set of 5 to 10 mods: the Pro+ kit mods first, then 3 to 5 popular mods that Formbot builders add.
+- Mod page: description, author, license, source link, and the parts it adds, replaces or removes.
 
-### 3.4 BoM
+### 4.4 BoM
 
-- Two lists: bought parts (fasteners, motion, electronics) and printed parts (file name, quantity, colour).
-- Totals by category; fasteners merged across base plus mods.
-- Validation target: for the stock config, the generated BoM matches the official 2.4 BoM line for line.
+- Bought parts split into *in kit* and *buy separately*. Printed parts with file name, quantity and colour (main or accent).
+- Fasteners merged across base, kit and mods, with spare counts where the kit ships extras.
+- Validation target: for the plain kit configuration, *buy separately* is empty and the printed list matches the kit's printed-part set.
 - Export as CSV and Markdown. No prices or vendor links in v0.1.
 
-### 3.5 3D viewer
+### 4.5 3D viewer
 
-- Zoomed out: heavily reduced overview geometry. Zoomed into a node: detail loaded and cached. Transparent and exploded views only inside a zoomed node.
-- Node tree (for example gantry → X carriage → toolhead) synced with the 3D view: click in tree ↔ highlight in 3D.
-- Mods appear in place, aligned by shared parts.
-- Clicking a part shows its BoM line and which mod or option it comes from.
+- Zoomed out: a heavily reduced overview model. Zoomed into a node: detail loaded and cached. Transparent and exploded views only inside a zoomed node.
+- Node tree (for example gantry → X carriage → toolhead) synced with the 3D view.
+- Kit mods and other mods appear in place, aligned by shared parts.
+- Clicking a part shows its BoM line and where it comes from: base, kit or a mod.
 
-### 3.6 Save, share, import, export
+### 4.6 Save, share, import, export
 
-- Build file: versioned JSON (base, options, mods with versions). Import and export.
-- Share link: config encoded in the URL, so no server is needed.
-- Autosave to the browser.
+- Build file: versioned JSON (kit profile and revision, options, mods with versions). Import and export.
+- Share link: the build encoded in the URL, so no server is needed.
+- Autosave in the browser.
 
-### 3.7 Guides: one vertical slice
+### 4.7 Guide sample
 
-Proves the format; not about coverage.
+Proves the format; it is not about coverage.
 
-- Assembly: one illustrated step guide on the 3D model, for the Tap assembly. Each step has highlighted parts, camera position, parts needed and short text.
-- Electronics: one pinout (SVG from our own YAML pin data, not vendor images) for one controller board, and one wiring map for the stock 2.4 electronics with that board.
-- The step format and pin data format are documented so contributors can add guides by pull request.
+- **Assembly:** an illustrated step guide on the 3D model for the **Tap assembly**. Each step has highlighted parts, a camera position, the parts needed, short text, and kit notes where Formbot hardware differs.
+- **Electronics:** a **Manta M8P pinout** (our own SVG from YAML pin data, board revision stated) and a **wiring map** of the Pro+ harness, including CB1, the CAN link and the EBB SB2209 toolhead board.
+- **Pin safety rule:** a wiring guide for Formbot's earlier 2.4 "Pro" kit had port errors that a Voron forum moderator warned could destroy electronics ([forum thread](https://forum.vorondesign.com/threads/attention-regarding-the-formbot-2-4-pro-kit.1323)). So every pin entry cites a source (vendor pin documents or schematic) and gets a second check before it ships.
+- The step format and the pin data format are documented so contributors can add guides by pull request.
 
-### 3.8 Platform
+### 4.8 Platform
 
-- Static SPA plus pre-converted assets (GLB, JSON). No accounts and no database in v0.1 **[decide]**.
-- CAD pipeline in GitHub Actions: STEP → overview GLB plus per-node detail GLBs → glTF-Transform.
-- Delivery: see `docs/adr/0003-delivery-pipeline.md`.
-- GPL-3.0 notices and attribution on every page that shows Voron-derived data.
+- Static SPA plus pre-converted assets (GLB, JSON). No accounts, no database. A backend comes only with accounts or user uploads.
+- CAD pipeline in GitHub Actions: STEP → overview GLB plus per-node detail GLBs (glTF-Transform).
+- Every file served from dev must be under 25 MiB (Cloudflare Pages limit), and a site has at most 20,000 files.
+- GPL-3.0 notices and attribution on every page that shows Voron-derived data. Formbot is named only as a kit source: no Formbot images or logos.
 
-## 4. Out of scope for v0.1 (rough order)
+### 4.9 Dev access
+
+- Dev is deployed to Cloudflare Pages and gated by Cloudflare Access: deny by default, the owner's email and an agents service token only.
+- Access is checked after every deploy and daily (logged out and wrong token refused, agent token allowed).
+- The code repository stays public. The gate keeps the running site unlisted, not the source.
+
+## 5. Out of scope for v0.1 (rough order)
 
 1. More guides: full 2.4 assembly, more boards and toolhead boards.
-2. Accounts (GitHub login), cloud-saved builds, public build gallery.
-3. User mods without a pull request: upload, server-side conversion, moderation.
-4. Second printer (Trident, then 0.2 and others).
-5. Klipper `printer.cfg` starter generated from the build.
-6. Vendor links, prices, kit comparisons.
-7. Build progress tracking.
-8. Localisation, offline mode.
+2. More kit profiles: other Formbot variants, then other vendors and self-sourced builds.
+3. Accounts, cloud-saved builds, a public build gallery (these bring in a backend).
+4. User mods without a pull request: upload, server-side conversion, moderation.
+5. A second printer (Trident, then 0.2).
+6. A Klipper `printer.cfg` starter generated from the build.
+7. Vendor links, prices, kit comparisons.
+8. Build progress tracking.
+9. Localisation, offline mode.
 
-## 5. Gates before building features
+## 6. Gates before building features
 
-These must pass first, in this order of risk:
+These must pass first:
 
-- The full 2.4 STEP converts in CI and produces both the overview and the per-node detail.
-- Zoom-in detail loads and caches acceptably on a phone.
-- The stock 2.4 BoM mapping matches the official BoM.
-- Alignment works for single-part mods and the full base.
-- Entering one mod's metadata takes under one hour.
+- **Risk 1:** the full 2.4 STEP converts in CI into an overview plus per-node detail.
+- **Risk 2:** zoom-in detail loads and caches acceptably on a phone.
+- **Risk 3:** the Pro+ packing list maps to the official BoM; the plain kit configuration gives an empty *buy separately* list; generic part names are handled (see `docs/research/2.4-occurrences.md`).
+- **Risk 4:** alignment works for the kit mods, single-part mods and the full base.
+- **Risk 5:** entering one mod's metadata takes under one hour.
+- **Risk 7:** the product name does not contain "Voron" or "Formbot".
+- **Risk 8:** the dev access gate passes its break tests.
+- **Kit source data:** a sourced Pro+ packing list and board revisions.
 
-## 6. Success criteria (draft numbers)
+## 7. Success criteria (draft numbers)
 
-- Stock 2.4 config: 100% of official BoM lines present, quantities equal.
-- Each launch mod: BoM delta and 3D placement checked by hand.
+- Plain kit configuration: *buy separately* is empty; the *in kit* list matches the packing list 100%; the printed list matches the kit's printed-part set.
+- Each launch mod: BoM change and 3D placement checked by hand.
+- Each pin entry in the guide sample has a source and a second check.
 - Phone: overview first frame under 3 s on 4G; zoom-in detail under 2 s the first time, instant when cached.
-- A new user configures a 2.4 with 3 mods and exports a BoM in under 10 minutes, without help.
-- Adding a mod by pull request: under 1 hour of metadata work, CI green without manual fixes.
+- A new user configures a Pro+ kit with 3 mods and exports the *buy separately* list in under 10 minutes, without help.
+- Dev: all access break tests pass.
 
-## 7. Milestones (sequence, not dates)
+## 8. Milestones (sequence, not dates)
 
-- **M0 Foundations:** repo, CI, converter pipeline on the full 2.4, data schemas, dev deploy.
-- **M1 Catalog and BoM:** 2.4 option tree, resolver, BoM export, build files and share links.
-- **M2 Viewer:** overview, node tree, zoom-in detail with caching, click to BoM.
-- **M3 Mods:** manifest format, the launch set, alignment in 3D, mod pages.
-- **M4 Guides slice:** Tap step guide, one pinout, one wiring map.
-- **M5 Release candidate:** polish, phone pass, notices, feedback form; owner tests on dev, then promotes.
+- **M0 Foundations:** CI, converter (overview plus detail), data schemas, dev deploy behind the access gate. Closes risks 1 and 8.
+- **M1 Kit and BoM:** kit profile format, Pro+ packing list, resolver, three-column BoM, build files and share links. Closes risk 3 and the kit source data gate.
+- **M2 Viewer:** overview, node tree, zoom-in detail with caching, click to BoM. Closes risk 2.
+- **M3 Mods:** manifest format, Pro+ kit mods, launch mods, alignment, mod pages. Closes risks 4 and 5.
+- **M4 Guide sample:** Tap step guide, Manta M8P pinout, Pro+ wiring map, all pin entries checked.
+- **M5 Release candidate:** polish, phone pass, notices, feedback form. The owner tests on dev, then promotes.
 
-## 8. Open decisions
+## 9. Where things are specified
 
-1. v0.1 without accounts or a backend (proposed), or accounts in v1.
-2. Guide slice: Tap plus one board (proposed), or ship guides in v0.2.
-3. Which controller board gets the first pinout.
-4. Launch mod list.
+- Feature specs: `docs/specs/0002` to `0007` for the first engineer issues.
+- Research: `docs/research/`.
+- Decisions: `docs/adr/`.
+
+## 10. Open decisions
+
+1. Popular mods for the launch set beyond the kit mods.
+2. Formbot's store now lists a 2.4 R2 **Ultra** kit and labels Pro+ material as old. Whether v0.1 stays on Pro+ or moves to Ultra is the owner's call (see `docs/research/formbot-pro-plus.md`).
