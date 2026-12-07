@@ -1,0 +1,8 @@
+{
+  "id": "example-bracket",
+  "name": "Example bracket",
+  "kind": "printed",
+  "category": "frame",
+  "colour": "accent",
+  "source": { "repo": "example/example-repo", "commit": "0123456789abcdef0123456789abcdef01234567", "path": "STLs/example-bracket.stl" }
+}
