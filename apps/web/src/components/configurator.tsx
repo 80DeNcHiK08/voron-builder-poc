@@ -1,4 +1,4 @@
-import { explain, resolve } from '@voron-builder/core'
+import { explain, resolve, t } from '@voron-builder/core'
 import { demoCatalog } from '@/lib/demo-catalog'
 import { useSelection } from '@/lib/selection'
 
@@ -8,10 +8,8 @@ export function Configurator() {
 
   return (
     <section className="max-w-xl space-y-4">
-      <h1 className="text-2xl font-semibold">Configurator</h1>
-      <p className="text-sm text-slate-600">
-        Placeholder options to show the resolver at work. This is not real Voron data.
-      </p>
+      <h1 className="text-2xl font-semibold">{t('ui.configurator.title')}</h1>
+      <p className="text-sm text-slate-600">{t('ui.configurator.placeholder')}</p>
       <ul className="space-y-2">
         {demoCatalog.map((item) => (
           <li key={item.id}>
@@ -28,12 +26,13 @@ export function Configurator() {
       </ul>
       <div role="status" className="rounded border border-slate-200 bg-white p-3 text-sm">
         {result.ok ? (
-          <p>Selection is consistent.</p>
+          <p>{t('ui.configurator.consistent')}</p>
         ) : (
           <ul className="list-disc pl-5">
-            {result.problems.map((problem) => (
-              <li key={explain(problem, demoCatalog)}>{explain(problem, demoCatalog)}</li>
-            ))}
+            {result.problems.map((problem, index) => {
+              const message = explain(problem, demoCatalog)
+              return <li key={`${index}:${message}`}>{message}</li>
+            })}
           </ul>
         )}
       </div>

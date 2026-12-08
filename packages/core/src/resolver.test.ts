@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { explain, itemSchema, resolve } from './index.ts'
+import { explain, itemSchema, messages, resolve, t, type Problem } from './index.ts'
 
 const catalog = [
   { id: 'stealthburner', name: 'Stealthburner' },
@@ -74,6 +74,23 @@ describe('resolve', () => {
       expect(explain({ type: 'replace-clash', part: 'x', items: ['a', 'b'] }, named)).toBe(
         'Mod A and Mod B both replace x',
       )
+    })
+  })
+
+  describe('message vocabulary', () => {
+    it('has an entry for every problem type', () => {
+      const types: Problem['type'][] = ['unknown', 'missing-requirement', 'conflict', 'replace-clash']
+      for (const type of types) expect(messages).toHaveProperty(`problem.${type}`)
+    })
+
+    it('fills placeholders and keeps unknown ones visible', () => {
+      expect(t('problem.conflict', { id: 'A', with: 'B' })).toBe('A conflicts with B')
+      expect(t('problem.conflict', { id: 'A' })).toBe('A conflicts with {with}')
+    })
+
+    it('uses a replacement vocabulary when given one', () => {
+      const other = { ...messages, 'problem.conflict': '{id} kolliderar med {with}' }
+      expect(t('problem.conflict', { id: 'A', with: 'B' }, other)).toBe('A kolliderar med B')
     })
   })
 

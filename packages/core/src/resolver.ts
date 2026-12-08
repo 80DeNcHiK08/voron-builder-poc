@@ -1,4 +1,5 @@
 import type { KitProfile } from './data-schemas.ts'
+import { t } from './messages.ts'
 import type { BomLine, Item } from './schema.ts'
 
 export type Problem =
@@ -143,12 +144,16 @@ export function explain(problem: Problem, catalog: readonly Item[]): string {
   const name = (id: string) => catalog.find((item) => item.id === id)?.name ?? id
   switch (problem.type) {
     case 'unknown':
-      return `${problem.id} is not in the catalog`
+      return t('problem.unknown', { id: problem.id })
     case 'missing-requirement':
-      return `${name(problem.id)} requires ${name(problem.requires)}`
+      return t('problem.missing-requirement', { id: name(problem.id), requires: name(problem.requires) })
     case 'conflict':
-      return `${name(problem.id)} conflicts with ${name(problem.with)}`
+      return t('problem.conflict', { id: name(problem.id), with: name(problem.with) })
     case 'replace-clash':
-      return `${name(problem.items[0])} and ${name(problem.items[1])} both replace ${name(problem.part)}`
+      return t('problem.replace-clash', {
+        first: name(problem.items[0]),
+        second: name(problem.items[1]),
+        part: name(problem.part),
+      })
   }
 }
