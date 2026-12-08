@@ -50,4 +50,14 @@ describe('Configurator autosave', () => {
     render(<Configurator />)
     expect(await screen.findByRole('alert')).toHaveTextContent('This link is broken')
   })
+
+  it('keeps the saved build when the link is broken', async () => {
+    const { selectionToBuild } = await import('@/lib/build-io')
+    localStorage.setItem('voron-builder:selection', JSON.stringify(selectionToBuild(['klicky'])))
+    window.location.hash = '#b=AAAA'
+    render(<Configurator />)
+    await screen.findByRole('alert')
+    await waitFor(() => expect(screen.getByLabelText('Klicky probe')).toBeChecked())
+    expect(localStorage.getItem('voron-builder:selection')).toContain('klicky')
+  })
 })

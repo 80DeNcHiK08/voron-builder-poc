@@ -37,6 +37,8 @@ export function Configurator() {
           window.history.replaceState(null, '', window.location.pathname + window.location.search)
         } else {
           setError(decoded.error)
+          const saved = loadSelection(knownIds)
+          if (saved) set(saved)
         }
       } else {
         const saved = loadSelection(knownIds)
@@ -73,7 +75,7 @@ export function Configurator() {
       await navigator.clipboard.writeText(link.url)
       setCopied(true)
     } catch {
-      // Clipboard access can be denied; the link is still in the address bar flow.
+      // Clipboard access can be denied; nothing was copied, so no confirmation is shown.
     }
   }
 
