@@ -14,6 +14,6 @@ describe('Configurator', () => {
   it('says why a selection is blocked', () => {
     render(<Configurator />)
     fireEvent.click(screen.getByLabelText('Voron Tap'))
-    expect(screen.getByRole('status')).toHaveTextContent('tap requires stealthburner')
+    expect(screen.getByRole('status')).toHaveTextContent('Voron Tap requires Stealthburner toolhead')
   })
 })

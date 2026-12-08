@@ -1,17 +1,6 @@
-import { resolve } from '@voron-builder/core'
+import { explain, resolve } from '@voron-builder/core'
 import { demoCatalog } from '@/lib/demo-catalog'
 import { useSelection } from '@/lib/selection'
-
-function describeProblem(problem: ReturnType<typeof resolve>['problems'][number]) {
-  switch (problem.type) {
-    case 'unknown':
-      return `${problem.id} is not in the catalog`
-    case 'missing-requirement':
-      return `${problem.id} requires ${problem.requires}`
-    case 'conflict':
-      return `${problem.id} conflicts with ${problem.with}`
-  }
-}
 
 export function Configurator() {
   const { selected, toggle } = useSelection()
@@ -43,7 +32,7 @@ export function Configurator() {
         ) : (
           <ul className="list-disc pl-5">
             {result.problems.map((problem) => (
-              <li key={describeProblem(problem)}>{describeProblem(problem)}</li>
+              <li key={explain(problem, demoCatalog)}>{explain(problem, demoCatalog)}</li>
             ))}
           </ul>
         )}
