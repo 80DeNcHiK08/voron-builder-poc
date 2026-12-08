@@ -130,3 +130,26 @@ export const dataSchemas = {
   modManifest: modManifestSchema,
   buildFile: buildFileSchema,
 } as const
+
+/** Axis-aligned bounding box in metres: `[min, max]`, each `[x, y, z]`. */
+const vec3Schema = z.tuple([z.number(), z.number(), z.number()])
+export const bboxSchema = z.strictObject({ min: vec3Schema, max: vec3Schema })
+
+/** One split node of the asset pipeline output, with its own detail GLB. */
+export const assetNodeSchema = z.strictObject({
+  id: idSchema,
+  name: z.string(),
+  parent: idSchema.nullable(),
+  bbox: bboxSchema,
+  file: z.string().min(1),
+  triangles: z.number().int().nonnegative(),
+  bytes: z.number().int().nonnegative(),
+})
+
+/** `manifest.json` written next to `overview.glb` and `nodes/<id>.glb`. */
+export const assetManifestSchema = z.strictObject({
+  version: z.literal(1),
+  source: sourceRefSchema,
+  nodes: z.array(assetNodeSchema),
+})
+export type AssetManifest = z.infer<typeof assetManifestSchema>

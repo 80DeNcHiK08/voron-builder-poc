@@ -2,6 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import type { z } from 'zod'
 import {
+  assetManifestSchema,
   buildFileSchema,
   dataSchemas,
   idSchema,
@@ -112,5 +113,29 @@ describe('JSON Schema files', () => {
       expect(readFileSync(new URL(file, jsonSchemaDir), 'utf8')).toBe(content)
     }
     expect(readdirSync(jsonSchemaDir).sort()).toEqual(Object.keys(expected).sort())
+  })
+})
+
+describe('assetManifestSchema', () => {
+  const node = {
+    id: 'frame',
+    name: 'Frame',
+    parent: null,
+    bbox: { min: [0, 0, 0], max: [1, 1, 1] },
+    file: 'nodes/frame.glb',
+    triangles: 10,
+    bytes: 100,
+  }
+  const manifest = {
+    version: 1,
+    source: { repo: 'VoronDesign/Voron-2', commit: 'a'.repeat(40), path: 'x.step' },
+    nodes: [node],
+  }
+  it('accepts a valid manifest', () => {
+    expect(assetManifestSchema.safeParse(manifest).success).toBe(true)
+  })
+  it('rejects a node without a bbox', () => {
+    const { bbox: _bbox, ...bad } = node
+    expect(assetManifestSchema.safeParse({ ...manifest, nodes: [bad] }).success).toBe(false)
   })
 })
