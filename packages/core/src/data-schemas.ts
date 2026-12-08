@@ -16,6 +16,16 @@ export const sourceRefSchema = z.strictObject({
   path: z.string().min(1),
 })
 
+/** Credit for third-party data: what it is, who made it, under which license and where it lives. */
+export const attributionSchema = z.strictObject({
+  title: nameSchema,
+  authors: z.array(nameSchema).min(1),
+  license: z.string().regex(/^[A-Za-z0-9.+-]+$/, 'must be an SPDX license id, for example "GPL-3.0-only"'),
+  sourceUrl: z.url(),
+  commit: z.string().regex(/^[0-9a-f]{40}$/, 'must be a full 40-character lowercase SHA'),
+})
+export type Attribution = z.infer<typeof attributionSchema>
+
 /** A BoM line inside an option choice, a mod or a kit. */
 export const bomEntrySchema = z.strictObject({
   part: idSchema,
