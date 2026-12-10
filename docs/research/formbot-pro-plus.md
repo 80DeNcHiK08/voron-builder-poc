@@ -1,6 +1,6 @@
 # Formbot Voron 2.4 R2 Pro+ kit: source data
 
-Issue: #9. Checked 2026-12-07. Every line names its source in brackets; the sources are listed at the end. Anything without a source is in "Unknowns".
+Issue: #9. Checked 2026-12-07, updated 2026-12-10. Every line names its source in brackets; the sources are listed at the end. Anything without a source is in "Unknowns".
 
 ## Headline: Pro+ is Formbot's older 2.4 kit
 
@@ -58,6 +58,67 @@ None of Formbot's product pages gives a full packing list with quantities for th
   - TZ V6 2.0 hotend (optional: with or without)
   - fasteners
 
+## Formbot's Pro+ bill of materials (images on the product page)
+
+Found 2026-12-10. The Pro+ product page [S14] now returns 404. Its archived copy of 2025-10-19 [S23] embeds 16 images, `801.jpg` to `816.jpg`, all uploaded to Formbot's store CDN under the date folder `2403/12` (12 March 2024) [S23]. A Pro+ build journal links `814.jpg` as "FormBot Parts List" [S24].
+
+- `814.jpg` is a 960 x 1200 px table titled "Bill of Materials", with the columns Category, Description and Qty [S25]. It is page 1: it ends partway through the pulleys and idlers, so the table continues on another image.
+- `815.jpg` and `816.jpg` were not read. Images later in the page's order probably continue the table. That is an inference, and the next step is to confirm it (see Unknowns).
+- `801.jpg` to `813.jpg` were not read.
+
+Page 1 as read on 2026-12-10 [S25]. This is Formbot's own count for the Pro+ kit, size not stated:
+
+| Category | Item | Qty |
+| --- | --- | --- |
+| Fasteners | M5x40 SHCS | 22 |
+| Fasteners | M5x30 BHCS | 22 |
+| Fasteners | M5x16 BHCS | 35 |
+| Fasteners | M5x10 BHCS | 35 |
+| Fasteners | M5 hex nut | 16 |
+| Fasteners | M5 post-install T-nut | 68 |
+| Fasteners | M5 1 mm shim | 42 |
+| Fasteners | M4x6 BHCS | 7 |
+| Fasteners | M3x40 SHCS | 30 |
+| Fasteners | M3x30 SHCS | 25 |
+| Fasteners | M3x20 SHCS | 24 |
+| Fasteners | M3x16 SHCS | 23 |
+| Fasteners | M3x12 SHCS | 52 |
+| Fasteners | M3x10 FHCS | 4 |
+| Fasteners | M3x6 FHCS | 8 |
+| Fasteners | M3x8 SHCS | 193 |
+| Fasteners | M3x6 BHCS | 22 |
+| Fasteners | M3 hex nut | 9 |
+| Fasteners | M3 post-install T-nut | 107 |
+| Fasteners | M3 hammer-head T-nut | 62 |
+| Fasteners | M3 washer | 11 |
+| Fasteners | M3 threaded insert (M3x5x4) | 127 |
+| Fasteners | M2x10 self-tapping screw | 24 |
+| Fasteners | M3x50 SHCS | 4 |
+| Fasteners | M3x6 SHCS | 1 |
+| Fasteners | M3x12 BHCS | 2 |
+| Fasteners | M3x8 BHCS | 2 |
+| Fasteners | M3x25 SHCS | 7 |
+| Fasteners | M3x16 BHCS | 4 |
+| Fasteners | M3x18 BHCS | 1 |
+| Fasteners | M3x4 BHCS | 1 |
+| (next group, label not on page 1) | GT2 80T pulley (5 mm ID, 6 mm W) | 4 |
+| (next group) | GT2 20T pulley (5 mm ID, 6 mm W) | 2 |
+| (next group) | GT2 20T pulley (5 mm ID, 9 mm W) | 4 |
+| (next group) | GT2 16T pulley (5 mm ID, 6 mm W) | 4 |
+| (next group) | GT2 20T toothed idler (5 mm ID, 6 mm W) | 2 |
+| (next group) | GT2 20T toothed idler (5 mm ID, 9 mm W) | 4 |
+
+## Formbot's R2 to Pro upgrade kit (earlier generation)
+
+Formbot also listed an upgrade kit from its plain 2.4 R2 kit to the 2.4 **Pro** (US$119, out of stock) [S20]. The list has no CAN wiring, M8P, CB1 or SB2209, so it does not describe the Pro+ electronics. It is still the only Formbot list with counts for several items the Pro+ also has [S20]:
+
+- Tap sensor 1; HDMI 5" touchscreen with accessories, 1 set; LED tube 1; 3-in-6-out power module 1; input shaping module 1.
+- Bakelite isolation columns 4 (also reported in a Pro+ build [S7]); 365 mm DIN rail 2 with 4 end caps; 20 x 25 mm PVC cable duct 5.
+- 5015 blower fans for the Nevermore 2; activated carbon pack 1; 6 x 3 mm magnets 10; 2020 sealing strip 3.
+- Others: MGN9H 50 mm rail, DLC gears, 4010 and 5015 fans with new connectors, MOONS' NEMA14 pancake motor, extruder PCB kit (3 pcs), network cable, 1 m Type-C cable, brass brush, Wago 221-413 connectors 2, cable clips 3, harness and fasteners (1 set each).
+
+Use it as corroboration for the Pro+ profile, not as the Pro+ count.
+
 ## Ultra as Pro+ plus upgrade kit
 
 The upgrade kit page lists only what is added. What the Ultra no longer uses comes from Formbot's Ultra build notes and instruction, so each line below names its source.
@@ -70,13 +131,17 @@ The upgrade kit page lists only what is added. What the Ultra no longer uses com
 | Adds | | RGB LED strips on the top extrusions | [S17] [S18] |
 | Optional add | | TZ V6 2.0 hotend | [S17] |
 | Substitution | Voron Tap R8 as probe and Z endstop | Cartographer as Z endstop and bed mesh; X carriage built with a Cartographer mount for Stealthburner/CW2 | [S5] [S19] |
-| Probably unused | LED tube on the rear top extrusion | Not mentioned in the Ultra instruction, which mounts RGB strips instead | [S5] [S18] |
+| Not wired in Ultra | Tap sensor and filament runout sensor, wired together to the toolhead board as "Tap & FS" | Ultra diagram has no "Tap & FS" lead; the Cartographer sensor connects at the toolhead instead | [S22] [S21] |
+| Not wired in Ultra | LED tube on an M8P output labelled "LED" | Ultra diagram has no "LED" lead; RGB strips go to a separate M8P header | [S22] [S21] |
 | Probably unused | Nozzle brush holder mod | Ultra instruction links a gantry-mounted nozzle seal mod instead | [S5] [S18] |
-| Unclear | Filament runout sensor | Not mentioned in the Ultra instruction | [S5] [S18] |
+| Hotend thermistor | PT1000 on the toolhead board | NTC 100K on the toolhead board (matches the TZ V6 2.0 hotend) | [S22] [S21] [S17] |
+| Adds (wiring) | | Webcam to the M8P/CB1 USB | [S21] |
 | Unchanged | Manta M8P V2.0 + CB1, EBB SB2209 CAN (RP2040), PG7 umbilical, HDMI5 V1.2, Nevermore, Y endstop relocation | Same links in the Ultra instruction | [S5] [S18] |
 | Toolhead detail | | Ultra notes add a BTT SB0000 fan PCB in the Stealthburner face | [S19] |
 
-Whether the upgrade kit's buyers are told to remove Tap, the LED tube and the runout sensor is not stated anywhere. The profile should mark those three as "unused in Ultra (inferred)" until confirmed.
+Formbot's wiring diagrams settle the wiring part of this. In the Ultra diagram [S21], Tap, the runout sensor and the LED tube are not connected. The Pro+ diagram [S22] connects all three. No source says whether an upgrade-kit buyer physically removes them. The profile should mark them "not wired in Ultra" (sourced) and not claim that they are removed.
+
+Both diagram PDFs carry the same creation timestamp, 2024-04-03 11:11:29. The Ultra file was last modified 2026-09-22 and the Pro+ file the same day it was created [S21] [S22]. This fits the Ultra diagram being an edit of the Pro+ one (inferred).
 
 ## Formbot custom printed parts for Pro+
 
@@ -119,7 +184,7 @@ The official STEP [S12] was inspected by parsing its text and listing its `PRODU
 
 ## Unknowns
 
-- Formbot's own Pro+ packing list with quantities. It is not in the Formbot repository [S4] or on the Pro+ product page [S14]. The only packing list found is the upgrade kit's [S17], with "1 set" per item and no part counts.
+- Formbot's Pro+ bill of materials after page 1. Page 1 (fasteners, then the first pulleys and idlers) is transcribed above [S25]. The rest is probably on `815.jpg` and `816.jpg` of the archived product page [S23], not read yet. Until then the counts for motion, frame, electronics, wiring, panels and so on are unknown, and so is which size the table describes.
 - Whether Formbot still sells Pro+ new anywhere. The store shows only the Ultra [S1]; the reseller page date is unknown [S9].
 - Which board revision ships with which kit revision (M8P V1.1 vs V2.0), and from when.
 - SB2209 vs SB2240: which kit revisions used which.
@@ -129,7 +194,7 @@ The official STEP [S12] was inspected by parsing its text and listing its `PRODU
 - Hotend mount: the official STEP has Revo Voron toolhead parts [S12] and the kit ships a V6-type hotend [S9]. Whether that needs a separate hotend-mount kit mod, and what it would replace, is not confirmed.
 - Size-specific items: extrusion lengths, rails, belts, panels.
 - The configurator BoM: export format. Reuse is the owner's decision above; the site's terms are not checked.
-- Ultra: whether Tap, the LED tube and the runout sensor are removed or just left unused, and whether the Ultra base kit is a different box from Pro+ plus the upgrade kit (other parts may differ).
+- Ultra: Tap, the LED tube and the runout sensor are not wired [S21]. Whether they are physically removed, and whether the Ultra base kit is a different box from Pro+ plus the upgrade kit (other parts may differ), is not known.
 - Harness: cable list and lengths [S16].
 
 ## Sources
@@ -137,7 +202,7 @@ The official STEP [S12] was inspected by parsing its text and listing its `PRODU
 - [S1] Formbot store, Voron series collection: https://formbot3d.com/collections/voron (checked 2026-12-07).
 - [S2] Formbot store, Voron 2.4 parts collection: https://www.formbot3d.com/collections/voron-24-1 (checked 2026-12-07).
 - [S3] Formbot store, printed parts for 2.4 R2 Pro+ or Ultra: https://www.formbot3d.com/products/high-quality-3d-printed-parts-for-voron-24-r2-pro-or-ultra (checked 2026-12-07).
-- [S4] FORMBOT/Voron-2.4 repository, commit `7e488a3e34e47c7d956da51dab01cc662e003817`: https://github.com/FORMBOT/Voron-2.4 (folder `Voron2.4_ProPlus_Kit_OLD`, README files, STL list, LICENSE).
+- [S4] FORMBOT/Voron-2.4 repository, commit `7e488a3a34e47c7d956da51dab01cc662e003817`: https://github.com/FORMBOT/Voron-2.4 (folder `Voron2.4_ProPlus_Kit_OLD`, README files, STL list, LICENSE).
 - [S5] Same repository, `Voron2.4_ProPlus_Kit_OLD/Build Notes/Instruction of V2.4 R2 Pro+.pdf` (8 pages, created 2025-04-06).
 - [S6] Same repository, `Voron2.4_ProPlus_Kit_OLD/Config/printer.cfg`.
 - [S7] Zev-se, Formbot Voron 2.4 build guide (Pro+ orders from 2024): https://github.com/Zev-se/Formbot-voron-2.4-build-guide/blob/main/guide.md (copy retrieved 2026-12-06).
@@ -147,9 +212,15 @@ The official STEP [S12] was inspected by parsing its text and listing its `PRODU
 - [S11] Voron forum, "Voron 2.4R2 Pro Plus Programming": https://forum.vorondesign.com/threads/voron-2-4r2-pro-plus-programming.1674
 - [S12] VoronDesign/Voron-2, commit `7b32e405f0719881cca782500c822e01e3b16bf2`, file `CAD/Voron_2.4r2_Assembly_STEP.zip`, SHA-256 `36c6c58e096aa89aa05a0ef22f3b49cbceedc950424332772461ab0c779cc1c6`. Inspected by a plain-text parse of the STEP inside (`Voron_2.4r2_Assembly.step`): `PRODUCT` names and the assembly tree. Full analysis and script: PR #28.
 - [S13] Voron documentation, Sourcing Information: https://docs.vorondesign.com/sourcing.html (checked 2026-12-07).
-- [S14] Formbot store, Voron 2.4 R2 Pro+ kit with M8P, CB1 and CAN wiring (linked from [S4]'s README): https://www.formbot3d.com/products/voron-24-r2-pro-corexy-3d-printer-kit-with-m8p-cb1-board-and-canbus-wiring-system (stored copy, date unknown).
+- [S14] Formbot store, Voron 2.4 R2 Pro+ kit with M8P, CB1 and CAN wiring (linked from [S4]'s README): https://www.formbot3d.com/products/voron-24-r2-pro-corexy-3d-printer-kit-with-m8p-cb1-board-and-canbus-wiring-system (stored copy, date unknown; the live page returns 404 on 2026-12-10).
 - [S15] Formbot store, Voron 2.4 R2 Ultra kit: https://formbot3d.com/products/voron-24-r2-ultra-corexy-3d-printer-kit-with-eddy-leveling-sensor-and-canbus-wiring-system (checked 2026-12-07).
 - [S16] Formbot store, complete wiring harness for the 2.4 R2 Pro+: https://formbot3d.com/products/complete-wiring-harness-for-voron-24-r2-pro-3d-printer-kit (checked 2026-12-07).
 - [S17] Formbot store, upgrade kit from 2.4 Pro+ to 2.4 Ultra: https://formbot3d.com/products/upgrade-kit-for-voron-24-pro-to-voron-24-ultra (checked 2026-12-07).
 - [S18] [S4]'s repository, `Build Notes/Instruction of Voron 2.4 R2 Ultra.pdf` (10 pages, created 2026-09-21).
 - [S19] [S4]'s repository, `Build Notes/README.md` (Ultra build notes).
+- [S20] Formbot store, upgrade kit from 2.4 R2 to 2.4 Pro: https://www.formbot3d.com/products/upgrade-kit-for-voron-24-r2-to-voron-24-pro (checked 2026-12-10; out of stock).
+- [S21] [S4]'s repository, `Diagrams/Wiring Diagram of V2.4 R2 Ultra.pdf` (1 page; PDF created 2024-04-03, modified 2026-09-22).
+- [S22] [S4]'s repository, `Voron2.4_ProPlus_Kit_OLD/Diagrams/Wiring Diagram of V2.4 R2 Pro+.pdf` (1 page; PDF created 2024-04-03).
+- [S23] Internet Archive copy of [S14], captured 2025-10-19: https://web.archive.org/web/20251019175058/https://www.formbot3d.com/products/voron-24-r2-pro-corexy-3d-printer-kit-with-m8p-cb1-board-and-canbus-wiring-system (the page HTML lists `u_file/UPAY/UPAY131/2403/12/photo/801.jpg` to `816.jpg`; checked 2026-12-10).
+- [S24] Minimal 3DP, "Voron 2.4 R2 Pro+ Build Parts List", Internet Archive copy of 2025-06-15: https://web.archive.org/web/20250615082711/https://minimal3dp.com/projects/journal/voron-2.4-r2/voron-build-parts-list/ (the live page returns 404 on 2026-12-10).
+- [S25] Formbot store CDN, Pro+ bill of materials page 1: https://ueeshop.ly200-cdn.com/u_file/UPAY/UPAY131/2403/12/photo/814.jpg (960 x 1200 px; read on screen 2026-12-10, not stored in this repository).
