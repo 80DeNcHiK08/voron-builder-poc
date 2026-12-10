@@ -82,7 +82,7 @@ jobs:
         env:
           GIT_SHA: ${{ github.sha }}
       # CAD assets come from the "CAD assets" workflow through the Actions cache.
-      # Missing until that workflow has run with the asset pipeline (#16, #17).
+      # Missing until that workflow has run on main (#17).
       - name: Restore CAD assets
         id: cad
         uses: actions/cache/restore@v4
@@ -90,8 +90,8 @@ jobs:
           path: out/cad
           # Same prefix as the save step in assets.yml: only assets built from the
           # current tools/ and pinned source match. A stale entry is never used.
-          key: cad-voron-2.4r2-${{ hashFiles('tools/**', '.github/workflows/assets.yml') }}-none
-          restore-keys: cad-voron-2.4r2-${{ hashFiles('tools/**', '.github/workflows/assets.yml') }}-
+          key: cad-voron-2.4r2-${{ hashFiles('tools/**', '!tools/**/node_modules/**', '.github/workflows/assets.yml') }}-none
+          restore-keys: cad-voron-2.4r2-${{ hashFiles('tools/**', '!tools/**/node_modules/**', '.github/workflows/assets.yml') }}-
       - name: Add CAD assets to the site
         run: |
           if [ -d out/cad ]; then

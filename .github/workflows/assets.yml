@@ -1,8 +1,8 @@
 name: CAD assets
 
 # Converts the official Voron 2.4 r2 STEP assembly (GPL-3.0, fetched at a pinned
-# commit, never committed here) into GLB, then, once tools/asset-pipeline exists
-# (#16), into a reduced overview plus per-node detail with a manifest.
+# commit, never committed here) into GLB, then with tools/asset-pipeline (#16)
+# into a reduced overview plus per-node detail with a manifest.
 # The output is kept in the Actions cache; the dev deploy copies it into the site
 # under /cad/voron-2.4r2/<commit>/. Logs time and peak memory per step.
 on:
@@ -59,6 +59,10 @@ jobs:
           cache-dependency-path: tools/step-to-glb/requirements.txt
       - run: pip install -r tools/step-to-glb/requirements.txt
 
+      # GNU time logs peak memory; not every runner image ships it.
+      - name: Install GNU time
+        run: command -v /usr/bin/time >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq time; }
+
       - name: Fetch the STEP at the pinned commit
         run: |
           mkdir -p work out/cad
@@ -94,49 +98,72 @@ jobs:
           empty=$(jq -r .occurrences_without_geometry "$report")
           if [ "$empty" != 0 ]; then echo "::error::$empty part occurrences got no geometry"; exit 1; fi
 
-      - name: Detect the asset pipeline
-        id: pipeline
-        run: |
-          if [ -f tools/asset-pipeline/package.json ]; then
-            echo "present=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "present=false" >> "$GITHUB_OUTPUT"
-            echo "Asset pipeline not built yet (#16); only the GLB was produced." >> "$GITHUB_STEP_SUMMARY"
-          fi
-
       - uses: pnpm/action-setup@v6
-        if: steps.pipeline.outputs.present == 'true'
       - uses: actions/setup-node@v7
-        if: steps.pipeline.outputs.present == 'true'
         with:
           node-version: 22
           cache: pnpm
-      - if: steps.pipeline.outputs.present == 'true'
-        run: pnpm install --frozen-lockfile
+      - run: pnpm install --frozen-lockfile
 
-      # The CLI arguments below are assumed; align them with what #16 ships.
+      # tools/asset-pipeline (#16): node src/cli.ts <input.glb> <split-config.json> <out-dir>.
+      # pnpm --filter runs the script inside the package folder, so paths are absolute.
+      # Issue #17 allows the overview to miss its phone budget for now if the summary
+      # says by how much: when the configured budget cannot be met, the step reruns at
+      # the smallest overview the pipeline reached, publishes that and warns.
       - name: Overview and per-node detail
-        if: steps.pipeline.outputs.present == 'true'
         run: |
-          /usr/bin/time -v -o work/time-pipeline.txt \
-            pnpm --filter ./tools/asset-pipeline run pipeline -- \
-              --input work/voron-2.4r2.glb \
-              --config tools/asset-pipeline/configs/voron-2.4r2.json \
-              --source-repo "$VORON2_REPO" --source-commit "$VORON2_COMMIT" --source-path "$STEP_ZIP_PATH" \
-              --out "out/cad/voron-2.4r2/${VORON2_COMMIT}"
+          config="$GITHUB_WORKSPACE/tools/asset-pipeline/configs/voron-2.4r2.json"
+          out="$GITHUB_WORKSPACE/out/cad/voron-2.4r2/${VORON2_COMMIT}"
+          glb="$GITHUB_WORKSPACE/work/voron-2.4r2.glb"
+          if [ "$(jq -r .source.commit "$config")" != "$VORON2_COMMIT" ]; then
+            echo "::error::source.commit in $config does not match VORON2_COMMIT"; exit 1
+          fi
+          run() {
+            /usr/bin/time -v -o work/time-pipeline.txt \
+              pnpm --silent --filter ./tools/asset-pipeline start "$glb" "$1" "$out"
+          }
+          budget_note="met"
+          if ! run "$config" 2> work/pipeline.err; then
+            cat work/pipeline.err
+            msg=$(grep -m1 'cannot meet its budgets' work/pipeline.err || true)
+            [ -n "$msg" ] || { echo "::error::asset pipeline failed"; exit 1; }
+            tris=$(sed -E 's/.*reached ([0-9]+) triangles.*/\1/' <<<"$msg")
+            bytes=$(sed -E 's/.* and ([0-9]+) bytes.*/\1/' <<<"$msg")
+            jq --argjson t "$tris" --argjson b "$bytes" \
+              '.budgets = {overviewTriangles: $t, overviewBytes: $b}' "$config" > work/config-reached.json
+            budget_note="missed: $msg"
+            echo "::warning::$msg. Published the smallest overview reached instead."
+            rm -rf "$out"
+            run "$GITHUB_WORKSPACE/work/config-reached.json"
+          fi
           {
             echo "### Asset pipeline"
-            echo "- Time: $(grep 'Elapsed (wall clock)' work/time-pipeline.txt | awk '{print $NF}')"
-            echo "- Peak memory: $(( $(grep 'Maximum resident' work/time-pipeline.txt | awk '{print $NF}') / 1024 )) MB"
+            echo "- Time (last run): $(grep 'Elapsed (wall clock)' work/time-pipeline.txt | awk '{print $NF}'), peak memory $(( $(grep 'Maximum resident' work/time-pipeline.txt | awk '{print $NF}') / 1024 )) MB"
+            echo "- Overview budget ($(jq -r '.budgets.overviewTriangles // 300000' "$config") triangles, $(jq -r '.budgets.overviewBytes // 8388608' "$config") bytes): ${budget_note}"
+            echo "- Overview: $(( $(stat -c %s "$out/overview.glb") / 1024 )) KiB"
             echo "- Files: $(find out/cad -type f | wc -l)"
-            echo "- Overview: $(( $(stat -c %s "out/cad/voron-2.4r2/${VORON2_COMMIT}/overview.glb") / 1024 )) KiB"
+            echo ""
+            echo "| Node file | KiB |"
+            echo "| --- | --- |"
+            find "$out/nodes" -type f -printf '%f %s\n' | sort -k2 -nr | awk '{printf "| %s | %d |\n", $1, $2/1024}'
           } >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Check Pages limits
-        if: steps.pipeline.outputs.present == 'true'
+      - name: Validate the manifest
+        run: |
+          node --input-type=module -e '
+            import { readFileSync } from "node:fs"
+            import { assetManifestSchema } from "@voron-builder/core"
+            const file = process.argv[1]
+            const result = assetManifestSchema.safeParse(JSON.parse(readFileSync(file, "utf8")))
+            if (!result.success) { console.error(JSON.stringify(result.error.issues, null, 2)); process.exit(1) }
+            console.log("manifest valid: " + result.data.nodes.length + " nodes")
+          ' "$GITHUB_WORKSPACE/out/cad/voron-2.4r2/${VORON2_COMMIT}/manifest.json"
+        working-directory: tools/asset-pipeline
+
+      - name: Check static asset limits (25 MiB per file)
         run: |
           big=$(find out/cad -type f -size +25M)
-          if [ -n "$big" ]; then echo "::error::Files over 25 MiB (Cloudflare Pages limit):"; echo "$big"; exit 1; fi
+          if [ -n "$big" ]; then echo "::error::Files over 25 MiB (Cloudflare static assets limit):"; echo "$big"; exit 1; fi
 
       - uses: actions/upload-artifact@v7
         with:
@@ -149,12 +176,11 @@ jobs:
             out/cad
           retention-days: 30
 
-      # Restored by deploy-dev's pages job. The key prefix hashes tools/ and this
+      # Restored by deploy-dev's worker job. The key prefix hashes tools/ and this
       # workflow (which pins the Voron-2 commit), so deploy-dev only restores
       # assets built from the same converter, pipeline and source. Caches are
       # only restorable from main, so run this workflow on main.
       - uses: actions/cache/save@v4
-        if: steps.pipeline.outputs.present == 'true'
         with:
           path: out/cad
-          key: cad-voron-2.4r2-${{ hashFiles('tools/**', '.github/workflows/assets.yml') }}-${{ github.run_id }}
+          key: cad-voron-2.4r2-${{ hashFiles('tools/**', '!tools/**/node_modules/**', '.github/workflows/assets.yml') }}-${{ github.run_id }}
