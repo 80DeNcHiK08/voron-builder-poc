@@ -1,0 +1,9 @@
+id: example-probe
+name: Probe
+default: example-inductive
+choices:
+  - id: example-inductive
+    name: Inductive
+    bom:
+      - part: example-bracket
+        quantity: 1
