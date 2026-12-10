@@ -16,6 +16,7 @@ export const itemSchema = z.object({
   name: z.string().min(1),
   requires: z.array(z.string()).default([]),
   conflicts: z.array(z.string()).default([]),
+  replaces: z.array(z.string()).default([]),
   bom: z.array(bomLineSchema).default([]),
 })
 

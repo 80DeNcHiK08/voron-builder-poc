@@ -1,0 +1,12 @@
+{
+  "id": "example-kit",
+  "vendor": "Example Vendor",
+  "variant": "Standard",
+  "revision": "r1",
+  "sizes": [300],
+  "source": { "url": "https://example.com/kit", "checked": "2026-01-15" },
+  "choices": { "example-probe": "example-inductive" },
+  "mods": ["example-mod"],
+  "items": [{ "part": "example-screw", "quantity": 10, "covers": ["example-bracket"] }],
+  "substitutions": { "example-screw": "example-kit-screw" }
+}

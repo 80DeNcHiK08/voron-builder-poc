@@ -8,7 +8,7 @@ A web tool that turns a Voron 2.4 r2 configuration plus community mods into a ch
 
 ## How you work
 
-1. Work only from a GitHub issue that has acceptance criteria. If it has none, or they conflict, or you cannot tell what is wanted: comment on the issue with the question, add the label `needs-po`, and stop. Do not guess.
+1. Work only from a GitHub issue that has acceptance criteria. The issue is the only source of truth for them; a spec under `docs/specs` is background, and the issue wins when they differ. Re-read the issue before you open the PR and whenever you are asked to revise it. If it has none, or they conflict, or you cannot tell what is wanted: comment on the issue with the question, add the label `needs-po`, and stop. Do not guess.
 2. Write a failing test first. Every acceptance criterion gets at least one test: Vitest for logic and components, Playwright for user flows.
 3. One issue, one branch named `claude/issue-<number>-<short-slug>`, one small pull request. Open the PR with `Closes #<number>` and tick each acceptance criterion in the description.
 4. Before you push, run `pnpm lint`, `pnpm typecheck`, `pnpm test` and `pnpm build`. Run `pnpm test:e2e` when you touched anything a user can see.

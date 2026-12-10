@@ -1,0 +1,16 @@
+{
+  "id": "example-probe",
+  "name": "Example probe",
+  "default": "none",
+  "choices": [
+    { "id": "none", "name": "None", "requires": [], "conflicts": [], "replaces": [], "bom": [] },
+    {
+      "id": "example-inductive",
+      "name": "Example inductive probe",
+      "requires": [],
+      "conflicts": [],
+      "replaces": [],
+      "bom": [{ "part": "example-screw", "quantity": 2 }]
+    }
+  ]
+}

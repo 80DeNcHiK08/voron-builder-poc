@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "printer": "voron-2.4r2",
+  "size": 300,
+  "kit": { "id": "example-kit", "revision": "r1" },
+  "choices": { "example-probe": "example-inductive" },
+  "mods": [{ "id": "example-mod", "version": "1.0.0" }]
+}

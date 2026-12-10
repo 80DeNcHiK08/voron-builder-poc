@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ViewerRouteImport } from './routes/viewer'
+import { Route as LabLoadRouteImport } from './routes/lab.load'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -22,31 +23,40 @@ const ViewerRoute = ViewerRouteImport.update({
   path: '/viewer',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LabLoadRoute = LabLoadRouteImport.update({
+  id: '/lab/load',
+  path: '/lab/load',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/viewer': typeof ViewerRoute
+  '/lab/load': typeof LabLoadRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/viewer': typeof ViewerRoute
+  '/lab/load': typeof LabLoadRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/viewer': typeof ViewerRoute
+  '/lab/load': typeof LabLoadRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/viewer'
+  fullPaths: '/' | '/viewer' | '/lab/load'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/viewer'
-  id: '__root__' | '/' | '/viewer'
+  to: '/' | '/viewer' | '/lab/load'
+  id: '__root__' | '/' | '/viewer' | '/lab/load'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ViewerRoute: typeof ViewerRoute
+  LabLoadRoute: typeof LabLoadRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -65,12 +75,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ViewerRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/lab/load': {
+      id: '/lab/load'
+      path: '/lab/load'
+      fullPath: '/lab/load'
+      preLoaderRoute: typeof LabLoadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ViewerRoute: ViewerRoute,
+  LabLoadRoute: LabLoadRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
