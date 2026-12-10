@@ -7,6 +7,13 @@ export const messages = {
   'problem.missing-requirement': '{id} requires {requires}',
   'problem.conflict': '{id} conflicts with {with}',
   'problem.replace-clash': '{first} and {second} both replace {part}',
+  'problem.unknown-kit': 'The kit {id} is not in the catalog',
+  'problem.kit-size': 'The kit {kit} is not offered in size {size}',
+  'problem.unknown-group': 'The option group {group} is not in the catalog',
+  'problem.unknown-choice': '{choice} is not a choice of the option group {group}',
+  'problem.unknown-mod': 'The mod {id} is not in the catalog',
+  'note.kit-revision': 'The build was made with revision {saved} of the kit {kit}; the catalog has revision {current}',
+  'note.mod-version': 'The build was made with version {saved} of the mod {mod}; the catalog has version {current}',
   'ui.configurator.title': 'Configurator',
   'ui.configurator.placeholder':
     'Placeholder options to show the resolver at work. This is not real Voron data.',

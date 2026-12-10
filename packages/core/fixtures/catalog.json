@@ -1,0 +1,39 @@
+{
+  "printer": "voron-2.4r2",
+  "attribution": [
+    {
+      "title": "Example design",
+      "authors": ["Example Author"],
+      "license": "GPL-3.0-only",
+      "sourceUrl": "https://example.com/design",
+      "commit": "0123456789abcdef0123456789abcdef01234567"
+    }
+  ],
+  "parts": [
+    { "id": "example-screw", "name": "Example screw", "kind": "bought", "category": "fasteners" },
+    { "id": "example-bracket", "name": "Example bracket", "kind": "printed", "category": "frame", "colour": "main" }
+  ],
+  "base": [{ "part": "example-screw", "quantity": 4 }],
+  "optionGroups": [
+    {
+      "id": "example-probe",
+      "name": "Probe",
+      "default": "example-inductive",
+      "choices": [{ "id": "example-inductive", "name": "Inductive", "bom": [{ "part": "example-bracket", "quantity": 1 }] }]
+    }
+  ],
+  "kits": [
+    {
+      "id": "example-kit",
+      "vendor": "Example Vendor",
+      "variant": "Standard",
+      "revision": "r1",
+      "sizes": [300],
+      "source": { "url": "https://example.com/kit", "checked": "2026-01-15" },
+      "choices": { "example-probe": "example-inductive" },
+      "mods": [],
+      "items": [{ "part": "example-screw", "quantity": 10, "covers": [] }]
+    }
+  ],
+  "mods": []
+}

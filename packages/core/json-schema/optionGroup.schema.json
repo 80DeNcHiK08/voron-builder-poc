@@ -66,6 +66,18 @@
                   "type": "integer",
                   "exclusiveMinimum": 0,
                   "maximum": 9007199254740991
+                },
+                "sizes": {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "enum": [
+                      250,
+                      300,
+                      350
+                    ]
+                  }
                 }
               },
               "required": [

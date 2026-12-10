@@ -26,10 +26,17 @@ export const attributionSchema = z.strictObject({
 })
 export type Attribution = z.infer<typeof attributionSchema>
 
-/** A BoM line inside an option choice, a mod or a kit. */
+export const printerSizeSchema = z.literal([250, 300, 350])
+const sizesSchema = z.array(printerSizeSchema).min(1)
+
+/**
+ * A BoM line inside an option choice, a mod or the base. Without `sizes` the
+ * entry applies to every printer size.
+ */
 export const bomEntrySchema = z.strictObject({
   part: idSchema,
   quantity: z.number().int().positive(),
+  sizes: sizesSchema.optional(),
 })
 
 const partBase = {
@@ -75,14 +82,12 @@ export const optionGroupSchema = z
     }
   })
 
-export const printerSizeSchema = z.literal([250, 300, 350])
-
 export const kitProfileSchema = z.strictObject({
   id: idSchema,
   vendor: nameSchema,
   variant: nameSchema,
   revision: nameSchema,
-  sizes: z.array(printerSizeSchema).min(1),
+  sizes: sizesSchema,
   source: z.strictObject({ url: z.url(), checked: z.iso.date() }),
   choices: idMapSchema,
   mods: idListSchema,
@@ -91,6 +96,7 @@ export const kitProfileSchema = z.strictObject({
       part: idSchema,
       quantity: z.number().int().positive(),
       covers: idListSchema,
+      sizes: sizesSchema.optional(),
     }),
   ),
   substitutions: idMapSchema.default({}),
