@@ -103,10 +103,14 @@ function cullSmallParts(doc: Document, minSize: number): void {
       node.listChildren().forEach(visit)
     }
     visit(top)
-    const largest = parts.reduce<Node | null>(
-      (best, p) => (best === null || p.size > (parts.find((q) => q.node === best)?.size ?? 0) ? p.node : best),
-      null,
-    )
+    let largest: Node | null = null
+    let largestSize = -1
+    for (const p of parts) {
+      if (p.size > largestSize) {
+        largest = p.node
+        largestSize = p.size
+      }
+    }
     for (const p of parts) if (p.node !== largest && p.size < minSize) p.node.setMesh(null)
   }
 }
