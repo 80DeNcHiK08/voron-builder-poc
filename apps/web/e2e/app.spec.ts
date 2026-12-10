@@ -1,19 +1,23 @@
 import { expect, test } from '@playwright/test'
 
-test('configurator explains a blocked selection', async ({ page }) => {
+test('configurator shows the kit and size pickers and the BoM sections', async ({ page }) => {
   await page.goto('/')
   await expect(page.getByRole('heading', { name: 'Configurator' })).toBeVisible()
-  await page.getByLabel('Voron Tap').check()
-  await expect(page.getByRole('status')).toContainText('Voron Tap requires Stealthburner toolhead')
-  await page.getByLabel('Stealthburner toolhead').check()
-  await expect(page.getByRole('status')).toContainText('Selection is consistent.')
+  await expect(page.getByLabel('Kit', { exact: true })).toBeVisible()
+  await expect(page.getByLabel('Kit', { exact: true })).toHaveValue('')
+  await expect(page.getByLabel('Size')).toBeVisible()
+  await expect(page.getByRole('region', { name: 'Buy separately' })).toBeVisible()
+  await expect(page.getByTestId('bom-attribution')).toContainText('GPL-3.0-only')
 })
 
-test('configurator explains a conflict', async ({ page }) => {
+test('page has no horizontal scroll at 375 px width', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 })
   await page.goto('/')
-  await page.getByLabel('Klicky probe').check()
-  await page.getByLabel('Voron Tap').check()
-  await expect(page.getByRole('status')).toContainText('Klicky probe conflicts with Voron Tap')
+  await expect(page.getByLabel('Size')).toBeVisible()
+  const overflow = await page.evaluate<number>(
+    'document.documentElement.scrollWidth - document.documentElement.clientWidth',
+  )
+  expect(overflow).toBeLessThanOrEqual(0)
 })
 
 test('viewer renders a WebGL canvas', async ({ page }) => {
@@ -29,8 +33,7 @@ test('footer shows build info on the configurator page', async ({ page }) => {
 
 test('export then import restores the selection', async ({ page }) => {
   await page.goto('/')
-  await page.getByLabel('Stealthburner toolhead').check()
-  await page.getByLabel('Voron Tap').check()
+  await page.getByLabel('Size').selectOption('350')
   const download = page.waitForEvent('download')
   await page.getByRole('button', { name: 'Export build' }).click()
   const file = await download
@@ -40,17 +43,15 @@ test('export then import restores the selection', async ({ page }) => {
   await page.evaluate(() => localStorage.clear())
   await page.goto('/')
   await page.reload()
-  await expect(page.getByLabel('Voron Tap')).not.toBeChecked()
+  await expect(page.getByLabel('Size')).toHaveValue('300')
   await page.getByLabel('Import build').setInputFiles(path)
-  await expect(page.getByLabel('Voron Tap')).toBeChecked()
-  await expect(page.getByLabel('Stealthburner toolhead')).toBeChecked()
-  await expect(page.getByLabel('Klicky probe')).not.toBeChecked()
+  await expect(page.getByLabel('Size')).toHaveValue('350')
 })
 
 test('opening a share link restores the selection', async ({ page, context, baseURL }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write'])
   await page.goto('/')
-  await page.getByLabel('Klicky probe').check()
+  await page.getByLabel('Size').selectOption('250')
   await page.getByRole('button', { name: 'Copy share link' }).click()
   await expect(page.getByText('Share link copied.')).toBeVisible()
   const link = await page.evaluate(() => {
@@ -62,16 +63,15 @@ test('opening a share link restores the selection', async ({ page, context, base
   const other = await context.browser()!.newContext()
   const fresh = await other.newPage()
   await fresh.goto(link)
-  await expect(fresh.getByLabel('Klicky probe')).toBeChecked()
-  await expect(fresh.getByLabel('Voron Tap')).not.toBeChecked()
+  await expect(fresh.getByLabel('Size')).toHaveValue('250')
   await other.close()
 })
 
 test('selection autosaves and survives a reload', async ({ page }) => {
   await page.goto('/')
-  await page.getByLabel('Stealthburner toolhead').check()
+  await page.getByLabel('Size').selectOption('250')
   await page.reload()
-  await expect(page.getByLabel('Stealthburner toolhead')).toBeChecked()
+  await expect(page.getByLabel('Size')).toHaveValue('250')
 })
 
 test('broken, newer and unknown-printer links show their messages', async ({ page }) => {

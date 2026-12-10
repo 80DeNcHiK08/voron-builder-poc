@@ -1,11 +1,30 @@
 import { describe, expect, it } from 'vitest'
-import { explain, itemSchema, messages, resolve, t, type Problem } from './index.ts'
+import { explain, messages, resolve, t, type Item, type Problem } from './index.ts'
+
+interface ItemInput extends Partial<Omit<Item, 'bom'>> {
+  id: string
+  name: string
+  bom?: { part: string; quantity: number; kind: string }[]
+}
+
+function makeItem(input: ItemInput): Item {
+  return {
+    requires: [],
+    conflicts: [],
+    replaces: [],
+    ...input,
+    bom: (input.bom ?? []).map((line) => ({
+      ...line,
+      kind: line.kind === 'printed' ? 'printed' : 'bought',
+    })),
+  }
+}
 
 const catalog = [
   { id: 'stealthburner', name: 'Stealthburner' },
   { id: 'tap', name: 'Voron Tap', requires: ['stealthburner'] },
   { id: 'klicky', name: 'Klicky probe', conflicts: ['tap'] },
-].map((item) => itemSchema.parse(item))
+].map(makeItem)
 
 describe('resolve', () => {
   it('accepts a consistent selection', () => {
@@ -26,8 +45,8 @@ describe('resolve', () => {
 
   it('reports a conflict once when both sides declare it', () => {
     const both = [
-      itemSchema.parse({ id: 'a', name: 'A', conflicts: ['b'] }),
-      itemSchema.parse({ id: 'b', name: 'B', conflicts: ['a'] }),
+      makeItem({ id: 'a', name: 'A', conflicts: ['b'] }),
+      makeItem({ id: 'b', name: 'B', conflicts: ['a'] }),
     ]
     expect(resolve(both, ['a', 'b']).problems).toEqual([{ type: 'conflict', id: 'a', with: 'b' }])
   })
@@ -41,7 +60,7 @@ describe('resolve', () => {
       { id: 'base', name: 'Base', bom: [{ part: 'x', quantity: 2, kind: 'bought' }, { part: 'y', quantity: 1, kind: 'bought' }] },
       { id: 'a', name: 'Mod A', replaces: ['x'], bom: [{ part: 'z', quantity: 1, kind: 'printed' }] },
       { id: 'b', name: 'Mod B', replaces: ['x'] },
-    ].map((item) => itemSchema.parse(item))
+    ].map(makeItem)
 
     it('drops the replaced lines and adds a note, not a problem', () => {
       const result = resolve(items, ['base', 'a'])
@@ -60,8 +79,8 @@ describe('resolve', () => {
   describe('explain', () => {
     const named = [
       ...catalog,
-      itemSchema.parse({ id: 'a', name: 'Mod A' }),
-      itemSchema.parse({ id: 'b', name: 'Mod B' }),
+      makeItem({ id: 'a', name: 'Mod A' }),
+      makeItem({ id: 'b', name: 'Mod B' }),
     ]
     it('has a message for every problem type', () => {
       expect(explain({ type: 'unknown', id: 'nope' }, named)).toBe('nope is not in the catalog')
@@ -99,7 +118,7 @@ describe('resolve', () => {
       const items = [
         { id: 'a', name: 'A', bom: [{ part: 'm3', quantity: 4, kind: 'bought' }] },
         { id: 'b', name: 'B', bom: [{ part: 'm3', quantity: 6, kind: 'bought' }, { part: 'p', quantity: 1, kind: 'printed' }] },
-      ].map((item) => itemSchema.parse(item))
+      ].map(makeItem)
       expect(resolve(items, ['a', 'b']).bom).toEqual([
         { part: 'm3', quantity: 10, kind: 'bought' },
         { part: 'p', quantity: 1, kind: 'printed' },
@@ -110,7 +129,7 @@ describe('resolve', () => {
   describe('kit split', () => {
     const items = [
       { id: 'a', name: 'A', bom: [{ part: 'm3', quantity: 10, kind: 'bought' }, { part: 'fan', quantity: 2, kind: 'bought' }] },
-    ].map((item) => itemSchema.parse(item))
+    ].map(makeItem)
 
     it('has no split without a kit', () => {
       expect(resolve(items, ['a']).kit).toBeNull()
