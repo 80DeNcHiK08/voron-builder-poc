@@ -8,7 +8,7 @@ Decided by the owner:
 - The **Formbot 2.4 R2 Ultra** is modelled as **Pro+ plus Formbot's Pro+ to Ultra upgrade kit**: two kit profiles, Pro+ as the base and Ultra as a delta on top of it (adds, removes, substitutions). Formbot's store now sells only the Ultra.
 - The official BoM comes from the vorondesign.com configurator. The owner considers reusing its data fine because it derives from Voron's GPL-3.0 designs. Attribution and a source link stay on every page that shows it, and the data is fetched from a pinned export (format still to be found), never copied by hand. The site's own terms are not checked yet; check them before the BoM data ships.
 - v0.1 has **no backend**: no accounts, no database.
-- Dev runs on **Cloudflare Pages behind Cloudflare Access**. Only the owner and the agents may reach it. See `docs/adr/0004-dev-on-cloudflare-pages.md`.
+- Dev runs on **Cloudflare Workers (static assets) behind Cloudflare Access**. Only the owner and the agents may reach it. See `docs/adr/0004-dev-on-cloudflare-workers.md`.
 - v0.1 includes a **guide sample**.
 - The stack in the README and `docs/adr/0002-tech-stack.md`; the rendering approach in section 4.5.
 
@@ -89,12 +89,12 @@ Proves the format; it is not about coverage.
 
 - Static SPA plus pre-converted assets (GLB, JSON). No accounts, no database. A backend comes only with accounts or user uploads.
 - CAD pipeline in GitHub Actions: STEP → overview GLB plus per-node detail GLBs (glTF-Transform).
-- Every file served from dev must be under 25 MiB (Cloudflare Pages limit), and a site has at most 20,000 files.
+- Every file served from dev must be under 25 MiB (Cloudflare Workers static assets limit), and a deploy has at most 20,000 files.
 - GPL-3.0 notices and attribution on every page that shows Voron-derived data. Formbot is named only as a kit source: no Formbot images or logos.
 
 ### 4.9 Dev access
 
-- Dev is deployed to Cloudflare Pages and gated by Cloudflare Access: deny by default, the owner's email and an agents service token only.
+- Dev is deployed to Cloudflare Workers and gated by Cloudflare Access: deny by default, the owner's email and an agents service token only.
 - Access is checked after every deploy and daily (logged out and wrong token refused, agent token allowed).
 - The code repository stays public. The gate keeps the running site unlisted, not the source.
 

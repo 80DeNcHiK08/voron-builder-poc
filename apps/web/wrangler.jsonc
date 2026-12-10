@@ -1,0 +1,10 @@
+// Dev deploy: static assets only, no Worker script. See docs/adr/0004-dev-on-cloudflare-workers.md.
+// "name" must match WORKER_NAME in .github/workflows/deploy-dev.yml.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "voron-builder-dev",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": true,
+  "assets": { "directory": "./dist", "not_found_handling": "single-page-application" }
+}
