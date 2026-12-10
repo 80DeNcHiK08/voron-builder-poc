@@ -24,7 +24,7 @@ test('viewer renders a WebGL canvas', async ({ page }) => {
 
 test('footer shows build info on the configurator page', async ({ page }) => {
   await page.goto('/')
-  await expect(page.getByRole('contentinfo')).toHaveText(/^Build \S+$/)
+  await expect(page.getByRole('contentinfo')).toContainText(/Build \S+/)
 })
 
 test('export then import restores the selection', async ({ page }) => {
@@ -98,4 +98,21 @@ test('broken, newer and unknown-printer links show their messages', async ({ pag
   await page.goto(`/#b=${unknown}`)
   await page.reload()
   await expect(page.getByRole('alert')).toHaveText('Unknown printer')
+})
+
+test('licenses page lists the 2.4 source and the footer links to it', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('contentinfo').getByRole('link', { name: 'Licenses' }).click()
+  await expect(page).toHaveURL(/\/licenses$/)
+  await expect(page.getByTestId('sources')).toContainText(
+    'Derived from Voron 2.4 r2 by Voron Design, licensed GPL-3.0-only.',
+  )
+  await expect(page.getByRole('link', { name: /Source at 7b32e40/ })).toHaveAttribute(
+    'href',
+    'https://github.com/VoronDesign/Voron-2/tree/7b32e405f0719881cca782500c822e01e3b16bf2',
+  )
+  await expect(page.getByText('GPL-3.0.', { exact: false }).first()).toBeVisible()
+  await expect(
+    page.getByText('Not affiliated with or endorsed by Voron Design or any hardware vendors.'),
+  ).toBeVisible()
 })

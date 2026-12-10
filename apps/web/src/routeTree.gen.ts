@@ -10,12 +10,18 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as LicensesRouteImport } from './routes/licenses'
 import { Route as ViewerRouteImport } from './routes/viewer'
 import { Route as LabLoadRouteImport } from './routes/lab.load'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LicensesRoute = LicensesRouteImport.update({
+  id: '/licenses',
+  path: '/licenses',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ViewerRoute = ViewerRouteImport.update({
@@ -31,30 +37,34 @@ const LabLoadRoute = LabLoadRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/licenses': typeof LicensesRoute
   '/viewer': typeof ViewerRoute
   '/lab/load': typeof LabLoadRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/licenses': typeof LicensesRoute
   '/viewer': typeof ViewerRoute
   '/lab/load': typeof LabLoadRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/licenses': typeof LicensesRoute
   '/viewer': typeof ViewerRoute
   '/lab/load': typeof LabLoadRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/viewer' | '/lab/load'
+  fullPaths: '/' | '/licenses' | '/viewer' | '/lab/load'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/viewer' | '/lab/load'
-  id: '__root__' | '/' | '/viewer' | '/lab/load'
+  to: '/' | '/licenses' | '/viewer' | '/lab/load'
+  id: '__root__' | '/' | '/licenses' | '/viewer' | '/lab/load'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  LicensesRoute: typeof LicensesRoute
   ViewerRoute: typeof ViewerRoute
   LabLoadRoute: typeof LabLoadRoute
 }
@@ -66,6 +76,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/licenses': {
+      id: '/licenses'
+      path: '/licenses'
+      fullPath: '/licenses'
+      preLoaderRoute: typeof LicensesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/viewer': {
@@ -87,6 +104,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  LicensesRoute: LicensesRoute,
   ViewerRoute: ViewerRoute,
   LabLoadRoute: LabLoadRoute,
 }

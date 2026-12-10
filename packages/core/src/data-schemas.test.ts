@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import type { z } from 'zod'
 import {
   assetManifestSchema,
+  attributionSchema,
   buildFileSchema,
   dataSchemas,
   idSchema,
@@ -137,5 +138,23 @@ describe('assetManifestSchema', () => {
   it('rejects a node without a bbox', () => {
     const { bbox: _bbox, ...bad } = node
     expect(assetManifestSchema.safeParse({ ...manifest, nodes: [bad] }).success).toBe(false)
+  })
+})
+
+describe('attributionSchema', () => {
+  const ok = {
+    title: 'Voron 2.4',
+    authors: ['Voron Design'],
+    license: 'GPL-3.0-only',
+    sourceUrl: 'https://github.com/VoronDesign/Voron-2',
+    commit: '7b32e405f0719881cca782500c822e01e3b16bf2',
+  }
+  it('accepts a complete attribution', () => {
+    expect(attributionSchema.safeParse(ok).success).toBe(true)
+  })
+  it('rejects a short commit, a bad license and missing authors', () => {
+    expect(paths(attributionSchema, { ...ok, commit: 'abc' })).toEqual(['commit'])
+    expect(paths(attributionSchema, { ...ok, license: 'GPL 3' })).toEqual(['license'])
+    expect(paths(attributionSchema, { ...ok, authors: [] })).toEqual(['authors'])
   })
 })

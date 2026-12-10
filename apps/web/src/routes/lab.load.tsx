@@ -3,6 +3,8 @@ import { Canvas } from '@react-three/fiber'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Object3D } from 'three'
 import type { AssetManifest } from '@voron-builder/core'
+import { Attribution } from '@/components/attribution'
+import { attributionForManifest } from '@/lib/sources'
 import { DetailCache, disposeObject } from '@/lib/detail-cache'
 import {
   fetchManifest,
@@ -111,6 +113,7 @@ function LoadLab() {
           {detail && <primitive object={detail} />}
         </Canvas>
       </div>
+      {manifest && <Attribution attribution={attributionForManifest(manifest.source)} />}
       <p data-testid="overview-status">{overview ? 'Overview loaded' : 'Loading overview…'}</p>
       <ul className="space-y-1" aria-label="Nodes">
         {manifest?.nodes.map((n) => (

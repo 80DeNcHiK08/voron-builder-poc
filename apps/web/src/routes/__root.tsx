@@ -23,7 +23,12 @@ function RootLayout() {
       <main className="flex-1 p-6">
         <Outlet />
       </main>
-      <footer className="px-6 py-3 text-xs text-slate-500">{BUILD_LABEL}</footer>
+      <footer className="flex gap-4 px-6 py-3 text-xs text-slate-500">
+        <span>{BUILD_LABEL}</span>
+        <Link to="/licenses" className="underline">
+          Licenses
+        </Link>
+      </footer>
     </div>
   )
 }

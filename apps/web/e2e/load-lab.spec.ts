@@ -63,6 +63,12 @@ test('lab loads, caches and copies results', async ({ page, context }) => {
   await expect(page.getByTestId('overview-status')).toHaveText('Overview loaded')
   expect(requests.some((u) => u.endsWith('/overview.glb'))).toBe(true)
   await expect(page.getByRole('button', { name: 'Gantry' })).toBeVisible()
+  const attribution = page.getByTestId('attribution')
+  await expect(attribution).toContainText('Derived from example/repo by example, licensed NOASSERTION.')
+  await expect(attribution.getByRole('link')).toHaveAttribute(
+    'href',
+    `https://github.com/example/repo/tree/${'a'.repeat(40)}`,
+  )
   await expect(page.getByRole('button', { name: 'Bed' })).toBeVisible()
 
   const gantryRequests = () => requests.filter((u) => u.endsWith('/nodes/gantry.glb')).length
