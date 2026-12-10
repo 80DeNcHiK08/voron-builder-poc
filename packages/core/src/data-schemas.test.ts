@@ -5,13 +5,13 @@ import {
   assetManifestSchema,
   attributionSchema,
   buildFileSchema,
-  dataSchemas,
   idSchema,
   kitProfileSchema,
   modManifestSchema,
   optionGroupSchema,
   partSchema,
 } from './index.ts'
+import { allDataSchemas as dataSchemas } from './catalog.ts'
 import { jsonSchemaFiles } from './json-schema.ts'
 
 const fixtureDir = new URL('../fixtures/', import.meta.url)
