@@ -1,0 +1,4 @@
+- id: example-screw
+  name: Example screw
+  kind: bought
+  category: fasteners

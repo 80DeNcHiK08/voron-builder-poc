@@ -1,0 +1,7 @@
+printer: voron-2.4r2
+attribution:
+  - title: Example design
+    authors: [Example Author]
+    license: GPL-3.0-only
+    sourceUrl: https://example.com/design
+    commit: 0123456789abcdef0123456789abcdef01234567

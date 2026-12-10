@@ -1,0 +1,8 @@
+printer: voron-2.4r2
+attribution:
+  - title: Voron 2.4 r2
+    authors:
+      - Voron Design
+    license: GPL-3.0-only
+    sourceUrl: https://github.com/VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2

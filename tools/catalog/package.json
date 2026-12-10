@@ -1,0 +1,25 @@
+{
+  "name": "@voron-builder/catalog",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./catalog.json": "./dist/catalog.json"
+  },
+  "scripts": {
+    "build": "node src/cli.ts",
+    "lint": "oxlint",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@voron-builder/core": "workspace:*",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "oxlint": "^1.97.0",
+    "typescript": "~7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

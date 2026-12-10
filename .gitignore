@@ -45,6 +45,7 @@ cad-cache/
 
 # Local data (Docker Compose volumes, database dumps, uploads)
 data/
+!/data/
 pgdata/
 *.sql.dump
 *.sqlite
