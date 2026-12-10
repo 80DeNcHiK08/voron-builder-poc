@@ -22,3 +22,17 @@ export function attributionFromSource(
     commit: source.commit,
   })
 }
+
+/**
+ * Attribution for a manifest `source`. Uses the title, authors and license of the known source from the same
+ * repository; for an unknown repository it credits the repository owner with license `NOASSERTION`.
+ */
+export function attributionForManifest(source: { repo: string; commit: string }): Attribution {
+  const url = `https://github.com/${source.repo}`.toLowerCase()
+  const known = SOURCES.find((s) => s.sourceUrl.replace(/\/$/, '').toLowerCase() === url)
+  const owner = source.repo.split('/')[0] ?? source.repo
+  return attributionFromSource(
+    source,
+    known ?? { title: source.repo, authors: [owner], license: 'NOASSERTION' },
+  )
+}
