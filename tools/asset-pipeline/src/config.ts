@@ -17,7 +17,7 @@ export const splitConfigSchema = z
         overviewBytes: z.number().int().positive().default(8 * MiB),
       })
       .prefault({}),
-    /** Hard limit per output file. Cloudflare Pages allows 25 MiB. */
+    /** Hard limit per output file. Cloudflare static assets (Workers and Pages) allow 25 MiB. */
     maxFileBytes: z
       .number()
       .int()

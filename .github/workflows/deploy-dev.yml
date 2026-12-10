@@ -3,8 +3,9 @@ name: Deploy dev
 # Every merge to main:
 # - builds one image and publishes it as :dev and :sha-<commit> (Promote to prd
 #   re-tags that image), and
-# - deploys the static app to Cloudflare Pages, where dev is served behind
-#   Cloudflare Access (only the owner and the agents' service token get in).
+# - deploys the static app to Cloudflare Workers (static assets, no Worker
+#   script), where dev is served behind Cloudflare Access (only the owner and the
+#   agents' service token get in).
 # After each deploy, and once a day, access-check proves the gate still holds.
 # Setup: docs/ops/setup.md, section 7.
 on:
@@ -22,8 +23,13 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  # Pages project name. Override with the repository variable PAGES_PROJECT.
-  PAGES_PROJECT: ${{ vars.PAGES_PROJECT || 'vbt-dev' }}
+  # Must match "name" in apps/web/wrangler.jsonc.
+  WORKER_NAME: voron-builder-dev
+  # The account's workers.dev subdomain (the part before .workers.dev), set as the
+  # repository variable WORKERS_SUBDOMAIN. access-check builds the dev URLs from it.
+  WORKERS_SUBDOMAIN: ${{ vars.WORKERS_SUBDOMAIN }}
+  # Fixed preview alias that access-check uses to prove preview URLs are gated.
+  PROBE_ALIAS: access-probe
 
 jobs:
   image:
@@ -57,14 +63,12 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
-  pages:
-    name: pages
+  worker:
+    name: worker
     if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     environment: dev
-    outputs:
-      deployment_url: ${{ steps.deploy.outputs.url }}
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
@@ -77,51 +81,62 @@ jobs:
         run: pnpm --filter @voron-builder/web build
         env:
           GIT_SHA: ${{ github.sha }}
-      - name: Check Pages limits (25 MiB per file, 20,000 files)
+      - name: Check static asset limits (25 MiB per file, 20,000 files)
         run: |
           count=$(find apps/web/dist -type f | wc -l)
           big=$(find apps/web/dist -type f -size +25M)
           echo "Files: $count"
-          if [ "$count" -gt 20000 ]; then echo "::error::$count files, Pages allows 20,000"; exit 1; fi
+          if [ "$count" -gt 20000 ]; then echo "::error::$count files, Workers free plan allows 20,000"; exit 1; fi
           if [ -n "$big" ]; then echo "::error::Files over 25 MiB:"; echo "$big"; exit 1; fi
-      - name: Deploy to Cloudflare Pages
-        id: deploy
+      - name: Deploy to Cloudflare Workers
+        working-directory: apps/web
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: 'false'
+          WRANGLER_OUTPUT_FILE_PATH: ${{ runner.temp }}/wrangler.ndjson
         run: |
-          pnpm dlx wrangler@4 pages deploy apps/web/dist \
-            --project-name "$PAGES_PROJECT" \
-            --branch main \
-            --commit-hash "$GITHUB_SHA" \
-            --commit-dirty=false 2>&1 | tee deploy.log
-          url=$(grep -oE "https://[a-z0-9-]+\.${PAGES_PROJECT}\.pages\.dev" deploy.log | tail -n 1 || true)
-          echo "url=$url" >> "$GITHUB_OUTPUT"
-          echo "Deployed: ${url:-unknown}, production https://${PAGES_PROJECT}.pages.dev/" >> "$GITHUB_STEP_SUMMARY"
+          pnpm exec wrangler deploy --message "$GITHUB_SHA"
+          # The same build as a preview version under a fixed alias, so access-check
+          # can prove preview URLs are gated too. It is not deployed: production keeps
+          # serving the version above.
+          pnpm exec wrangler versions upload --preview-alias "$PROBE_ALIAS" --message "access probe for $GITHUB_SHA"
+
+          out="$RUNNER_TEMP/wrangler.ndjson"
+          targets=$(jq -r 'select(.type == "deploy") | .targets[]?' "$out" | tr '\n' ' ')
+          probe=$(jq -r 'select(.type == "version-upload") | .preview_alias_url // empty' "$out")
+          echo "Deployed: ${targets:-unknown}; preview probe: ${probe:-unknown}" >> "$GITHUB_STEP_SUMMARY"
+
+          if [ -z "$WORKERS_SUBDOMAIN" ]; then
+            echo "::warning::Repository variable WORKERS_SUBDOMAIN is not set; access-check will fail."
+          elif ! grep -q "${WORKER_NAME}.${WORKERS_SUBDOMAIN}.workers.dev" <<<"$targets"; then
+            echo "::warning::Deployed to '${targets}', not ${WORKER_NAME}.${WORKERS_SUBDOMAIN}.workers.dev. Check WORKER_NAME and WORKERS_SUBDOMAIN."
+          fi
 
   access-check:
     name: access-check
-    needs: pages
-    # Runs after a deploy, and alone on the daily schedule (pages is skipped then).
-    if: always() && (needs.pages.result == 'success' || needs.pages.result == 'skipped')
+    needs: worker
+    # Runs after a deploy, and alone on the daily schedule (worker is skipped then).
+    if: always() && (needs.worker.result == 'success' || needs.worker.result == 'skipped')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     environment: dev
     env:
       CLIENT_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
       CLIENT_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
-      DEPLOYMENT_URL: ${{ needs.pages.outputs.deployment_url }}
     steps:
       - name: Check the gate
         run: |
           set -u
+          if [ -z "$WORKERS_SUBDOMAIN" ]; then
+            echo "::error::Set the repository variable WORKERS_SUBDOMAIN (docs/ops/setup.md, section 7)."
+            exit 1
+          fi
           fail=0
           bad() { echo "::error::$1"; fail=1; }
 
-          # Production URL, this deployment's own URL (if known), and a made-up
-          # subdomain that must be caught by the preview (wildcard) policy.
-          urls="https://${PAGES_PROJECT}.pages.dev/ https://access-probe.${PAGES_PROJECT}.pages.dev/"
-          if [ -n "${DEPLOYMENT_URL}" ]; then urls="$urls ${DEPLOYMENT_URL}/"; fi
+          # Production (workers.dev) and a preview URL. Both must be gated.
+          urls="https://${WORKER_NAME}.${WORKERS_SUBDOMAIN}.workers.dev/ https://${PROBE_ALIAS}-${WORKER_NAME}.${WORKERS_SUBDOMAIN}.workers.dev/"
 
           for url in $urls; do
             echo "== $url"
@@ -143,23 +158,12 @@ jobs:
             if [ "$code" = 200 ]; then bad "$url wrong token: got 200"; else echo "wrong token: $code"; fi
 
             # 3. The agents' service token: must get the app, marked noindex.
-            # The made-up subdomain has no deployment behind it, so only check that
-            # the token passes Access there (anything but a redirect to the login).
             curl -s -D headers.txt -o body.html \
               -H "CF-Access-Client-Id: ${CLIENT_ID}" -H "CF-Access-Client-Secret: ${CLIENT_SECRET}" "$url"
             code=$(awk 'NR==1{print $2}' headers.txt)
-            case "$url" in
-              *access-probe*)
-                if grep -qi '^location:.*cloudflareaccess.com' headers.txt; then
-                  bad "$url agent token: sent to the Access login"
-                else
-                  echo "agent token: $code (passes Access)"
-                fi ;;
-              *)
-                if [ "$code" != 200 ]; then bad "$url agent token: got $code, expected 200"; continue; fi
-                grep -q 'id="root"' body.html || bad "$url agent token: 200 but not the app"
-                grep -qi '^x-robots-tag:.*noindex' headers.txt || bad "$url agent token: no X-Robots-Tag noindex header"
-                echo "agent token: 200, app served" ;;
-            esac
+            if [ "$code" != 200 ]; then bad "$url agent token: got $code, expected 200"; continue; fi
+            grep -q 'id="root"' body.html || bad "$url agent token: 200 but not the app"
+            grep -qi '^x-robots-tag:.*noindex' headers.txt || bad "$url agent token: no X-Robots-Tag noindex header"
+            echo "agent token: 200, app served"
           done
           exit $fail

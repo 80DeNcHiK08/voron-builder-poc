@@ -1,4 +1,4 @@
-# Cloudflare Pages headers (dev). Ignored by the nginx image.
+# Cloudflare static asset headers (dev). Ignored by the nginx image.
 # Keep dev out of search engines, on every URL including preview deployments.
 /*
   X-Robots-Tag: noindex

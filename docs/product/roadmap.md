@@ -4,7 +4,7 @@ Sequence, not dates. The product owner keeps this file current. Each line become
 
 | Milestone | Outcome | Status |
 | --- | --- | --- |
-| M0 Foundations | CI, agent pipeline, data schemas, asset pipeline (overview plus per-node detail) on the full 2.4 STEP, dev on Cloudflare Pages behind Access | In progress |
+| M0 Foundations | CI, agent pipeline, data schemas, asset pipeline (overview plus per-node detail) on the full 2.4 STEP, dev on Cloudflare Workers behind Access | In progress |
 | M1 Kit and BoM | Formbot Pro+ kit profile, resolver with `replaces` and kit split, three-column BoM (in kit, buy separately, print), build files, share links | Not started |
 | M2 Viewer | Overview, node tree, zoom-in detail with caching, click to BoM | Not started |
 | M3 Mods | Manifest format, Pro+ kit mods, launch mods, alignment in 3D, mod pages | Not started |
@@ -18,7 +18,7 @@ Sequence, not dates. The product owner keeps this file current. Each line become
 | #8 | Sync product docs, ADR 0004, specs 0002 to 0007 | PO | M0 |
 | #9 | Formbot Pro+ source data | PO | M1 |
 | #10 | 2.4 part occurrence counts and generic names | PO | M0 |
-| #11 | Dev deploy on Cloudflare Pages behind Access | Owner | M0 |
+| #11 | Dev deploy on Cloudflare Workers behind Access | Owner | M0 |
 | #12 | Access checks after each deploy and daily | Owner | M0 |
 | #13 | Data schemas v1 (spec 0002) | Engineer | M0 |
 | #14 | Resolver: replaces, merged BoM, kit split, explanations (spec 0003) | Engineer | M1 |

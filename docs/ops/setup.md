@@ -38,34 +38,43 @@ Settings → Actions → General:
 - Fork pull request workflows: **Require approval for all outside collaborators**.
 - Workflow permissions: **Read repository contents** by default (each workflow asks for what it needs).
 
-## 7. Dev on Cloudflare Pages behind Cloudflare Access
+## 7. Dev on Cloudflare Workers behind Cloudflare Access
 
-Dev is the static app on Cloudflare Pages, reachable only through Cloudflare Access: you log in with your email, the agents use a service token. The `deploy-dev` workflow deploys every merge to `main`; its `access-check` job proves the gate after each deploy and once a day. The image job still runs because Promote to prd re-tags that image.
+Dev is the static app served by a Cloudflare Worker (static assets only), reachable only through Cloudflare Access: you log in with your email, the agents use a service token. The `deploy-dev` workflow deploys every merge to `main`; its `access-check` job proves the gate after each deploy and once a day. The image job still runs because Promote to prd re-tags that image. Why Workers and not Pages: `docs/adr/0004-dev-on-cloudflare-workers.md`.
 
-### 7.1 Pages project and deploy token
+### 7.1 Account, deploy token and first deploy
 
-1. Create a free Cloudflare account. Note the **Account ID** (shown on the account home page and in Workers & Pages).
-2. Create the project for direct upload: Workers & Pages → Create → Pages → **Upload assets**, name it `vbt-dev`, upload any small folder once so the project exists. Or from a terminal: `npx wrangler pages project create vbt-dev --production-branch main`. Another name works too; then set the repository variable `PAGES_PROJECT` to it.
-3. Create an API token: My Profile → API Tokens → Create Token → **Custom token**. Permission: Account → **Cloudflare Pages** → **Edit**, for your account only. No zone permissions.
-4. In GitHub, Settings → Environments → `dev` → add the environment secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. Paste them only there.
+1. Create a free Cloudflare account. Open Workers & Pages once and pick the account's **workers.dev subdomain**. Note the **Account ID** (Workers & Pages overview).
+2. Create an API token. Either Manage Account → API Tokens (account-owned, preferred for CI) or My Profile → API Tokens. Use the **Edit Cloudflare Workers** template, or a custom token with Account → **Workers Scripts** → **Edit**, Account → **Account Settings** → **Read**, User → **User Details** → **Read** and User → **Memberships** → **Read**. If the screen offers roles instead, pick **Workers → Editor**. Your account only, no zone permissions, no IP filter (GitHub runners change IPs); set an expiry if you like.
+3. In GitHub, Settings → Environments → `dev` → add the environment secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. Paste them only there.
+4. Settings → Secrets and variables → Actions → **Variables** → add `WORKERS_SUBDOMAIN` with the subdomain from step 1 (only the part before `.workers.dev`).
+5. Deploy once by hand so the Worker exists (PowerShell):
+   ```powershell
+   pnpm install
+   pnpm --filter @voron-builder/web build
+   cd apps/web
+   pnpm exec wrangler login
+   pnpm exec wrangler deploy
+   ```
+   Dev is then at `https://voron-builder-dev.<subdomain>.workers.dev`. Do step 7.2 straight away: until then it is public.
 
-### 7.2 Access on the dev URLs
+### 7.2 Access on the Worker
 
-1. Workers & Pages → `vbt-dev` → Settings → General → **Enable access policy**. This protects preview URLs (`*.vbt-dev.pages.dev`) only.
-2. To also protect `vbt-dev.pages.dev`, follow Cloudflare's Pages "Known issues → Enable Access on your `*.pages.dev` domain": Manage the policy → Access → Applications → the project → Configure → remove the `*` from the subdomain → save (rename the application if it complains). Then go back to Settings → General and **Enable access policy** again. You end up with two Access applications: one for `vbt-dev.pages.dev`, one for the previews.
-3. In both applications the Allow policy includes **only your email** (login method: one-time PIN).
-4. Zero Trust → Access controls → Service credentials → **Service Tokens** → create `agents`. Copy the Client ID and Client Secret at once; the secret is shown only once. Add them to the `dev` environment as `CF_ACCESS_CLIENT_ID` and `CF_ACCESS_CLIENT_SECRET`.
-5. In both applications add a second policy: action **Service Auth**, include **Service Token** → `agents` (or a Service Token Tag you gave it).
+1. Zero Trust: on first use, choose a team name and the Free plan (it asks for payment details but does not charge).
+2. Workers & Pages → `voron-builder-dev` → **Access** → Protect this Worker behind Access → **All traffic** (production and previews). Policy: allow **only your email**. Apply.
+3. Zero Trust → Access controls → Service credentials → **Service Tokens** → create `agents`. Copy the Client ID and Client Secret at once; the secret is shown only once. Add them to the `dev` environment as `CF_ACCESS_CLIENT_ID` and `CF_ACCESS_CLIENT_SECRET`.
+4. Zero Trust → Access controls → **Policies** → Add a policy: action **Service Auth** (set it first; the default Allow never matches a token), include **Service Token** → `agents`. Save.
+5. Zero Trust → Access controls → **Applications** → the application for `voron-builder-dev` → Configure → Policies → **Select existing policies** → add the Service Auth policy. Keep your email policy.
 
 ### 7.3 Check
 
-- Logged out, `https://vbt-dev.pages.dev/` and any `https://<anything>.vbt-dev.pages.dev/` show the Cloudflare Access login.
-- Your email gets a code and lets you in; another address gets no code.
+- Logged out, `https://voron-builder-dev.<subdomain>.workers.dev/` and `https://access-probe-voron-builder-dev.<subdomain>.workers.dev/` show the Cloudflare Access login.
+- Your email lets you in; another address does not.
 - The `access-check` job is green after each deploy and on its daily run. If it fails, treat dev as exposed until it is green again.
 
 ### 7.4 Retire the VPS dev container
 
-Once Pages works, stop it on the VPS (`docker compose -f compose.dev.yml down`) and remove its pull schedule.
+Once the Worker works, stop it on the VPS (`docker compose -f compose.dev.yml down`) and remove its pull schedule.
 
 ## 8. First run
 

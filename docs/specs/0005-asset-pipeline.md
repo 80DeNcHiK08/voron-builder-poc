@@ -6,7 +6,7 @@ Issue: #16
 
 ## Problem
 
-The full 2.4 model is too heavy for phones and over the 25 MiB per-file limit of Cloudflare Pages. The viewer needs a light overview plus detail files per node that load on demand.
+The full 2.4 model is too heavy for phones and over the 25 MiB per-file limit of Cloudflare static assets. The viewer needs a light overview plus detail files per node that load on demand.
 
 ## User story
 
@@ -18,7 +18,7 @@ As a builder on a phone, I want the printer to appear fast as a light overview a
 - [ ] The split config (JSON, validated with Zod) lists split node names or a maximum depth, plus budgets: overview triangles (default 300,000) and overview size (default 8 MiB).
 - [ ] `manifest.json` validates against a new `assetManifestSchema` in `packages/core`: `version`, `source` (`repo`, `commit`, `path`), and `nodes` with `id`, `name`, `parent`, `bbox`, `file`, `triangles`, `bytes`.
 - [ ] The overview is simplified with glTF-Transform and meshoptimizer until it meets both budgets; if it cannot, the CLI exits non-zero with the reached numbers.
-- [ ] Every output file is under 25 MiB (Cloudflare Pages limit); otherwise the CLI exits non-zero and names the file.
+- [ ] Every output file is under 25 MiB (Cloudflare static assets limit); otherwise the CLI exits non-zero and names the file.
 - [ ] Every mesh of the input appears in exactly one node file (test).
 - [ ] Node ids are stable: two runs on the same input give identical ids and manifest (test).
 - [ ] Tests build a small synthetic GLB in code; no Voron files are committed.
