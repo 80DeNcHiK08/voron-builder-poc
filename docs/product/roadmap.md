@@ -4,8 +4,8 @@ Sequence, not dates. The product owner keeps this file current. Each line become
 
 | Milestone | Outcome | Status |
 | --- | --- | --- |
-| M0 Foundations | CI, agent pipeline, data schemas, asset pipeline (overview plus per-node detail) on the full 2.4 STEP, dev on Cloudflare Workers behind Access | In progress |
-| M1 Kit and BoM | Formbot Pro+ kit profile, resolver with `replaces` and kit split, three-column BoM (in kit, buy separately, print), build files, share links | Not started |
+| M0 Foundations | CI, agent pipeline, data schemas, asset pipeline (overview plus per-node detail) on the full 2.4 STEP, dev on Cloudflare Workers behind Access | Nearly done: overview phone budget open (#41, PR #43) |
+| M1 Kit and BoM | Formbot Pro+ kit profile, resolver with `replaces` and kit split, three-column BoM (in kit, buy separately, print), build files, share links | In progress: resolver, build file and share link merged (#14, #15); data and UI open (#44 to #50) |
 | M2 Viewer | Overview, node tree, zoom-in detail with caching, click to BoM | Not started |
 | M3 Mods | Manifest format, Pro+ kit mods, launch mods, alignment in 3D, mod pages | Not started |
 | M4 Guide sample | Tap step guide, Manta M8P pinout, Pro+ wiring map, every pin entry sourced and checked | Not started |
@@ -31,3 +31,18 @@ Sequence, not dates. The product owner keeps this file current. Each line become
 Suggested order: #8 first. Then #13 and #16, while the owner does #11 and #12. Then #14, #15, #17, #18 and #19.
 
 Details and the gates that must pass first are in `mvp-scope.md`.
+
+## M1 issues (filed 2026-12-10)
+
+| Issue | Work | Who | Depends on | Spec |
+| --- | --- | --- | --- | --- |
+| #9 | Finish Formbot Pro+ BoM (pages after page 1, size, hotend mount) | PO | | |
+| #44 | Base 2.4 r2 BoM source for 250, 300, 350 | PO | | |
+| #45 | Resolver on a catalog and build file | Engineer | | 0008 |
+| #46 | Catalog data files, loader, CI validation | Engineer | #45 | 0009 |
+| #47 | Base 2.4 r2 parts and BoM data | Engineer | #44, #46 | 0010 |
+| #48 | Pro+ kit profile and the ten kit mods as data | PO + Engineer | #9, #46, #47 | 0011 |
+| #49 | Configurator on real data, three-column BoM, export | Engineer | #45, #46 | 0012 |
+| #50 | Kit check: plain Pro+ build needs nothing bought separately | Engineer | #48, #49 | 0011 |
+
+Critical path: #9 and #44, then #47 and #48, then #50. #45, #46 and #49 run in the meantime, one engineer job at a time. The kit mods' BoM data moves forward from M3 to M1 because risk 3 needs it; their 3D placement stays in M3.
