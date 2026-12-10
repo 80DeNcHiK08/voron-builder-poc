@@ -4,6 +4,7 @@ import {
   dedup,
   getBounds,
   prune,
+  quantize,
   simplify,
   weld,
 } from '@gltf-transform/functions'
@@ -84,6 +85,32 @@ function restrictTo(doc: Document, keep: Set<number>): void {
   })
 }
 
+/**
+ * Overview only: detach meshes whose bounding-box diagonal is under `minSize`, but keep the
+ * largest mesh of every top-level assembly so each one stays visible.
+ */
+function cullSmallParts(doc: Document, minSize: number): void {
+  const scene = doc.getRoot().getDefaultScene() ?? doc.getRoot().listScenes()[0]
+  if (!scene) return
+  const diagonal = (node: Node): number => {
+    const { min, max } = getBounds(node)
+    return Math.hypot(max[0] - min[0], max[1] - min[1], max[2] - min[2])
+  }
+  for (const top of scene.listChildren()) {
+    const parts: { node: Node; size: number }[] = []
+    const visit = (node: Node) => {
+      if (node.getMesh()) parts.push({ node, size: diagonal(node) })
+      node.listChildren().forEach(visit)
+    }
+    visit(top)
+    const largest = parts.reduce<Node | null>(
+      (best, p) => (best === null || p.size > (parts.find((q) => q.node === best)?.size ?? 0) ? p.node : best),
+      null,
+    )
+    for (const p of parts) if (p.node !== largest && p.size < minSize) p.node.setMesh(null)
+  }
+}
+
 async function simplifyOverview(
   io: NodeIO,
   source: Document,
@@ -94,11 +121,21 @@ async function simplifyOverview(
   const total = sceneTriangles(source)
   let ratio = Math.min(1, overviewTriangles / Math.max(total, 1))
   let reached = { triangles: total, bytes: 0 }
+  const scene = sceneBounds(source)
+  const diagonal = Math.hypot(
+    scene.max[0] - scene.min[0],
+    scene.max[1] - scene.min[1],
+    scene.max[2] - scene.min[2],
+  )
+  let minSize = config.overviewMinPartSize * diagonal
   for (let attempt = 0; attempt < 12; attempt++) {
     const doc = cloneDocument(source)
+    cullSmallParts(doc, minSize)
     await doc.transform(
+      prune(),
       weld(),
       simplify({ simplifier: MeshoptSimplifier, ratio, error: 1, lockBorder: false }),
+      quantize(),
       dedup(),
       prune(),
     )
@@ -106,6 +143,7 @@ async function simplifyOverview(
     reached = { triangles: sceneTriangles(doc), bytes: bytes.byteLength }
     if (reached.triangles <= overviewTriangles && reached.bytes <= overviewBytes) return bytes
     ratio *= 0.7
+    minSize *= 1.5
   }
   throw new PipelineError(
     `overview.glb cannot meet its budgets: reached ${reached.triangles} triangles ` +
