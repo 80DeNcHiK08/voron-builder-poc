@@ -1,6 +1,6 @@
 # Formbot Voron 2.4 R2 Pro+ kit: source data
 
-Issue: #9. Checked 2026-12-07, updated 2026-12-10 and 2026-12-13. Every line names its source in brackets; the sources are listed at the end. Anything without a source is in "Unknowns".
+Issue: #9. Checked 2026-12-07, updated 2026-12-10 and 2026-12-15. Every line names its source in brackets; the sources are listed at the end. Anything without a source is in "Unknowns".
 
 ## Headline: Pro+ is Formbot's older 2.4 kit
 
@@ -25,17 +25,17 @@ Issue: #9. Checked 2026-12-07, updated 2026-12-10 and 2026-12-13. Every line nam
 | Motors | Moons' steppers | [S9] |
 | Probe | Voron Tap R8, used as Z endstop; optical Tap sensor | [S5] [S6] [S7] |
 | Toolhead | Stealthburner with Clockwork 2 | [S9] |
-| Hotend | V6-type all-metal by default; Phaetus Dragon optional | [S7] [S9] |
+| Hotend | V6-type all-metal by default (a Formbot image shows an all-metal titanium-alloy hotend; the BoM lists a hotend kit, a PT1000 sensor and a 24 V 70 W heater cartridge); Phaetus Dragon sold separately. See "Hotend mount" | [S7] [S9] [S14] [S27] [S29] |
 | Umbilical | CAN umbilical with a PG7 gantry mount, instead of X/Y cable chains | [S4] [S5] [S7] |
 | Display | BTT HDMI5 V1.2 5" touchscreen | [S4] [S5] [S7] [S9] |
 | Power supply, rating | 200 W | [S9] |
-| Power supply, model | Meanwell LRS-200-24 (one build log) | [S7] |
+| Power supply, model | Meanwell LRS-200-24, quantity 1 in Formbot's BoM (no RS-25-5 listed) | [S7] [S27] |
 | Air filter | Nevermore (Formbot printed parts based on Nevermore V5 Duo) | [S4] [S5] [S9] |
 | Lighting | LED tube on the rear top extrusion | [S5] |
 | Filament runout sensor | Included, plugged into the toolhead | [S5] |
 | Y endstop | Upgraded A drive with Y endstop relocation | [S4] [S5] |
 | Nozzle cleaning | Nozzle brush holder mod | [S5] |
-| Panels | Fully enclosed panels | [S9] |
+| Panels | Fully enclosed: 3 black sheets (bottom 2, back 1) and 5 clear sheets (front 2, side 2, top 1); a Formbot image names aluminum composite material (ACM) for the deck panel | [S9] [S28] [S29] |
 | Harness | Pre-crimped harness | [S2] [S9] |
 | Printed parts | Not included; sold separately in ABS+ (functional only, or functional plus cosmetic) | [S3] |
 | Sizes | 250, 300 and 350 mm | [S3] [S6] [S9] |
@@ -60,15 +60,16 @@ None of Formbot's product pages gives a full packing list with quantities for th
 
 ## Formbot's Pro+ bill of materials (images on the product page)
 
-Found 2026-12-10. The Pro+ product page [S14] now returns 404. Its archived copy of 2025-10-19 [S23] embeds 16 images, `801.jpg` to `816.jpg`, all uploaded to Formbot's store CDN under the date folder `2403/12` (12 March 2024) [S23]. A Pro+ build journal links `814.jpg` as "FormBot Parts List" [S24].
+Found 2026-12-10, read in full 2026-12-15. The Pro+ product page [S14] now returns 404. Its archived copy of 2025-10-19 [S23] embeds 16 images, `801.jpg` to `816.jpg`, all uploaded to Formbot's store CDN under the date folder `2403/12` (12 March 2024) [S23]. A Pro+ build journal links `814.jpg` as "FormBot Parts List" [S24].
 
-- `814.jpg` is a 960 x 1200 px table titled "Bill of Materials", with the columns Category, Description and Qty [S25]. It is page 1: it ends partway through the pulleys and idlers, so the table continues on another image.
-- `815.jpg` and `816.jpg` were not read. Images later in the page's order probably continue the table. That is an inference, and the next step is to confirm it (see Unknowns).
-- `801.jpg` to `813.jpg` were not read.
+- `814.jpg`, `815.jpg` and `816.jpg` are one table titled "Bill of Materials", with the columns Category, Description and Qty, split over three images [S25] [S27] [S28]. `816.jpg` ends with the bed heater and has a margin below it, so the table ends there [S28].
+- **Size:** the table is not for one size. Its size-dependent lines list three lengths, largest first: belts 1200mm/1100mm/1000mm, rails 400mm/350mm/300mm, extrusions 530/480/430 and so on [S27] [S28]. These match the 350, 300 and 250 mm lengths of the vorondesign.com configurator [S30]. Two lines show a single length instead: DIN rail 365 mm (the configurator's 250 value) and the Z cable chain 545 mm (its 350 value) [S28] [S30]. Quantities are per printer.
+- **Junction between pages:** `814.jpg` ends with the 9 mm idler row, cut off by the image edge; `815.jpg` starts with a sliver of one cut-off row above F695 Bearing. It looks like the same idler row repeated, and no row appears to be missing (inferred) [S25] [S27].
+- `801.jpg` to `813.jpg` are marketing images, not tables. What they add is listed under "Images 801 to 813" below [S29].
 
-Page 1 as read on 2026-12-10 [S25]. This is Formbot's own count for the Pro+ kit, size not stated:
+Page 1 (`814.jpg`) was read on 2026-12-10 and **read a second time on 2026-12-15 with every quantity matching** [S25]. The group label for the pulleys and idlers is not on this image; the pulley and idler rows continue straight into the "Motion" group on `815.jpg` (inferred from the table layout) [S27].
 
-| Category | Item | Qty |
+| Category | Item | Qty || Category | Item | Qty |
 | --- | --- | --- |
 | Fasteners | M5x40 SHCS | 22 |
 | Fasteners | M5x30 BHCS | 22 |
@@ -101,12 +102,112 @@ Page 1 as read on 2026-12-10 [S25]. This is Formbot's own count for the Pro+ kit
 | Fasteners | M3x16 BHCS | 4 |
 | Fasteners | M3x18 BHCS | 1 |
 | Fasteners | M3x4 BHCS | 1 |
-| (next group, label not on page 1) | GT2 80T pulley (5 mm ID, 6 mm W) | 4 |
-| (next group) | GT2 20T pulley (5 mm ID, 6 mm W) | 2 |
-| (next group) | GT2 20T pulley (5 mm ID, 9 mm W) | 4 |
-| (next group) | GT2 16T pulley (5 mm ID, 6 mm W) | 4 |
-| (next group) | GT2 20T toothed idler (5 mm ID, 6 mm W) | 2 |
-| (next group) | GT2 20T toothed idler (5 mm ID, 9 mm W) | 4 |
+| Motion (label on page 2) | GT2 80T pulley (5 mm ID, 6 mm W) | 4 |
+| Motion | GT2 20T pulley (5 mm ID, 6 mm W) | 2 |
+| Motion | GT2 20T pulley (5 mm ID, 9 mm W) | 4 |
+| Motion | GT2 16T pulley (5 mm ID, 6 mm W) | 4 |
+| Motion | GT2 20T toothed idler (5 mm ID, 6 mm W) | 2 |
+| Motion | GT2 20T toothed idler (5 mm ID, 9 mm W) | 4 |
+
+Page 2 (`815.jpg`), read 2026-12-15 [S27]. Lengths are listed as 350 / 300 / 250 mm where the table gives three:
+
+| Category | Item | Qty |
+| --- | --- | --- |
+| Motion | F695 bearing | 20 |
+| Motion | 625 bearing | 12 |
+| Motion | Ø5x60 mm shaft (D cut) | 4 |
+| Motion | Bakelite isolation column | 4 |
+| Motion | GT2 belt loop (6 mm W), 188 mm | 4 |
+| Motion | GT2 open belt LL-2GT-9 (9 mm wide), 1200 / 1100 / 1000 mm | 4 |
+| Motion | Direct drive extruder components kit | 1 |
+| Motion | Linear rail MGN9H, 400 / 350 / 300 mm | 6 |
+| Motion | Linear rail MGN12H, 400 / 350 / 300 mm | 1 |
+| Motion | Linear rail MGN9H, 50 mm, with plastic rail | 1 |
+| Motion | GT2 open belt LL-2GT-6 (6 mm wide), 2000 / 1800 / 1600 mm | 2 |
+| Electronics | Tap V2 PCB | 1 |
+| Electronics | Hotend kit | 1 |
+| Electronics | PT1000 temperature sensor | 1 |
+| Electronics | 24 V 70 W heater cartridge | 1 |
+| Electronics | 50x50x15 centrifugal fan (24 V) | 3 |
+| Electronics | 40x40x10 axial fan (24 V) | 1 |
+| Electronics | HDMI 5" touch screen | 1 |
+| Electronics | CW2A-10A-T filtered power inlet | 1 |
+| Electronics | 16(4)A 250V-T125/55 filtered power inlet | 1 |
+| Electronics | Medium blow fuse 5x20 mm 4 A (220 V mains) | 2 |
+| Electronics | Medium blow fuse 5x20 mm 8 A (120 V mains) | 2 |
+| Electronics | Keystone CAT6 insert | 1 |
+| Electronics | CAT6 ethernet cable | 1 |
+| Electronics | Type-C data cable, 1 m | 1 |
+| Electronics | 60x60x20 fan (24 V) | 3 |
+| Electronics | BTT Manta M8P + CB1 board | 1 |
+| Electronics | TMC2209 stepper motor driver | 6 |
+| Electronics | USB cable for board | 1 |
+| Electronics | Stealthburner Neopixels | 1 |
+| Electronics | EBB SB2209 CAN (RP2040) | 1 |
+| Electronics | 3 in 6 out PCB module | 1 |
+| Electronics | Filament runout sensor | 1 |
+| Electronics | Meanwell LRS-200-24 PSU | 1 |
+| Electronics | Omron G3NB-210B-1 SSR | 1 |
+| Electronics | DIN rail mount bracket for SSR | 1 |
+
+Page 3 (`816.jpg`), read 2026-12-15 [S28]:
+
+| Category | Item | Qty |
+| --- | --- | --- |
+| Electronics | C13 power cord | 1 |
+| Electronics | MOONS' NEMA17 motor 17HS19-2004S | 6 |
+| Electronics | MOONS' NEMA14 pancake motor with 10T gear | 1 |
+| Electronics | LED lighting inside chamber | 1 |
+| Vibration management | Rubber foot | 4 |
+| Frame | OpenBuilds billet angle corner connector (2020) | 4 |
+| Frame | 20*25 PVC cable duct | 5 |
+| Frame | End cap for DIN rails | 4 |
+| Frame | 2020 aluminum extrusion sealing strip | 3 |
+| Frame | DIN 3 rails (35 mm W), 365 mm | 2 |
+| Frame | Misumi HFSB5-2020, 340 / 290 / 240 mm | 1 |
+| Frame | Misumi HFSB5-2020, 430 / 380 / 330 mm | 1 |
+| Frame | Misumi HFSB5-2020, 450 / 400 / 350 mm | 2 |
+| Frame | Misumi HFSB5-2020, 470 / 420 / 370 mm, TPW | 10 |
+| Frame | Misumi HFSB5-2020, 530 / 480 / 430 mm, LCP-RCP | 4 |
+| Misc | Fume extractor carbon filter element | 1 |
+| Misc | Activated carbon pack for Nevermore | 1 |
+| Misc | 4 mm threaded Bowden coupler | 1 |
+| Misc | 3M VHB tape 5952 | 1 |
+| Misc | Single sided foam tape, 1 mm thick (5 m) | 1 |
+| Misc | Single sided foam tape, 3 mm thick (5 m) | 1 |
+| Misc | Ø6x3 mm neodymium magnet | 20 |
+| Misc | PTFE tube (4 mm OD, 3 mm ID), 1000 mm | 1 |
+| Misc | PTFE tube (4 mm OD, 2 mm ID), 300 mm | 1 |
+| Misc | Brass brush | 1 |
+| Cables | Nylon cable ties | 42 |
+| Cables | Cable clip | 3 |
+| Cables | Cable sheath, 400 mm | 1 |
+| Cables | Sand paper | 1 |
+| Cables | WAGO 221-413 lever-nuts for Nevermore | 2 |
+| Cables | 1 mm steel wire | 1 |
+| Cables | 10x15 generic cable chain, 545 mm | 1 |
+| Panels | Black sheet, bottom | 2 |
+| Panels | Black sheet, back | 1 |
+| Panels | Clear sheet, front | 2 |
+| Panels | Clear sheet, side | 2 |
+| Panels | Clear sheet, top | 1 |
+| Buildplate | Precision machined cast aluminum plate, 5/16" | 1 |
+| Buildplate | Adhesive magnetic sheet | 1 |
+| Buildplate | Spring steel flexible print surface | 1 |
+| Buildplate | Silicone AC heater with thermistor and thermal fuse (125 C) | 1 |
+
+### Images 801 to 813
+
+Marketing images from the same folder; none is a table [S29]. What they add:
+
+- `801`: title image, "VORON 2.4 Pro+ CoreXY 3D Printer Kit".
+- `802`: "Upgraded Gadgets", twelve pictured items with captions, read at full size on 2026-12-15: TAP leveling sensor, filament runout detector, LED chamber illumination, Nevermore air filter, PT1000 temperature sensor, DLC hard-wearing gear, 3 in 6 out PCB, brass wire brush, EBB SB2209 CAN (RP2040), EBB SB0000 CAN, 1 mm steel wire, Bakelite isolation column. It shows **SB0000**, not SB2240. The SB0000 is not a line in the BoM table [S29] [S27].
+- `803`: HDMI 5" touch screen. `804`: Stealthburner + CW2. `805`: Manta M8P + CB1 (no revision shown). `806`: MOONS' motors.
+- `807`: silicone heating pad with integrated thermal fuse. `808`: double-sided magnetic flexible PEI sheet. `809`: Gates belts, with a cable chain on the gantry. `810`: 440C stainless steel linear rails. `811`: precision machined cast aluminum plate.
+- `812`: "Aluminum Composite Material for Deck Panel", shown as black, white and dark grey sheets.
+- `813`: "All-Metal Titanium Alloy Hotend", a V6-style heatbreak and fins with a red heater block.
+
+
 
 ## Formbot's R2 to Pro upgrade kit (earlier generation)
 
@@ -174,65 +275,54 @@ The official STEP [S12] was inspected by parsing its text and listing its `PRODU
 | Filament runout sensor | Adds | [S5] |
 | Nozzle brush holder | Adds | [S5] |
 
-## Hotend mount (not settled)
+## Hotend mount
+
+Settled 2026-12-15: a hotend change is a printed-part swap plus a small hardware difference, not a bought-part kit mod.
 
 | Finding | Sources |
 | --- | --- |
-| The official STEP has a Revo Voron toolhead. | [S12] |
-| The kit's hotend is V6-type by default, with Phaetus Dragon as an option. | [S7] [S9] |
-| Conflict: Formbot's own Pro+ page names a Dragon hotend that ships separately. It is not recorded as naming a V6-type default. | [S14] against [S7] [S9] |
-| The Pro+ custom printed parts recorded above include no printhead or hotend part. The folder they come from names Voron-Stealthburner as an upstream source. | [S4] |
-| The official Stealthburner repository keeps printheads in their own folder, with a README. Only the page title and address were seen; the content was not read. | [S26] |
+| The official STEP has Revo Voron toolhead parts | [S12] |
+| The official Stealthburner repository keeps one printhead folder per hotend: `chube_compact`, `phaetus_bmo`, `phaetus_bms`, `phaetus_dragon`, `phaetus_rapido`, `phaetus_rapido_v2`, `revo_micro`, `revo_six_and_v6`, `revo_voron`. Each of the three folders listed (`revo_six_and_v6`, `phaetus_dragon`, `revo_voron`) holds a `front` and a `rear_cw2` STL | [S26] |
+| E3D V6: parts `stealthburner_printhead_v6_r6_front.stl` and `stealthburner_printhead_v6_r6_rear_cw2.stl`, mounting hardware "N/A". Revo Voron: `..._revo_voron_front.stl` and `..._rear_cw2.stl`, 4x M3x8 mm. Phaetus Dragon: `..._dragon_front.stl` and `..._rear_cw2.stl`, 4x M2.5x8 mm | [S26] |
+| Formbot's BoM has a "Hotend kit" (1), a PT1000 sensor (1) and a 24 V 70 W heater cartridge (1) as separate lines; a Formbot image shows an all-metal titanium-alloy V6-style hotend. A Dragon ships separately | [S27] [S29] [S14] |
+| Build logs and the reseller page give V6-type as the default and Dragon as the option | [S7] [S9] |
+| Formbot's custom printed parts include no printhead or hotend part | [S4] |
 
-Still open: which printhead files match the kit's hotend, whether any bought bracket or screw differs from the Revo Voron build, and so what a kit mod or option would replace.
+Conclusion (inferred from the rows above): the Pro+ default hotend is V6-type, and it needs the V6 printhead pair where the official CAD has the Revo Voron pair. The configurator has a single "Hotend Kit (24V)" line and no hotend choice [S30].
 
-Proposal for #48 (inferred, not confirmed by any source): do not add an eleventh kit mod yet. Model the hotend as a choice in the toolhead or hotend option group that [spec 0010](../specs/0010-base-2.4r2-data.md) asks for, mark it `unverified: true`, and fill its `replaces` and printed files after [S26] is read.
+Proposal for #48 and #47: do not add an eleventh kit mod. Model the hotend as a choice in the hotend option group that [spec 0010](../specs/0010-base-2.4r2-data.md) asks for (the configurator has none, so it is our group). Its V6 value replaces the two Revo Voron printhead STLs with the two V6 STLs, at the Voron-Stealthburner commit in [S26]. The four M3x8 screws that the Revo Voron printhead uses [S26] are not in the V6 build; whether the base BoM counts them is not known and has to be checked against the STEP. The Dragon would be a second value: its own two STLs and 4x M2.5x8 [S26]. Which STLs the Pro+ printed-parts kit actually contains is still not known [S3].
 
-## Pro+ counts while the rest of the table is unread
+## What the table does not list
 
-No line below comes from Formbot's Pro+ table. The counts are from the R2 to Pro upgrade list [S20], which is for an earlier kit and counts what the upgrade adds, not what a whole kit holds. A profile that uses one must set `unverified: true` and say so in `note`. Whether any of them changes with size is not recorded.
+These are known to belong to the Pro+ from other sources but are **not lines in Formbot's table** [S27] [S28]. A kit profile that includes them needs `unverified: true` and a note naming the source of the count:
 
-| Item | Unverified count | Sources |
+| Item | Where it is mentioned | Count in any source |
 | --- | --- | --- |
-| Tap sensor | 1 | [S20] |
-| HDMI 5" touchscreen with accessories | 1 set | [S20] |
-| LED tube | 1 | [S20] |
-| 3-in-6-out power module | 1 | [S20] |
-| Input shaping module | 1 | [S20] |
-| Bakelite isolation column | 4 | [S20]; use in a Pro+ build, no count [S7] |
-| DIN rail, 365 mm | 2 | [S20] |
-| DIN rail end cap | 4 | [S20] |
-| PVC cable duct, 20 x 25 mm | 5 | [S20] |
-| 5015 blower fan for the Nevermore | 2 | [S20] |
-| Activated carbon pack | 1 | [S20] |
-| Magnet, 6 x 3 mm | 10 | [S20] |
-| 2020 sealing strip | 3 | [S20] |
-| Wago 221-413 connector | 2 | [S20] |
-| Cable clip | 3 | [S20] |
-| Extruder PCB kit | 3 pcs | [S20] |
-| Harness | 1 set | [S20] |
+| Pre-crimped harness | Sold separately for US$15 [S16]; "1 set" in the R2 to Pro upgrade list [S20] | Only the upgrade list, 1 set |
+| CAN umbilical with PG7 gantry mount | [S4] [S5] [S7]; a cable sheath (400 mm) and steel wire are in the table | None for the umbilical itself |
+| EBB SB0000 CAN fan board | Pictured in `802.jpg` [S29]; named in Formbot's Ultra notes [S19] | None |
+| Y endstop switch on the A drive | [S4] [S5] | None; the table has no endstop switches |
+| Tap R8 printed parts and hardware | [S4] [S5]; the table lists only "Tap V2 PCB" | PCB 1 [S27]; no count for the rest |
+| M8P and CB1 board revisions, HDMI5 revision | [S5] [S10] | The table gives none [S27] |
+| Printed parts (all) | [S3] | None |
 
-The same list names an MGN9H 50 mm rail, DLC gears, 4010 and 5015 fans, a NEMA14 pancake motor, a brass brush, a network cable and a 1 m Type-C cable, with no count recorded here [S20].
+What the table did settle: Tap PCB 1, HDMI screen 1, LED lighting 1 and filament runout sensor 1 (the R2 to Pro list gave the same counts for Tap, HDMI and LED tube [S20]); PSU Meanwell LRS-200-24 x1; NEMA17 17HS19-2004S x6 and one NEMA14 pancake motor; TMC2209 x6 (the extruder runs from the toolhead board, as in [S6]); Nevermore consumables (activated carbon pack 1, 5015 fans 3 in all, WAGO 221-413 x2) [S27] [S28].
 
-Named for the Pro+ kit, with no count from any source used here:
+## Formbot's table against the base BoM
 
-| Item | Sources |
-| --- | --- |
-| Manta M8P, CB1, EBB SB2209 CAN | [S4] [S5] |
-| Motors | [S9] |
-| Stealthburner and Clockwork 2 parts | [S9] |
-| Hotend | [S7] [S9] [S14] |
-| PG7 umbilical | [S4] [S5] |
-| Power supply | [S7] [S9] |
-| Filament runout sensor, nozzle brush | [S5] |
-| Y endstop | [S4] [S5] |
-| Bed thermistor | [S7] |
-| Panels | [S9] |
+Against the vorondesign.com configurator's list for the same sizes [S30]:
 
-## Cautions for reading the rest of the table
+- The first ten lines of Formbot's table (M5x40 22, M5x30 22, M5x16 35, M5x10 35, M5 hex nut 16, M5 T-nut 68, M5 shim 42, M4x6 7, M3x40 30, M3x30 25) equal the configurator's values with **blind joints** [S25] [S30]. The table looks like the configurator's list with kit changes (inferred).
+- Size-dependent lengths follow the configurator's lengths for 250, 300 and 350 [S27] [S28] [S30].
+- Removed against the configurator: Omron D2F-01L switches (3), inductive probe, Mini 12864 display, Raspberry Pi, RS-25-5 PSU, BAT85 diode, 150 C thermal fuse, ZF rocker switch, crimp terminals and MicroFit/MLX/JST connectors, the generic controller line, the X and Y cable chains [S27] [S28] [S30]. Several of these fit a pre-crimped CAN-bus harness and an umbilical (inferred).
+- Changed: SSR Omron G3NB-210B-1 (configurator G3A-210B-DC5); power inlets CW2A-10A-T and 16(4)A 250V-T125/55 (configurator Tyco 10EGG1-1 and -2); 8 A fuse 2 (configurator 1); TMC2209 6 (7); 50x50x15 centrifugal fans 3 (1); magnets 20 (8); build plate cast aluminum 5/16" (MIC6); PTFE and bed-sheet lines as the configurator; panels 3 black plus 5 clear, the same counts as the configurator's 3 Coroplast plus 5 acrylic [S27] [S28] [S30].
+- Fastener counts above the first ten are higher than the configurator's (for example M3x8 193 against 173, 180 or 187; M3 inserts 127 against 110; washers 11 against 4), and the table adds M3x50 4, M3x25 7 and several BHCS lines. Part of that is kit hardware; no source says which part [S25] [S30].
+
+## Cautions
 
 - The table images sit in a CDN folder dated 12 March 2024 [S23]. Formbot's Pro+ instruction is from April 2025 [S5], and kits have shipped with both M8P V1.1 and V2.0 [S5] [S10]. The table may not match every Pro+ revision (inferred).
-- Board revision, power supply, panels, probe and sizes have not been compared with the table, because the lines that would hold them are unread [S25].
+- Two lines show one length for all sizes (DIN rail 365 mm, Z chain 545 mm) while the rest show three. Treat the size-dependent counts of those two lines as unverified [S28].
+- Image 815 and 816 were read from on-screen views of the JPEGs, once for the zoomed pass and, for page 1, twice. Pages 2 and 3 have been read once [S27] [S28].
 
 ## Official 2.4 R2 BoM source
 
@@ -244,22 +334,19 @@ Named for the Pro+ kit, with no count from any source used here:
 
 ## Unknowns
 
-- Formbot's Pro+ bill of materials after page 1. Page 1 (fasteners, then the first pulleys and idlers) is transcribed above [S25]. The rest is probably on `815.jpg` and `816.jpg` of the archived product page [S23]. Neither those nor `801.jpg` to `813.jpg` have been read. A second attempt on 2026-12-13 got no browser permission [S23].
-- So every remaining motion line (including any further pulleys and idlers, rails, belts and motors), every frame, electronics, wiring and panel line, and every other group after page 1 is unknown [S25].
-- Page 1 has not been checked a second time against the image [S25].
-- Which printer size the table describes, and which of its lines change with size. Page 1 was recorded with no size stated [S25].
 - Whether Formbot still sells Pro+ new anywhere. The store shows only the Ultra [S1]; the reseller page date is unknown [S9].
-- Which board revision ships with which kit revision (M8P V1.1 vs V2.0), and from when.
-- SB2209 vs SB2240: which kit revisions used which.
-- PSU: model and count for Pro+ beyond "200 W".
-- Panel materials and thicknesses; whether the deck is ACM (reported for Formbot's earlier Pro kit, not confirmed for Pro+).
+- Which board revision ships with which kit revision (M8P V1.1 vs V2.0), and from when. The BoM table gives no revision [S27].
+- SB2240 as a toolhead board: one forum post only [S11]; the Formbot images show SB2209 and SB0000 [S29].
+- Whether the SB0000 fan board is part of the kit, and its count: pictured [S29], not in the table [S27].
+- PSU: the table gives Meanwell LRS-200-24 x1 [S27]; no second supply is listed.
+- Panel thicknesses, and which sheets are ACM: a Formbot image says ACM for the deck panel [S29]; the table says only "Black sheet, bottom/back" and "Clear sheet" with no material or size [S28].
 - The exact printed-part list in Formbot's printed-parts kit [S3].
-- Hotend mount: which printed and bought parts the kit's hotend needs, and what they replace (see "Hotend mount") [S12] [S26].
-- Which hotend the Pro+ box holds by default: V6-type [S7] [S9] or Dragon [S14].
-- Size-specific items: extrusion lengths, rails, belts, panels.
-- The configurator BoM: export format. Reuse is the owner's decision above; the site's terms are not checked.
+- Counts for the items under "What the table does not list" (harness, umbilical, SB0000, Y endstop switch, Tap hardware).
+- Which size the DIN rail and Z chain lines describe [S28].
+- Build-log cross-check of quantities: build logs confirm components [S5] [S7] [S8] [S24], but none was found that lists quantities to compare against the table.
 - Ultra: Tap, the LED tube and the runout sensor are not wired [S21]. Whether they are physically removed, and whether the Ultra base kit is a different box from Pro+ plus the upgrade kit (other parts may differ), is not known.
 - Harness: cable list and lengths [S16].
+- Terms of use for reusing the configurator data: none were found on the page (see `docs/research/2.4r2-base-bom.md`, issue #44).
 
 ## Sources
 
@@ -287,5 +374,9 @@ Named for the Pro+ kit, with no count from any source used here:
 - [S22] [S4]'s repository, `Voron2.4_ProPlus_Kit_OLD/Diagrams/Wiring Diagram of V2.4 R2 Pro+.pdf` (1 page; PDF created 2024-04-03).
 - [S23] Internet Archive copy of [S14], captured 2025-10-19: https://web.archive.org/web/20251019175058/https://www.formbot3d.com/products/voron-24-r2-pro-corexy-3d-printer-kit-with-m8p-cb1-board-and-canbus-wiring-system (the page HTML lists `u_file/UPAY/UPAY131/2403/12/photo/801.jpg` to `816.jpg`; checked 2026-12-10).
 - [S24] Minimal 3DP, "Voron 2.4 R2 Pro+ Build Parts List", Internet Archive copy of 2025-06-15: https://web.archive.org/web/20250615082711/https://minimal3dp.com/projects/journal/voron-2.4-r2/voron-build-parts-list/ (the live page returns 404 on 2026-12-10).
-- [S25] Formbot store CDN, Pro+ bill of materials page 1: https://ueeshop.ly200-cdn.com/u_file/UPAY/UPAY131/2403/12/photo/814.jpg (960 x 1200 px; read on screen 2026-12-10, not stored in this repository).
-- [S26] VoronDesign/Voron-Stealthburner, `STLs/Stealthburner/Printheads/README.md`: https://github.com/VoronDesign/Voron-Stealthburner/blob/main/STLs/Stealthburner/Printheads/README.md (found by web search 2026-12-13; title and address only, content not read, no commit pinned).
+- [S25] Formbot store CDN, Pro+ bill of materials page 1: https://ueeshop.ly200-cdn.com/u_file/UPAY/UPAY131/2403/12/photo/814.jpg (960 x 1200 px; read on screen 2026-12-10 and again 2026-12-15, not stored in this repository).
+- [S26] VoronDesign/Voron-Stealthburner, `STLs/Stealthburner/Printheads/` (README and folder listings), read through the GitHub API on 2026-12-15 at commit `1572a42e6df5d2f0ddf04a2145be4dc9c3693723` (main, committed 2026-11-08): https://github.com/VoronDesign/Voron-Stealthburner/blob/1572a42e6df5d2f0ddf04a2145be4dc9c3693723/STLs/Stealthburner/Printheads/README.md
+- [S27] Formbot store CDN, Pro+ bill of materials page 2: https://ueeshop.ly200-cdn.com/u_file/UPAY/UPAY131/2403/12/photo/815.jpg (960 x 1087 px; read on screen 2026-12-15, not stored in this repository).
+- [S28] Formbot store CDN, Pro+ bill of materials page 3: https://ueeshop.ly200-cdn.com/u_file/UPAY/UPAY131/2403/12/photo/816.jpg (960 x 1233 px; read on screen 2026-12-15, not stored in this repository).
+- [S29] Formbot store CDN, Pro+ product images `801.jpg` to `813.jpg` in the same folder (viewed on screen 2026-12-15; `802.jpg` captions read at full size).
+- [S30] vorondesign.com configurator scripts, run in a browser on 2026-12-15, and the resulting lists: `docs/research/2.4r2-base-bom.md` (issue #44; merged separately).
