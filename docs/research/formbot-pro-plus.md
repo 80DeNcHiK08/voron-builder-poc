@@ -69,7 +69,7 @@ Found 2026-12-10, read in full 2026-12-15. The Pro+ product page [S14] now retur
 
 Page 1 (`814.jpg`) was read on 2026-12-10 and **read a second time on 2026-12-15 with every quantity matching** [S25]. The group label for the pulleys and idlers is not on this image; the pulley and idler rows continue straight into the "Motion" group on `815.jpg` (inferred from the table layout) [S27].
 
-| Category | Item | Qty || Category | Item | Qty |
+| Category | Item | Qty |
 | --- | --- | --- |
 | Fasteners | M5x40 SHCS | 22 |
 | Fasteners | M5x30 BHCS | 22 |
@@ -207,8 +207,6 @@ Marketing images from the same folder; none is a table [S29]. What they add:
 - `812`: "Aluminum Composite Material for Deck Panel", shown as black, white and dark grey sheets.
 - `813`: "All-Metal Titanium Alloy Hotend", a V6-style heatbreak and fins with a red heater block.
 
-
-
 ## Formbot's R2 to Pro upgrade kit (earlier generation)
 
 Formbot also listed an upgrade kit from its plain 2.4 R2 kit to the 2.4 **Pro** (US$119, out of stock) [S20]. The list has no CAN wiring, M8P, CB1 or SB2209, so it does not describe the Pro+ electronics. It is still the only Formbot list with counts for several items the Pro+ also has [S20]:
@@ -310,7 +308,7 @@ What the table did settle: Tap PCB 1, HDMI screen 1, LED lighting 1 and filament
 
 ## Formbot's table against the base BoM
 
-Against the vorondesign.com configurator's list for the same sizes [S30]:
+Against the vorondesign.com configurator's list for the same sizes [S30]. **Unverified from this branch:** the configurator lists are in `docs/research/2.4r2-base-bom.md`, which arrives with PR #56 (issue #44) and is not in this repository yet. Treat every comparison below as unchecked until that PR is merged and the figures are re-read against it:
 
 - The first ten lines of Formbot's table (M5x40 22, M5x30 22, M5x16 35, M5x10 35, M5 hex nut 16, M5 T-nut 68, M5 shim 42, M4x6 7, M3x40 30, M3x30 25) equal the configurator's values with **blind joints** [S25] [S30]. The table looks like the configurator's list with kit changes (inferred).
 - Size-dependent lengths follow the configurator's lengths for 250, 300 and 350 [S27] [S28] [S30].
@@ -346,7 +344,7 @@ Against the vorondesign.com configurator's list for the same sizes [S30]:
 - Build-log cross-check of quantities: build logs confirm components [S5] [S7] [S8] [S24], but none was found that lists quantities to compare against the table.
 - Ultra: Tap, the LED tube and the runout sensor are not wired [S21]. Whether they are physically removed, and whether the Ultra base kit is a different box from Pro+ plus the upgrade kit (other parts may differ), is not known.
 - Harness: cable list and lengths [S16].
-- Terms of use for reusing the configurator data: none were found on the page (see `docs/research/2.4r2-base-bom.md`, issue #44).
+- Terms of use for reusing the configurator data: none were found on the page (see `docs/research/2.4r2-base-bom.md` in PR #56, issue #44; not yet in this repository).
 
 ## Sources
 
@@ -379,4 +377,4 @@ Against the vorondesign.com configurator's list for the same sizes [S30]:
 - [S27] Formbot store CDN, Pro+ bill of materials page 2: https://ueeshop.ly200-cdn.com/u_file/UPAY/UPAY131/2403/12/photo/815.jpg (960 x 1087 px; read on screen 2026-12-15, not stored in this repository).
 - [S28] Formbot store CDN, Pro+ bill of materials page 3: https://ueeshop.ly200-cdn.com/u_file/UPAY/UPAY131/2403/12/photo/816.jpg (960 x 1233 px; read on screen 2026-12-15, not stored in this repository).
 - [S29] Formbot store CDN, Pro+ product images `801.jpg` to `813.jpg` in the same folder (viewed on screen 2026-12-15; `802.jpg` captions read at full size).
-- [S30] vorondesign.com configurator scripts, run in a browser on 2026-12-15, and the resulting lists: `docs/research/2.4r2-base-bom.md` (issue #44; merged separately).
+- [S30] vorondesign.com configurator scripts, run in a browser on 2026-12-15, and the resulting lists: `docs/research/2.4r2-base-bom.md` in PR #56 (issue #44), branch `po/issue-44-base-bom-source`, commit `c50d4c7`. **Not in this repository until that PR merges**, so every claim that cites [S30] is unverified here.
