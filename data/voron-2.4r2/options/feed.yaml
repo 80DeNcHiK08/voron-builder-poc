@@ -1,0 +1,29 @@
+# Configurator choice "feed"; the base holds the direct-feed lines. See data/README.md for differences.
+id: feed
+name: "Extruder feed"
+default: feed-direct
+choices:
+  - id: feed-direct
+    name: "Direct feed (best option)"
+    bom: []
+  - id: feed-bowden
+    name: "Bowden"
+    replaces:
+      - m3-30-shcs
+      - m3-20-shcs
+      - bmg-extruder-kit
+      - motor-nema14-36sth20-1004ahg
+      - ptfe-tube-4x3-1000
+      - ptfe-tube-4x2-300
+      - bowden-coupler-4mm
+    bom:
+      - part: m3-30-shcs
+        quantity: 27
+      - part: m3-20-shcs
+        quantity: 24
+      - part: bowden-coupler-4mm
+        quantity: 2
+      - part: ptfe-tube-4x2-1000
+        quantity: 1
+      - part: bowden-retainer
+        quantity: 1

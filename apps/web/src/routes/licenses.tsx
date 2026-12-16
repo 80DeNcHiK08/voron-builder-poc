@@ -21,7 +21,7 @@ function Licenses() {
         <h2 className="text-lg font-semibold">Third-party sources</h2>
         <ul className="space-y-2" data-testid="sources">
           {SOURCES.map((s) => (
-            <li key={`${s.sourceUrl}@${s.commit}`}>
+            <li key={`${s.sourceUrl}@${s.commit ?? s.title}`}>
               <Attribution attribution={s} />
             </li>
           ))}

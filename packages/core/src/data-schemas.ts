@@ -17,13 +17,37 @@ export const sourceRefSchema = z.strictObject({
 })
 
 /** Credit for third-party data: what it is, who made it, under which license and where it lives. */
-export const attributionSchema = z.strictObject({
-  title: nameSchema,
-  authors: z.array(nameSchema).min(1),
-  license: z.string().regex(/^[A-Za-z0-9.+-]+$/, 'must be an SPDX license id, for example "GPL-3.0-only"'),
-  sourceUrl: z.url(),
-  commit: z.string().regex(/^[0-9a-f]{40}$/, 'must be a full 40-character lowercase SHA'),
-})
+export const attributionSchema = z
+  .strictObject({
+    title: nameSchema,
+    authors: z.array(nameSchema).min(1),
+    license: z.string().regex(/^[A-Za-z0-9.+-]+$/, 'must be an SPDX license id, for example "GPL-3.0-only"'),
+    sourceUrl: z.url(),
+    /** Git commit of the source. Omit it for a source that is not in git and pin `files` instead. */
+    commit: z
+      .string()
+      .regex(/^[0-9a-f]{40}$/, 'must be a full 40-character lowercase SHA')
+      .optional(),
+    /** Files of a source that is not in git, pinned by SHA-256. */
+    files: z
+      .array(
+        z.strictObject({
+          path: z.string().min(1),
+          sha256: z.string().regex(/^[0-9a-f]{64}$/, 'must be a full 64-character lowercase SHA-256'),
+        }),
+      )
+      .optional(),
+  })
+  .check((ctx) => {
+    if (ctx.value.commit === undefined && (ctx.value.files === undefined || ctx.value.files.length === 0)) {
+      ctx.issues.push({
+        code: 'custom',
+        message: 'must pin the source with a commit or with files',
+        path: ['commit'],
+        input: undefined,
+      })
+    }
+  })
 export type Attribution = z.infer<typeof attributionSchema>
 
 export const printerSizeSchema = z.literal([250, 300, 350])

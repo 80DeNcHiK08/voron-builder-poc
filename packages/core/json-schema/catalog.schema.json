@@ -35,14 +35,34 @@
           "commit": {
             "type": "string",
             "pattern": "^[0-9a-f]{40}$"
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              },
+              "required": [
+                "path",
+                "sha256"
+              ],
+              "additionalProperties": false
+            }
           }
         },
         "required": [
           "title",
           "authors",
           "license",
-          "sourceUrl",
-          "commit"
+          "sourceUrl"
         ],
         "additionalProperties": false
       }

@@ -1,8 +1,24 @@
 printer: voron-2.4r2
 attribution:
+  # Printed parts: file names, paths, colours and quantities from the STL tree at this commit.
   - title: Voron 2.4 r2
     authors:
       - Voron Design
     license: GPL-3.0-only
     sourceUrl: https://github.com/VoronDesign/Voron-2
     commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+  # Bought-part quantities: the configurator's own scripts, read on 2026-12-15 (docs/research/2.4r2-base-bom.md).
+  # The page shows no terms of use and links to the GPL-3.0 Voron-2 repository; the quantities are used as facts.
+  # No file of the site is stored in this repository.
+  - title: Voron 2.4 configurator (BoM scripts)
+    authors:
+      - Voron Design
+    license: GPL-3.0-only
+    sourceUrl: https://vorondesign.com/voron2.4
+    files:
+      - path: js/bom_2.4.js
+        sha256: bb1ba9d2f8cf643d97d90c155a362784ce7b9a11282fb38ac91c0e3937a7e079
+      - path: js/configurator_2.4.js
+        sha256: dfe291b0c120e4fff45ecb1150bb45bf6f6dac283a2eea14d8837006b1a69a19
+      - path: js/common.js
+        sha256: c120c92c3ac3cda3a71e3981ba3e230b4a7876e7f9d92a7a6f45466df552e800

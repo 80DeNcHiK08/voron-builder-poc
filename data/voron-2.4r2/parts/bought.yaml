@@ -1,0 +1,706 @@
+# Bought parts of the base 2.4 r2 BoM. Names and ids follow docs/research/2.4r2-base-bom.md,
+# which records the vorondesign.com configurator scripts (see catalog.yaml for the pinned hashes).
+- id: m5-40-shcs
+  name: "M5x40 SHCS"
+  kind: bought
+  category: fasteners
+- id: m5-30-bhcs
+  name: "M5x30 BHCS"
+  kind: bought
+  category: fasteners
+- id: m5-16-bhcs
+  name: "M5x16 BHCS"
+  kind: bought
+  category: fasteners
+- id: m5-10-bhcs
+  name: "M5x10 BHCS"
+  kind: bought
+  category: fasteners
+- id: m5-hex-nut
+  name: "M5 Hexnut"
+  kind: bought
+  category: fasteners
+- id: m5-t-nut-post-install
+  name: "M5 Post-install T-nut"
+  kind: bought
+  category: fasteners
+- id: m5-shim-1mm
+  name: "M5 1mm Shim"
+  kind: bought
+  category: fasteners
+- id: m4-6-bhcs
+  name: "M4x6 BHCS"
+  kind: bought
+  category: fasteners
+- id: m4-knurled-nut
+  name: "M4 Knurled Nut (DIN 466-B)"
+  kind: bought
+  category: fasteners
+- id: m3-50-shcs
+  name: "M3x50 SHCS"
+  kind: bought
+  category: fasteners
+- id: m3-40-shcs
+  name: "M3x40 SHCS"
+  kind: bought
+  category: fasteners
+- id: m3-30-shcs
+  name: "M3x30 SHCS"
+  kind: bought
+  category: fasteners
+- id: m3-25-shcs
+  name: "M3x25 SHCS"
+  kind: bought
+  category: fasteners
+- id: m3-20-shcs
+  name: "M3x20 SHCS"
+  kind: bought
+  category: fasteners
+- id: m3-16-shcs
+  name: "M3x16 SHCS"
+  kind: bought
+  category: fasteners
+- id: m3-12-shcs
+  name: "M3x12 SHCS"
+  kind: bought
+  category: fasteners
+- id: m3-10-fhcs
+  name: "M3x10 FHCS"
+  kind: bought
+  category: fasteners
+- id: m3-6-fhcs
+  name: "M3x6 FHCS"
+  kind: bought
+  category: fasteners
+- id: m3-6-bhcs
+  name: "M3x6 BHCS"
+  kind: bought
+  category: fasteners
+- id: m3-hex-nut
+  name: "M3 Hexnut"
+  kind: bought
+  category: fasteners
+- id: m3-t-nut-hammerhead
+  name: "M3 Hammer Head T-nuts"
+  kind: bought
+  category: fasteners
+- id: m3-washer
+  name: "M3 Washer"
+  kind: bought
+  category: fasteners
+- id: m3-threaded-insert
+  name: "M3 Threaded Insert (M3x5x4)"
+  kind: bought
+  category: fasteners
+- id: m2-10-self-tapping
+  name: "M2x10 Self-tapping Screw"
+  kind: bought
+  category: fasteners
+- id: pulley-gt2-80t-6mm
+  name: "GT2 80T Pulley (5mm ID 6mm W)"
+  kind: bought
+  category: motion
+- id: pulley-gt2-20t-6mm
+  name: "GT2 20T Pulley (5mm ID 6mm W)"
+  kind: bought
+  category: motion
+- id: pulley-gt2-20t-9mm
+  name: "GT2 20T Pulley (5mm ID 9mm W)"
+  kind: bought
+  category: motion
+- id: pulley-gt2-16t-6mm
+  name: "GT2 16T Pulley (5mm ID 6mm W)"
+  kind: bought
+  category: motion
+- id: idler-gt2-20t-6mm
+  name: "GT2 20T Toothed Idler (5mm ID 6mm W)"
+  kind: bought
+  category: motion
+- id: idler-gt2-20t-9mm
+  name: "GT2 20T Toothed Idler (5mm ID 9mm W)"
+  kind: bought
+  category: motion
+- id: bearing-f695
+  name: "F695 Bearing"
+  kind: bought
+  category: motion
+- id: bearing-625
+  name: "625 Bearing"
+  kind: bought
+  category: motion
+- id: shaft-5x60-d-cut
+  name: "Ø5x60mm Shaft, D Cut"
+  kind: bought
+  category: motion
+- id: shaft-5x35
+  name: "Ø5x35mm Shaft (trim to size)"
+  kind: bought
+  category: motion
+- id: belt-gt2-6mm-loop-188
+  name: "GT2 Belt Loop (6mm W) - 188mm"
+  kind: bought
+  category: motion
+- id: bmg-extruder-kit
+  name: "BMG Extruder Components Kit"
+  kind: bought
+  category: motion
+- id: switch-d2f-01l
+  name: "Omron D2F-01L Micro Switch"
+  kind: bought
+  category: electronics
+- id: probe-inductive
+  name: "Inductive Probe (See sourcing guide)"
+  kind: bought
+  category: electronics
+- id: hotend-kit-24v
+  name: "Hotend Kit (24V)"
+  kind: bought
+  category: electronics
+- id: fan-blower-5015-24v
+  name: "50x50x15 Centrifugal Fan (24V)"
+  kind: bought
+  category: electronics
+- id: fan-4010-24v
+  name: "40x40x10 Axial Fan (24V)"
+  kind: bought
+  category: electronics
+- id: fan-6020-24v
+  name: "60x60x20 Fan (24V)"
+  kind: bought
+  category: electronics
+- id: display-mini12864
+  name: "Mini 12864 Display"
+  kind: bought
+  category: electronics
+- id: rocker-switch-dpst
+  name: "ZF Rocker Switch DPST 16A ON-OFF"
+  kind: bought
+  category: electronics
+- id: power-inlet-na-uk
+  name: "TycoElectronics 10EGG1-1 Filtered Power Inlet (NA/UK)"
+  kind: bought
+  category: electronics
+- id: power-inlet-eu
+  name: "TycoElectronics 10EGG1-2 Filtered Power Inlet (EU)"
+  kind: bought
+  category: electronics
+- id: fuse-5x20-4a
+  name: "Medium Blow Fuse 5x20mm 4A (220V mains)"
+  kind: bought
+  category: electronics
+- id: fuse-5x20-8a
+  name: "Medium Blow Fuse 5x20mm 8A (120v mains)"
+  kind: bought
+  category: electronics
+- id: keystone-cat6-insert
+  name: "Keystone CAT6 Insert (Optional)"
+  kind: bought
+  category: electronics
+- id: controller-7-stepper
+  name: "Controller with 7+ Stepper outputs"
+  kind: bought
+  category: electronics
+- id: stepper-driver-tmc2209
+  name: "TMC2209 Stepper Motor Driver"
+  kind: bought
+  category: electronics
+- id: usb-cable-controller
+  name: "USB Cable for selected controller"
+  kind: bought
+  category: electronics
+- id: raspberry-pi
+  name: "RaspberryPi 3B+ or better"
+  kind: bought
+  category: electronics
+- id: psu-lrs-200-24
+  name: "Mean Well LRS-200-24 PSU"
+  kind: bought
+  category: electronics
+- id: psu-rs-25-5
+  name: "Mean Well RS-25-5 PSU"
+  kind: bought
+  category: electronics
+- id: ssr-g3a-210b
+  name: "Omron G3A-210B-DC5 SSR"
+  kind: bought
+  category: electronics
+- id: ssr-din-bracket
+  name: "DIN Rail Mount Bracket for G3A SSR"
+  kind: bought
+  category: electronics
+- id: diode-bat85
+  name: "BAT85 Diode"
+  kind: bought
+  category: electronics
+- id: power-cord-c13
+  name: "C13 Power Cord"
+  kind: bought
+  category: electronics
+- id: thermal-fuse-150c
+  name: "Thermal Fuse (150C)"
+  kind: bought
+  category: electronics
+- id: motor-nema17-17hs19-2004s
+  name: "NEMA17 Motor 17HS19-2004S"
+  kind: bought
+  category: electronics
+- id: motor-nema14-36sth20-1004ahg
+  name: "NEMA14 Motor 36STH20-1004AHG"
+  kind: bought
+  category: electronics
+- id: rubber-foot-38x19
+  name: "Rubber Foot (1.5x.75\", 38x19mm)"
+  kind: bought
+  category: frame
+- id: corner-bracket-2020
+  name: "OpenBuilds Billet Angle Corner Connector (2020)"
+  kind: bought
+  category: frame
+- id: carbon-filter
+  name: "Fume Extractor Carbon Filter Element"
+  kind: bought
+  category: misc
+- id: bowden-coupler-4mm
+  name: "4mm Threaded Bowden Coupler"
+  kind: bought
+  category: misc
+- id: vhb-tape-5952
+  name: "3M VHB Tape 5952"
+  kind: bought
+  category: misc
+- id: threadlocker-blue
+  name: "Loctite Blue Threadlocker Stick"
+  kind: bought
+  category: misc
+- id: grease-ep
+  name: "Mobil EP1/2 Grease"
+  kind: bought
+  category: misc
+- id: foam-tape-1mm
+  name: "Single Sided Foam Tape 1mm Thick (5m)"
+  kind: bought
+  category: misc
+- id: foam-tape-3mm
+  name: "Single Sided Foam Tape 3mm Thick (5m)"
+  kind: bought
+  category: misc
+- id: magnet-6x3
+  name: "Ø6x3mm Neodimium Magnet"
+  kind: bought
+  category: misc
+- id: ptfe-tube-4x3-1000
+  name: "PTFE Tube (4mm OD 3mm ID) - 1000mm"
+  kind: bought
+  category: misc
+- id: ptfe-tube-4x2-300
+  name: "PTFE Tube (4mm OD 2mm ID) - 300mm"
+  kind: bought
+  category: misc
+- id: cable-tie-small
+  name: "Nylon Cable Ties, Small"
+  kind: bought
+  category: cables
+- id: wire-18awg
+  name: "18AWG Wire (10ft/3m total)"
+  kind: bought
+  category: cables
+- id: wire-20awg-high-flex
+  name: "20AWG High-flex Wire (10ft/3m total)"
+  kind: bought
+  category: cables
+- id: wire-22-24awg-high-flex
+  name: "22-24AWG High-flex Wire (250ft/76m total)"
+  kind: bought
+  category: cables
+- id: spade-terminal-female
+  name: "Female Spade Crimp Terminal"
+  kind: bought
+  category: cables
+- id: spade-terminal-fork
+  name: "Fork Spade Crimp Terminal"
+  kind: bought
+  category: cables
+- id: ring-terminal
+  name: "Ring Crimp Terminal"
+  kind: bought
+  category: cables
+- id: jst-xh-3p-pair
+  name: "JST XH Connector, 3 Position Male/Female Pair plus Pins"
+  kind: bought
+  category: cables
+- id: controller-connector-kit
+  name: "Connector kit matching your controller choice"
+  kind: bought
+  category: cables
+- id: ferrule-kit
+  name: "Crimp Ferrule Kit"
+  kind: bought
+  category: cables
+- id: microfit3-plug-4p
+  name: "MicroFit3 Connector Plug 4 Position"
+  kind: bought
+  category: cables
+- id: microfit3-plug-3p
+  name: "MicroFit3 Connector Plug 3 Position"
+  kind: bought
+  category: cables
+- id: microfit3-plug-2p
+  name: "MicroFit3 Connector Plug 2 Position"
+  kind: bought
+  category: cables
+- id: microfit3-receptacle-4p
+  name: "MicroFit3 Connector Receptacle 4 Position"
+  kind: bought
+  category: cables
+- id: microfit3-receptacle-3p
+  name: "MicroFit3 Connector Receptacle 3 Position"
+  kind: bought
+  category: cables
+- id: microfit3-receptacle-2p
+  name: "MicroFit3 Connector Receptacle 2 Position"
+  kind: bought
+  category: cables
+- id: mlx-receptacle-3p
+  name: "MLX Power Receptacle 3 Position (bed wiring)"
+  kind: bought
+  category: cables
+- id: mlx-plug-3p
+  name: "MLX Power Plug 3 Position"
+  kind: bought
+  category: cables
+- id: mlx-pin-male
+  name: "MLX Male Pin"
+  kind: bought
+  category: cables
+- id: mlx-pin-female
+  name: "MLX Female Pin"
+  kind: bought
+  category: cables
+- id: microfit3-pin-female
+  name: "MicroFit3 Female Pin"
+  kind: bought
+  category: cables
+- id: microfit3-pin-male
+  name: "MicroFit3 Male Pin"
+  kind: bought
+  category: cables
+- id: wago-221-415
+  name: "WAGO 221-415 Lever-Nuts"
+  kind: bought
+  category: cables
+- id: m3-8-shcs
+  name: "M3x8 SHCS"
+  kind: bought
+  category: fasteners
+- id: m3-t-nut-post-install
+  name: "M3 Post-install T-nut"
+  kind: bought
+  category: fasteners
+- id: belt-gt2-9mm-1000
+  name: "GT2 Open Belt LL-2GT-9 (9mm wide), 1000 mm"
+  kind: bought
+  category: motion
+- id: belt-gt2-9mm-1100
+  name: "GT2 Open Belt LL-2GT-9 (9mm wide), 1100 mm"
+  kind: bought
+  category: motion
+- id: belt-gt2-9mm-1200
+  name: "GT2 Open Belt LL-2GT-9 (9mm wide), 1200 mm"
+  kind: bought
+  category: motion
+- id: belt-gt2-6mm-1600
+  name: "GT2 Open Belt LL-2GT-6 (6mm wide), 1600 mm"
+  kind: bought
+  category: motion
+- id: belt-gt2-6mm-1800
+  name: "GT2 Open Belt LL-2GT-6 (6mm wide), 1800 mm"
+  kind: bought
+  category: motion
+- id: belt-gt2-6mm-2000
+  name: "GT2 Open Belt LL-2GT-6 (6mm wide), 2000 mm"
+  kind: bought
+  category: motion
+- id: rail-mgn9h-300
+  name: "Linear Rail MGN9H, 300 mm"
+  kind: bought
+  category: motion
+- id: rail-mgn9h-350
+  name: "Linear Rail MGN9H, 350 mm"
+  kind: bought
+  category: motion
+- id: rail-mgn9h-400
+  name: "Linear Rail MGN9H, 400 mm"
+  kind: bought
+  category: motion
+- id: rail-mgn12h-300
+  name: "Linear Rail MGN12H, 300 mm"
+  kind: bought
+  category: motion
+- id: rail-mgn12h-350
+  name: "Linear Rail MGN12H, 350 mm"
+  kind: bought
+  category: motion
+- id: rail-mgn12h-400
+  name: "Linear Rail MGN12H, 400 mm"
+  kind: bought
+  category: motion
+- id: extrusion-2020-240
+  name: "Misumi HFSB5-2020-240 (cross brace)"
+  kind: bought
+  category: frame
+- id: extrusion-2020-290
+  name: "Misumi HFSB5-2020-290 (cross brace)"
+  kind: bought
+  category: frame
+- id: extrusion-2020-340
+  name: "Misumi HFSB5-2020-340 (cross brace)"
+  kind: bought
+  category: frame
+- id: extrusion-2020-330
+  name: "Misumi HFSB5-2020-330 (X gantry)"
+  kind: bought
+  category: frame
+- id: extrusion-2020-380
+  name: "Misumi HFSB5-2020-380 (X gantry)"
+  kind: bought
+  category: frame
+- id: extrusion-2020-430
+  name: "Misumi HFSB5-2020-430 (X gantry)"
+  kind: bought
+  category: frame
+- id: extrusion-2020-350
+  name: "Misumi HFSB5-2020-350 (Y gantry)"
+  kind: bought
+  category: frame
+- id: extrusion-2020-400
+  name: "Misumi HFSB5-2020-400 (Y gantry)"
+  kind: bought
+  category: frame
+- id: extrusion-2020-450
+  name: "Misumi HFSB5-2020-450 (Y gantry)"
+  kind: bought
+  category: frame
+- id: extrusion-2020-370-tpw
+  name: "Misumi HFSB5-2020-370-TPW (frame X and Y)"
+  kind: bought
+  category: frame
+- id: extrusion-2020-420-tpw
+  name: "Misumi HFSB5-2020-420-TPW (frame X and Y)"
+  kind: bought
+  category: frame
+- id: extrusion-2020-470-tpw
+  name: "Misumi HFSB5-2020-470-TPW (frame X and Y)"
+  kind: bought
+  category: frame
+- id: din-rail-365
+  name: "DIN Rail (35mm W), 365 mm"
+  kind: bought
+  category: electronics
+- id: din-rail-415
+  name: "DIN Rail (35mm W), 415 mm"
+  kind: bought
+  category: electronics
+- id: din-rail-465
+  name: "DIN Rail (35mm W), 465 mm"
+  kind: bought
+  category: electronics
+- id: panel-coroplast-369x369x4
+  name: "Coroplast Sheet 369x369x4 mm"
+  kind: bought
+  category: panels
+- id: panel-coroplast-419x419x4
+  name: "Coroplast Sheet 419x419x4 mm"
+  kind: bought
+  category: panels
+- id: panel-coroplast-469x469x4
+  name: "Coroplast Sheet 469x469x4 mm"
+  kind: bought
+  category: panels
+- id: panel-coroplast-383x403x4
+  name: "Coroplast Sheet 383x403x4 mm"
+  kind: bought
+  category: panels
+- id: panel-coroplast-433x453x4
+  name: "Coroplast Sheet 433x453x4 mm"
+  kind: bought
+  category: panels
+- id: panel-coroplast-483x503x4
+  name: "Coroplast Sheet 483x503x4 mm"
+  kind: bought
+  category: panels
+- id: panel-acrylic-191x403x3
+  name: "Acrylic Sheet Clear 191x403x3 mm (half width)"
+  kind: bought
+  category: panels
+- id: panel-acrylic-216x453x3
+  name: "Acrylic Sheet Clear 216x453x3 mm (half width)"
+  kind: bought
+  category: panels
+- id: panel-acrylic-241x503x3
+  name: "Acrylic Sheet Clear 241x503x3 mm (half width)"
+  kind: bought
+  category: panels
+- id: panel-acrylic-383x403x3
+  name: "Acrylic Sheet Clear 383x403x3 mm"
+  kind: bought
+  category: panels
+- id: panel-acrylic-433x453x3
+  name: "Acrylic Sheet Clear 433x453x3 mm"
+  kind: bought
+  category: panels
+- id: panel-acrylic-483x503x3
+  name: "Acrylic Sheet Clear 483x503x3 mm"
+  kind: bought
+  category: panels
+- id: panel-acrylic-383x383x3
+  name: "Acrylic Sheet Clear 383x383x3 mm (top)"
+  kind: bought
+  category: panels
+- id: panel-acrylic-433x433x3
+  name: "Acrylic Sheet Clear 433x433x3 mm (top)"
+  kind: bought
+  category: panels
+- id: panel-acrylic-483x483x3
+  name: "Acrylic Sheet Clear 483x483x3 mm (top)"
+  kind: bought
+  category: panels
+- id: bed-plate-mic6-10in
+  name: "MIC6 5/16\" Plate, 10\""
+  kind: bought
+  category: bed
+- id: bed-plate-mic6-12in
+  name: "MIC6 5/16\" Plate, 12\""
+  kind: bought
+  category: bed
+- id: bed-plate-mic6-14in
+  name: "MIC6 5/16\" Plate, 14\""
+  kind: bought
+  category: bed
+- id: magnet-sheet-10in
+  name: "Adhesive Magnetic Sheet, 10\""
+  kind: bought
+  category: bed
+- id: magnet-sheet-12in
+  name: "Adhesive Magnetic Sheet, 12\""
+  kind: bought
+  category: bed
+- id: magnet-sheet-14in
+  name: "Adhesive Magnetic Sheet, 14\""
+  kind: bought
+  category: bed
+- id: pei-sheet-10in
+  name: "Spring Steel Flexible Print Surface, 10\""
+  kind: bought
+  category: bed
+- id: pei-sheet-12in
+  name: "Spring Steel Flexible Print Surface, 12\""
+  kind: bought
+  category: bed
+- id: pei-sheet-14in
+  name: "Spring Steel Flexible Print Surface, 14\""
+  kind: bought
+  category: bed
+- id: bed-heater-200
+  name: "Keenovo Silicone AC Heater with thermistor, 200x200 mm (300 W)"
+  kind: bought
+  category: bed
+- id: bed-heater-250
+  name: "Keenovo Silicone AC Heater with thermistor, 250x250 mm (450 W)"
+  kind: bought
+  category: bed
+- id: bed-heater-300
+  name: "Keenovo Silicone AC Heater with thermistor, 300x300 mm (650 W)"
+  kind: bought
+  category: bed
+- id: extrusion-2020-430-lcp-rcp
+  name: "Misumi HFSB5-2020-430-LCP-RCP (Z)"
+  kind: bought
+  category: frame
+- id: extrusion-2020-480-lcp-rcp
+  name: "Misumi HFSB5-2020-480-LCP-RCP (Z)"
+  kind: bought
+  category: frame
+- id: extrusion-2020-530-lcp-rcp
+  name: "Misumi HFSB5-2020-530-LCP-RCP (Z)"
+  kind: bought
+  category: frame
+- id: extrusion-2020-390-tpw
+  name: "Misumi HFSB5-2020-390-TPW (Z)"
+  kind: bought
+  category: frame
+- id: extrusion-2020-440-tpw
+  name: "Misumi HFSB5-2020-440-TPW (Z)"
+  kind: bought
+  category: frame
+- id: extrusion-2020-490-tpw
+  name: "Misumi HFSB5-2020-490-TPW (Z)"
+  kind: bought
+  category: frame
+- id: chain-igus-10x10-305
+  name: "IGUS E2i-10-10-018-0, 305 mm"
+  kind: bought
+  category: motion
+- id: chain-igus-10x10-355
+  name: "IGUS E2i-10-10-018-0, 355 mm"
+  kind: bought
+  category: motion
+- id: chain-igus-10x10-405
+  name: "IGUS E2i-10-10-018-0, 405 mm"
+  kind: bought
+  category: motion
+- id: chain-igus-10x15-445
+  name: "IGUS E2-15-10-028-0, 445 mm"
+  kind: bought
+  category: motion
+- id: chain-igus-10x15-495
+  name: "IGUS E2-15-10-028-0, 495 mm"
+  kind: bought
+  category: motion
+- id: chain-igus-10x15-545
+  name: "IGUS E2-15-10-028-0, 545 mm"
+  kind: bought
+  category: motion
+- id: chain-generic-10x10-305
+  name: "10x10 Generic Cable Chain, 305 mm"
+  kind: bought
+  category: motion
+- id: chain-generic-10x10-355
+  name: "10x10 Generic Cable Chain, 355 mm"
+  kind: bought
+  category: motion
+- id: chain-generic-10x10-405
+  name: "10x10 Generic Cable Chain, 405 mm"
+  kind: bought
+  category: motion
+- id: chain-generic-10x15-445
+  name: "10x15 Generic Cable Chain, 445 mm"
+  kind: bought
+  category: motion
+- id: chain-generic-10x15-495
+  name: "10x15 Generic Cable Chain, 495 mm"
+  kind: bought
+  category: motion
+- id: chain-generic-10x15-545
+  name: "10x15 Generic Cable Chain, 545 mm"
+  kind: bought
+  category: motion
+- id: corner-cube-misumi-hblcr5-b
+  name: "Misumi HBLCR5-B Corner Cube"
+  kind: bought
+  category: frame
+- id: corner-cube-openbuilds
+  name: "OpenBuilds Cube Corner Connector"
+  kind: bought
+  category: frame
+- id: ptfe-tube-4x2-1000
+  name: "PTFE Tube (4mm OD 2mm ID), 1000 mm"
+  kind: bought
+  category: misc
+- id: igus-ends-e2-100-10-12pz
+  name: "IGUS E2-100-10-12PZ chain ends (set)"
+  kind: bought
+  category: motion
+- id: igus-ends-e2-150-10-12pz
+  name: "IGUS E2-150-10-12PZ chain ends (set)"
+  kind: bought
+  category: motion

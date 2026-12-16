@@ -1,0 +1,51 @@
+# Configurator choice "chains".
+id: chains
+name: "Cable chains"
+default: chains-generic
+choices:
+  - id: chains-generic
+    name: "Generic cable chain (mid-tier option)"
+    bom:
+      - part: chain-generic-10x10-305
+        quantity: 2
+        sizes: [250]
+      - part: chain-generic-10x10-355
+        quantity: 2
+        sizes: [300]
+      - part: chain-generic-10x10-405
+        quantity: 2
+        sizes: [350]
+      - part: chain-generic-10x15-445
+        quantity: 1
+        sizes: [250]
+      - part: chain-generic-10x15-495
+        quantity: 1
+        sizes: [300]
+      - part: chain-generic-10x15-545
+        quantity: 1
+        sizes: [350]
+  - id: chains-igus
+    name: "igus cable chain (expensive option)"
+    bom:
+      - part: chain-igus-10x10-305
+        quantity: 2
+        sizes: [250]
+      - part: chain-igus-10x10-355
+        quantity: 2
+        sizes: [300]
+      - part: chain-igus-10x10-405
+        quantity: 2
+        sizes: [350]
+      - part: chain-igus-10x15-445
+        quantity: 1
+        sizes: [250]
+      - part: chain-igus-10x15-495
+        quantity: 1
+        sizes: [300]
+      - part: chain-igus-10x15-545
+        quantity: 1
+        sizes: [350]
+      - part: igus-ends-e2-100-10-12pz
+        quantity: 2
+      - part: igus-ends-e2-150-10-12pz
+        quantity: 1
