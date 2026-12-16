@@ -1,4 +1,5 @@
 import { Document, NodeIO } from '@gltf-transform/core'
+import { KHRMeshQuantization } from '@gltf-transform/extensions'
 import { assetManifestSchema } from '@voron-builder/core'
 import { describe, expect, it } from 'vitest'
 import { splitConfigSchema } from './config.ts'
@@ -47,8 +48,11 @@ async function synthetic(): Promise<Uint8Array> {
 
 const cfg = (extra: object) => splitConfigSchema.parse({ source, ...extra })
 
+// A reader of the overview must know the extension, as a viewer does.
+const reader = () => new NodeIO().registerExtensions([KHRMeshQuantization])
+
 async function meshNames(bytes: Uint8Array): Promise<string[]> {
-  const doc = await new NodeIO().readBinary(bytes)
+  const doc = await reader().readBinary(bytes)
   return doc
     .getRoot()
     .listNodes()
@@ -104,6 +108,15 @@ describe('overview small-part culling', () => {
     expect(all).toHaveLength(2 * 201)
   })
 
+  it('declares KHR_mesh_quantization in the overview, so the quantized file is valid glTF', async () => {
+    const { files } = await runPipeline(await withScrews(5), cfg({ maxDepth: 1 }))
+    const bytes = files.get('overview.glb')!
+    const jsonLength = new DataView(bytes.buffer, bytes.byteOffset).getUint32(12, true)
+    const json = JSON.parse(new TextDecoder().decode(bytes.subarray(20, 20 + jsonLength)))
+    expect(json.extensionsUsed).toContain('KHR_mesh_quantization')
+    expect(json.extensionsRequired).toContain('KHR_mesh_quantization')
+  })
+
   it('keeps the largest mesh of an assembly even above the threshold', async () => {
     const c = cfg({ maxDepth: 1, overviewMinPartSize: 1 })
     const { files } = await runPipeline(await withScrews(3), c)
@@ -153,7 +166,7 @@ describe('runPipeline', () => {
   it('simplifies the overview to the triangle budget', async () => {
     const c = cfg({ maxDepth: 1, budgets: { overviewTriangles: 500 } })
     const { files } = await runPipeline(await synthetic(), c)
-    const doc = await new NodeIO().readBinary(files.get('overview.glb')!)
+    const doc = await reader().readBinary(files.get('overview.glb')!)
     let tris = 0
     for (const m of doc.getRoot().listMeshes())
       for (const p of m.listPrimitives()) tris += (p.getIndices()?.getCount() ?? 0) / 3

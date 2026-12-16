@@ -14,6 +14,7 @@
   },
   "dependencies": {
     "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
     "@gltf-transform/functions": "^4.5.1",
     "@voron-builder/core": "workspace:*",
     "meshoptimizer": "^1.3.0",

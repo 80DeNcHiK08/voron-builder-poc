@@ -1,4 +1,5 @@
 import { Document, NodeIO, type Node } from '@gltf-transform/core'
+import { KHRMeshQuantization } from '@gltf-transform/extensions'
 import {
   cloneDocument,
   dedup,
@@ -157,7 +158,9 @@ async function simplifyOverview(
 
 /** Split one GLB into an overview, per-node detail files and a manifest. */
 export async function runPipeline(glb: Uint8Array, config: SplitConfig): Promise<PipelineOutput> {
-  const io = new NodeIO()
+  // quantize() writes KHR_mesh_quantization; without the extension registered the writer drops
+  // the declaration and the quantized overview is invalid glTF.
+  const io = new NodeIO().registerExtensions([KHRMeshQuantization])
   const source = await io.readBinary(glb)
   const entries = walk(source)
   const names = new Set(config.splitNodes)
