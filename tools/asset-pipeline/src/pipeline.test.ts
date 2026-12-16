@@ -1,4 +1,5 @@
 import { Document, NodeIO } from '@gltf-transform/core'
+import { KHRMeshQuantization } from '@gltf-transform/extensions'
 import { assetManifestSchema } from '@voron-builder/core'
 import { describe, expect, it } from 'vitest'
 import { splitConfigSchema } from './config.ts'
@@ -47,8 +48,11 @@ async function synthetic(): Promise<Uint8Array> {
 
 const cfg = (extra: object) => splitConfigSchema.parse({ source, ...extra })
 
+// A reader of the overview must know the extension, as a viewer does.
+const reader = () => new NodeIO().registerExtensions([KHRMeshQuantization])
+
 async function meshNames(bytes: Uint8Array): Promise<string[]> {
-  const doc = await new NodeIO().readBinary(bytes)
+  const doc = await reader().readBinary(bytes)
   return doc
     .getRoot()
     .listNodes()
@@ -63,6 +67,61 @@ describe('split config', () => {
   })
   it('requires split nodes or a depth', () => {
     expect(() => splitConfigSchema.parse({ source })).toThrow()
+  })
+})
+
+/** Two big assemblies plus `tiny` small closed-ish meshes (like screws) in each. */
+async function withScrews(tiny: number): Promise<Uint8Array> {
+  const doc = new Document()
+  doc.createBuffer()
+  const scene = doc.createScene()
+  for (const name of ['Frame', 'Gantry']) {
+    const top = doc.createNode(name)
+    top.addChild(addGrid(doc, `${name} plate`, 30).setScale([100, 100, 100]))
+    for (let i = 0; i < tiny; i++) {
+      top.addChild(addGrid(doc, `${name} screw ${i}`, 4).setTranslation([i, 0, 0]))
+    }
+    scene.addChild(top)
+  }
+  return new NodeIO().writeBinary(doc)
+}
+
+describe('overview small-part culling', () => {
+  it('defaults the minimum part size', () => {
+    expect(cfg({ maxDepth: 1 }).overviewMinPartSize).toBe(0.02)
+    expect(() => cfg({ maxDepth: 1, overviewMinPartSize: -1 })).toThrow()
+  })
+
+  it('meets a small budget with many tiny meshes and keeps every assembly', async () => {
+    const budgets = { overviewTriangles: 4000, overviewBytes: 200_000 }
+    const c = cfg({ maxDepth: 1, budgets })
+    const { files, manifest } = await runPipeline(await withScrews(200), c)
+    const overview = files.get('overview.glb')!
+    expect(overview.byteLength).toBeLessThanOrEqual(budgets.overviewBytes)
+    const names = await meshNames(overview)
+    expect(names.some((n) => n.startsWith('Frame plate'))).toBe(true)
+    expect(names.some((n) => n.startsWith('Gantry plate'))).toBe(true)
+    expect(names.some((n) => n.includes('screw'))).toBe(false)
+    // Detail files keep every mesh.
+    const all: string[] = []
+    for (const n of manifest.nodes) all.push(...(await meshNames(files.get(n.file)!)))
+    expect(all).toHaveLength(2 * 201)
+  })
+
+  it('declares KHR_mesh_quantization in the overview, so the quantized file is valid glTF', async () => {
+    const { files } = await runPipeline(await withScrews(5), cfg({ maxDepth: 1 }))
+    const bytes = files.get('overview.glb')!
+    const jsonLength = new DataView(bytes.buffer, bytes.byteOffset).getUint32(12, true)
+    const json = JSON.parse(new TextDecoder().decode(bytes.subarray(20, 20 + jsonLength)))
+    expect(json.extensionsUsed).toContain('KHR_mesh_quantization')
+    expect(json.extensionsRequired).toContain('KHR_mesh_quantization')
+  })
+
+  it('keeps the largest mesh of an assembly even above the threshold', async () => {
+    const c = cfg({ maxDepth: 1, overviewMinPartSize: 1 })
+    const { files } = await runPipeline(await withScrews(3), c)
+    const names = await meshNames(files.get('overview.glb')!)
+    expect(names.sort()).toEqual(['Frame plate', 'Gantry plate'])
   })
 })
 
@@ -107,7 +166,7 @@ describe('runPipeline', () => {
   it('simplifies the overview to the triangle budget', async () => {
     const c = cfg({ maxDepth: 1, budgets: { overviewTriangles: 500 } })
     const { files } = await runPipeline(await synthetic(), c)
-    const doc = await new NodeIO().readBinary(files.get('overview.glb')!)
+    const doc = await reader().readBinary(files.get('overview.glb')!)
     let tris = 0
     for (const m of doc.getRoot().listMeshes())
       for (const p of m.listPrimitives()) tris += (p.getIndices()?.getCount() ?? 0) / 3
