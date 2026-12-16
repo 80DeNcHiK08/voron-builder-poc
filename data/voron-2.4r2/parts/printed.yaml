@@ -1,0 +1,830 @@
+# Printed parts of the base 2.4 r2. Source: the STL tree of VoronDesign/Voron-2 at 7b32e405f0719881cca782500c822e01e3b16bf2.
+# Colour: "[a]_" prefix in the file name means accent, otherwise main. Quantity comes from the "_xN" suffix (see base.yaml).
+- id: psu-stabilizer-50mm
+  name: "Psu stabilizer 50mm"
+  kind: printed
+  category: electronics_bay
+  colour: main
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Electronics_Bay/PSU_stabilizer_50mm.stl"
+- id: lrs-200-psu-bracket
+  name: "Lrs 200 psu bracket"
+  kind: printed
+  category: electronics_bay
+  colour: main
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Electronics_Bay/lrs_200_psu_bracket_x2.stl"
+- id: pcb-din-clip
+  name: "Pcb din clip"
+  kind: printed
+  category: electronics_bay
+  colour: main
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Electronics_Bay/pcb_din_clip_x3.stl"
+- id: raspberrypi-bracket
+  name: "Raspberrypi bracket"
+  kind: printed
+  category: electronics_bay
+  colour: main
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Electronics_Bay/raspberrypi_bracket.stl"
+- id: rs25-psu-bracket
+  name: "Rs25 psu bracket"
+  kind: printed
+  category: electronics_bay
+  colour: main
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Electronics_Bay/rs25_psu_bracket.stl"
+- id: wago-221-415-mount-3by5
+  name: "Wago 221 415 mount 3by5"
+  kind: printed
+  category: electronics_bay
+  colour: main
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Electronics_Bay/wago_221-415_mount_3by5.stl"
+- id: exhaust-fan-grill
+  name: "Exhaust fan grill"
+  kind: printed
+  category: exhaust_filter
+  colour: accent
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Exhaust_Filter/[a]_exhaust_fan_grill.stl"
+- id: exhaust-filter-mount
+  name: "Exhaust filter mount"
+  kind: printed
+  category: exhaust_filter
+  colour: accent
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Exhaust_Filter/[a]_exhaust_filter_mount_x2.stl"
+- id: filter-access-cover
+  name: "Filter access cover"
+  kind: printed
+  category: exhaust_filter
+  colour: accent
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Exhaust_Filter/[a]_filter_access_cover.stl"
+- id: exhaust-filter-grill
+  name: "Exhaust filter grill"
+  kind: printed
+  category: exhaust_filter
+  colour: main
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Exhaust_Filter/exhaust_filter_grill.stl"
+- id: exhaust-filter-housing
+  name: "Exhaust filter housing"
+  kind: printed
+  category: exhaust_filter
+  colour: main
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Exhaust_Filter/exhaust_filter_housing.stl"
+- id: cable-cover
+  name: "Cable cover"
+  kind: printed
+  category: gantry
+  colour: accent
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Gantry/AB_Drive_Units/[a]_cable_cover.stl"
+- id: z-chain-retainer-bracket
+  name: "Z chain retainer bracket"
+  kind: printed
+  category: gantry
+  colour: accent
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Gantry/AB_Drive_Units/[a]_z_chain_retainer_bracket_x2.stl"
+- id: a-drive-frame-lower
+  name: "A drive frame lower"
+  kind: printed
+  category: gantry
+  colour: main
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Gantry/AB_Drive_Units/a_drive_frame_lower.stl"
+- id: a-drive-frame-upper
+  name: "A drive frame upper"
+  kind: printed
+  category: gantry
+  colour: main
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Gantry/AB_Drive_Units/a_drive_frame_upper.stl"
+- id: b-drive-frame-lower
+  name: "B drive frame lower"
+  kind: printed
+  category: gantry
+  colour: main
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Gantry/AB_Drive_Units/b_drive_frame_lower.stl"
+- id: b-drive-frame-upper
+  name: "B drive frame upper"
+  kind: printed
+  category: gantry
+  colour: main
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Gantry/AB_Drive_Units/b_drive_frame_upper.stl"
+- id: tensioner-left
+  name: "Tensioner left"
+  kind: printed
+  category: gantry
+  colour: accent
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Gantry/Front_Idlers/[a]_tensioner_left.stl"
+- id: tensioner-right
+  name: "Tensioner right"
+  kind: printed
+  category: gantry
+  colour: accent
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Gantry/Front_Idlers/[a]_tensioner_right.stl"
+- id: front-idler-left-lower
+  name: "Front idler left lower"
+  kind: printed
+  category: gantry
+  colour: main
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Gantry/Front_Idlers/front_idler_left_lower.stl"
+- id: front-idler-left-upper
+  name: "Front idler left upper"
+  kind: printed
+  category: gantry
+  colour: main
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Gantry/Front_Idlers/front_idler_left_upper.stl"
+- id: front-idler-right-lower
+  name: "Front idler right lower"
+  kind: printed
+  category: gantry
+  colour: main
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Gantry/Front_Idlers/front_idler_right_lower.stl"
+- id: front-idler-right-upper
+  name: "Front idler right upper"
+  kind: printed
+  category: gantry
+  colour: main
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Gantry/Front_Idlers/front_idler_right_upper.stl"
+- id: endstop-pod-d2f-switch
+  name: "Endstop pod d2f switch"
+  kind: printed
+  category: gantry
+  colour: accent
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Gantry/X_Axis/XY_Joints/[a]_endstop_pod_D2F_switch.stl"
+- id: xy-joint-cable-bridge-2hole
+  name: "Xy joint cable bridge 2hole"
+  kind: printed
+  category: gantry
+  colour: accent
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Gantry/X_Axis/XY_Joints/[a]_xy_joint_cable_bridge_2hole.stl"
+- id: xy-joint-left-lower-mgn12
+  name: "Xy joint left lower mgn12"
+  kind: printed
+  category: gantry
+  colour: main
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Gantry/X_Axis/XY_Joints/xy_joint_left_lower_MGN12.stl"
+- id: xy-joint-left-upper-mgn12
+  name: "Xy joint left upper mgn12"
+  kind: printed
+  category: gantry
+  colour: main
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Gantry/X_Axis/XY_Joints/xy_joint_left_upper_MGN12.stl"
+- id: xy-joint-right-lower-mgn12
+  name: "Xy joint right lower mgn12"
+  kind: printed
+  category: gantry
+  colour: main
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Gantry/X_Axis/XY_Joints/xy_joint_right_lower_MGN12.stl"
+- id: xy-joint-right-upper-mgn12
+  name: "Xy joint right upper mgn12"
+  kind: printed
+  category: gantry
+  colour: main
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Gantry/X_Axis/XY_Joints/xy_joint_right_upper_MGN12.stl"
+- id: probe-retainer-bracket
+  name: "Probe retainer bracket"
+  kind: printed
+  category: gantry
+  colour: main
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Gantry/X_Axis/X_Carriage/probe_retainer_bracket.stl"
+- id: x-frame-v2tr-mgn12-left
+  name: "X frame v2tr mgn12 left"
+  kind: printed
+  category: gantry
+  colour: main
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Gantry/X_Axis/X_Carriage/x_frame_V2TR_MGN12_left.stl"
+- id: x-frame-v2tr-mgn12-right
+  name: "X frame v2tr mgn12 right"
+  kind: printed
+  category: gantry
+  colour: main
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Gantry/X_Axis/X_Carriage/x_frame_V2TR_MGN12_right.stl"
+- id: z-joint-lower
+  name: "Z joint lower"
+  kind: printed
+  category: gantry
+  colour: main
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Gantry/Z_Joints/z_joint_lower_x4.stl"
+- id: z-joint-upper
+  name: "Z joint upper"
+  kind: printed
+  category: gantry
+  colour: main
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Gantry/Z_Joints/z_joint_upper_x4.stl"
+- id: z-belt-clip-lower
+  name: "Z belt clip lower"
+  kind: printed
+  category: gantry
+  colour: accent
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Gantry/[a]_z_belt_clip_lower_x4.stl"
+- id: z-belt-clip-upper
+  name: "Z belt clip upper"
+  kind: printed
+  category: gantry
+  colour: accent
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Gantry/[a]_z_belt_clip_upper_x4.stl"
+- id: z-chain-bottom-anchor
+  name: "Z chain bottom anchor"
+  kind: printed
+  category: gantry
+  colour: main
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Gantry/z_chain_bottom_anchor.stl"
+- id: z-chain-guide
+  name: "Z chain guide"
+  kind: printed
+  category: gantry
+  colour: main
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Gantry/z_chain_guide.stl"
+- id: door-hinge
+  name: "Door hinge"
+  kind: printed
+  category: panel_mounting
+  colour: main
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Panel_Mounting/Front_Doors/door_hinge_x6.stl"
+- id: handle-a
+  name: "Handle a"
+  kind: printed
+  category: panel_mounting
+  colour: main
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Panel_Mounting/Front_Doors/handle_a_x2.stl"
+- id: handle-b
+  name: "Handle b"
+  kind: printed
+  category: panel_mounting
+  colour: main
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Panel_Mounting/Front_Doors/handle_b_x2.stl"
+- id: latch
+  name: "Latch"
+  kind: printed
+  category: panel_mounting
+  colour: main
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Panel_Mounting/Front_Doors/latch_x2.stl"
+- id: bottom-panel-clip
+  name: "Bottom panel clip"
+  kind: printed
+  category: panel_mounting
+  colour: main
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Panel_Mounting/bottom_panel_clip_x4.stl"
+- id: bottom-panel-hinge
+  name: "Bottom panel hinge"
+  kind: printed
+  category: panel_mounting
+  colour: main
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Panel_Mounting/bottom_panel_hinge_x2.stl"
+- id: corner-panel-clip-4mm
+  name: "Corner panel clip 4mm"
+  kind: printed
+  category: panel_mounting
+  colour: main
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Panel_Mounting/corner_panel_clip_4mm_x8.stl"
+- id: deck-support-3mm
+  name: "Deck support 3mm"
+  kind: printed
+  category: panel_mounting
+  colour: main
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Panel_Mounting/deck_support_3mm_x8.stl"
+- id: midspan-panel-clip-4mm
+  name: "Midspan panel clip 4mm"
+  kind: printed
+  category: panel_mounting
+  colour: main
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Panel_Mounting/midspan_panel_clip_4mm_x7.stl"
+- id: z-belt-cover-a
+  name: "Z belt cover a"
+  kind: printed
+  category: panel_mounting
+  colour: main
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Panel_Mounting/z_belt_cover_a_x2.stl"
+- id: z-belt-cover-b
+  name: "Z belt cover b"
+  kind: printed
+  category: panel_mounting
+  colour: main
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Panel_Mounting/z_belt_cover_b_x2.stl"
+- id: front-skirt-a-250
+  name: "Front skirt a 250"
+  kind: printed
+  category: skirts
+  colour: main
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Skirts/250/front_skirt_a_250.stl"
+- id: front-skirt-b-250
+  name: "Front skirt b 250"
+  kind: printed
+  category: skirts
+  colour: main
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Skirts/250/front_skirt_b_250.stl"
+- id: rear-center-skirt-250
+  name: "Rear center skirt 250"
+  kind: printed
+  category: skirts
+  colour: main
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Skirts/250/rear_center_skirt_250.stl"
+- id: side-skirt-a-250
+  name: "Side skirt a 250"
+  kind: printed
+  category: skirts
+  colour: main
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Skirts/250/side_skirt_a_250_x2.stl"
+- id: side-skirt-b-250
+  name: "Side skirt b 250"
+  kind: printed
+  category: skirts
+  colour: main
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Skirts/250/side_skirt_b_250_x2.stl"
+- id: front-skirt-a-300
+  name: "Front skirt a 300"
+  kind: printed
+  category: skirts
+  colour: main
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Skirts/300/front_skirt_a_300.stl"
+- id: front-skirt-b-300
+  name: "Front skirt b 300"
+  kind: printed
+  category: skirts
+  colour: main
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Skirts/300/front_skirt_b_300.stl"
+- id: rear-center-skirt-300
+  name: "Rear center skirt 300"
+  kind: printed
+  category: skirts
+  colour: main
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Skirts/300/rear_center_skirt_300.stl"
+- id: side-skirt-a-300
+  name: "Side skirt a 300"
+  kind: printed
+  category: skirts
+  colour: main
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Skirts/300/side_skirt_a_300_x2.stl"
+- id: side-skirt-b-300
+  name: "Side skirt b 300"
+  kind: printed
+  category: skirts
+  colour: main
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Skirts/300/side_skirt_b_300_x2.stl"
+- id: front-skirt-a-350
+  name: "Front skirt a 350"
+  kind: printed
+  category: skirts
+  colour: main
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Skirts/350/front_skirt_a_350.stl"
+- id: front-skirt-b-350
+  name: "Front skirt b 350"
+  kind: printed
+  category: skirts
+  colour: main
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Skirts/350/front_skirt_b_350.stl"
+- id: rear-center-skirt-350
+  name: "Rear center skirt 350"
+  kind: printed
+  category: skirts
+  colour: main
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Skirts/350/rear_center_skirt_350.stl"
+- id: side-skirt-a-350
+  name: "Side skirt a 350"
+  kind: printed
+  category: skirts
+  colour: main
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Skirts/350/side_skirt_a_350_x2.stl"
+- id: side-skirt-b-350
+  name: "Side skirt b 350"
+  kind: printed
+  category: skirts
+  colour: main
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Skirts/350/side_skirt_b_350_x2.stl"
+- id: belt-guard-a
+  name: "Belt guard a"
+  kind: printed
+  category: skirts
+  colour: accent
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Skirts/[a]_belt_guard_a_x2.stl"
+- id: belt-guard-b
+  name: "Belt guard b"
+  kind: printed
+  category: skirts
+  colour: accent
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Skirts/[a]_belt_guard_b_x2.stl"
+- id: fan-grill-a
+  name: "Fan grill a"
+  kind: printed
+  category: skirts
+  colour: accent
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Skirts/[a]_fan_grill_a_x2.stl"
+- id: fan-grill-b
+  name: "Fan grill b"
+  kind: printed
+  category: skirts
+  colour: accent
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Skirts/[a]_fan_grill_b_x2.stl"
+- id: fan-grill-retainer
+  name: "Fan grill retainer"
+  kind: printed
+  category: skirts
+  colour: accent
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Skirts/[a]_fan_grill_retainer_x2.stl"
+- id: mini12864-case-front-insert
+  name: "Mini12864 case front insert"
+  kind: printed
+  category: skirts
+  colour: accent
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Skirts/[a]_mini12864_case_front_insert.stl"
+- id: mini12864-case-hinge
+  name: "Mini12864 case hinge"
+  kind: printed
+  category: skirts
+  colour: accent
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Skirts/[a]_mini12864_case_hinge.stl"
+- id: keystone-panel
+  name: "Keystone panel"
+  kind: printed
+  category: skirts
+  colour: main
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Skirts/keystone_panel.stl"
+- id: mini12864-case-front
+  name: "Mini12864 case front"
+  kind: printed
+  category: skirts
+  colour: main
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Skirts/mini12864_case_front.stl"
+- id: mini12864-case-rear
+  name: "Mini12864 case rear"
+  kind: printed
+  category: skirts
+  colour: main
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Skirts/mini12864_case_rear.stl"
+- id: power-inlet-filtered
+  name: "Power inlet filtered"
+  kind: printed
+  category: skirts
+  colour: main
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Skirts/power_inlet_filtered.stl"
+- id: side-fan-support
+  name: "Side fan support"
+  kind: printed
+  category: skirts
+  colour: main
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Skirts/side_fan_support_x2.STL"
+- id: bowden-retainer
+  name: "Bowden retainer"
+  kind: printed
+  category: spool_management
+  colour: main
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Spool_Management/bowden_retainer.stl"
+- id: spool-holder
+  name: "Spool holder"
+  kind: printed
+  category: spool_management
+  colour: main
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Spool_Management/spool_holder.stl"
+- id: belt-tensioner-a
+  name: "Belt tensioner a"
+  kind: printed
+  category: z_drive
+  colour: accent
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Z_Drive/[a]_belt_tensioner_a_x2.stl"
+- id: belt-tensioner-b
+  name: "Belt tensioner b"
+  kind: printed
+  category: z_drive
+  colour: accent
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Z_Drive/[a]_belt_tensioner_b_x2.stl"
+- id: z-drive-baseplate-a
+  name: "Z drive baseplate a"
+  kind: printed
+  category: z_drive
+  colour: accent
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Z_Drive/[a]_z_drive_baseplate_a_x2.stl"
+- id: z-drive-baseplate-b
+  name: "Z drive baseplate b"
+  kind: printed
+  category: z_drive
+  colour: accent
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Z_Drive/[a]_z_drive_baseplate_b_x2.stl"
+- id: z-drive-main-a
+  name: "Z drive main a"
+  kind: printed
+  category: z_drive
+  colour: main
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Z_Drive/z_drive_main_a_x2.stl"
+- id: z-drive-main-b
+  name: "Z drive main b"
+  kind: printed
+  category: z_drive
+  colour: main
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Z_Drive/z_drive_main_b_x2.stl"
+- id: z-drive-retainer-a
+  name: "Z drive retainer a"
+  kind: printed
+  category: z_drive
+  colour: main
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Z_Drive/z_drive_retainer_a_x2.stl"
+- id: z-drive-retainer-b
+  name: "Z drive retainer b"
+  kind: printed
+  category: z_drive
+  colour: main
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Z_Drive/z_drive_retainer_b_x2.stl"
+- id: z-motor-mount-a
+  name: "Z motor mount a"
+  kind: printed
+  category: z_drive
+  colour: main
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Z_Drive/z_motor_mount_a_x2.stl"
+- id: z-motor-mount-b
+  name: "Z motor mount b"
+  kind: printed
+  category: z_drive
+  colour: main
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Z_Drive/z_motor_mount_b_x2.stl"
+- id: nozzle-probe
+  name: "Nozzle probe"
+  kind: printed
+  category: z_endstop
+  colour: main
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Z_Endstop/nozzle_probe.stl"
+- id: z-tensioner-9mm
+  name: "Z tensioner 9mm"
+  kind: printed
+  category: z_idlers
+  colour: accent
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Z_Idlers/[a]_z_tensioner_9mm_x4.stl"
+- id: z-tensioner-bracket-a
+  name: "Z tensioner bracket a"
+  kind: printed
+  category: z_idlers
+  colour: main
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Z_Idlers/z_tensioner_bracket_a_x2.stl"
+- id: z-tensioner-bracket-b
+  name: "Z tensioner bracket b"
+  kind: printed
+  category: z_idlers
+  colour: main
+  source:
+    repo: VoronDesign/Voron-2
+    commit: 7b32e405f0719881cca782500c822e01e3b16bf2
+    path: "STLs/Z_Idlers/z_tensioner_bracket_b_x2.stl"

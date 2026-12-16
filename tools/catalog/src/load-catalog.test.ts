@@ -56,7 +56,7 @@ describe('committed data/voron-2.4r2', () => {
       license: 'GPL-3.0-only',
       commit: '7b32e405f0719881cca782500c822e01e3b16bf2',
     })
-    expect(catalog.parts).toEqual([])
+    expect(catalog.parts.length).toBeGreaterThan(0)
     expect(catalog.kits).toEqual([])
     expect(catalog.mods).toEqual([])
   })

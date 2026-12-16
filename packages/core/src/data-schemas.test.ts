@@ -157,4 +157,11 @@ describe('attributionSchema', () => {
     expect(paths(attributionSchema, { ...ok, license: 'GPL 3' })).toEqual(['license'])
     expect(paths(attributionSchema, { ...ok, authors: [] })).toEqual(['authors'])
   })
+  it('accepts files pinned by SHA-256 instead of a commit, and needs one of the two', () => {
+    const { commit: _commit, ...noCommit } = ok
+    const files = [{ path: 'js/bom_2.4.js', sha256: 'a'.repeat(64) }]
+    expect(attributionSchema.safeParse({ ...noCommit, files }).success).toBe(true)
+    expect(paths(attributionSchema, noCommit)).toEqual(['commit'])
+    expect(paths(attributionSchema, { ...noCommit, files: [{ path: 'x', sha256: 'abc' }] })).toEqual(['files.0.sha256'])
+  })
 })

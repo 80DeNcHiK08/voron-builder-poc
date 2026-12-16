@@ -39,7 +39,7 @@ export function Bom({ resolution, catalog }: { resolution: BuildResolution; cata
       )}
       <ul className="space-y-1" data-testid="bom-attribution">
         {catalog.attribution.map((a) => (
-          <li key={`${a.sourceUrl}@${a.commit}`}>
+          <li key={`${a.sourceUrl}@${a.commit ?? a.title}`}>
             <Attribution attribution={a} />
           </li>
         ))}

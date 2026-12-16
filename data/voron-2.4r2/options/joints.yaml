@@ -1,0 +1,49 @@
+# Configurator choice "joints"; base.yaml holds 19 of the M5x16 BHCS.
+id: joints
+name: "Frame joints"
+default: joints-blind
+choices:
+  - id: joints-blind
+    name: "Blind joints (best option)"
+    bom:
+      - part: m5-16-bhcs
+        quantity: 16
+      - part: extrusion-2020-430-lcp-rcp
+        quantity: 4
+        sizes: [250]
+      - part: extrusion-2020-480-lcp-rcp
+        quantity: 4
+        sizes: [300]
+      - part: extrusion-2020-530-lcp-rcp
+        quantity: 4
+        sizes: [350]
+  - id: joints-misumi
+    name: "Misumi corner cubes"
+    bom:
+      - part: extrusion-2020-390-tpw
+        quantity: 4
+        sizes: [250]
+      - part: extrusion-2020-440-tpw
+        quantity: 4
+        sizes: [300]
+      - part: extrusion-2020-490-tpw
+        quantity: 4
+        sizes: [350]
+      - part: corner-cube-misumi-hblcr5-b
+        quantity: 8
+  - id: joints-openbuilds
+    name: "OpenBuilds corner cubes"
+    bom:
+      - part: m5-16-bhcs
+        quantity: 24
+      - part: extrusion-2020-390-tpw
+        quantity: 4
+        sizes: [250]
+      - part: extrusion-2020-440-tpw
+        quantity: 4
+        sizes: [300]
+      - part: extrusion-2020-490-tpw
+        quantity: 4
+        sizes: [350]
+      - part: corner-cube-openbuilds
+        quantity: 8
